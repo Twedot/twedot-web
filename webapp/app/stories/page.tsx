@@ -1008,17 +1008,25 @@ function FeedContent() {
 
   const desktopRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const mobileScrollRef = useRef<HTMLDivElement>(null);
   const mobileSwipeX = useRef(0);
   const mobileSwipeY = useRef(0);
   const mobileSwipeT = useRef(0);
   const lastNavTime = useRef(0);
   const accDelta = useRef(0);
+  const mobileScrollLock = useRef(false);
 
   const navigateTo = useCallback((idx: number, smooth = true) => {
     setCurrentIdx(idx);
     try { sessionStorage.setItem("stories_idx", String(idx)); } catch {}
     const el = scrollRef.current;
     if (el) el.scrollTo({ top: idx * el.clientHeight, behavior: smooth ? "smooth" : "instant" });
+    const mel = mobileScrollRef.current;
+    if (mel) {
+      mobileScrollLock.current = true;
+      mel.scrollTo({ top: idx * mel.clientHeight, behavior: smooth ? "smooth" : "instant" });
+      setTimeout(() => { mobileScrollLock.current = false; }, smooth ? 400 : 50);
+    }
   }, []);
 
   const goNext = useCallback(() => {
@@ -1184,22 +1192,8 @@ function FeedContent() {
         )}
       </div>
 
-      {/* ── Mobile view (TikTok fullscreen, swipe between posts) ── */}
-      <div
-        className="hidden max-sm:block relative h-[calc(100dvh-152px)]"
-        onTouchStart={(e) => { mobileSwipeX.current = e.touches[0].clientX; mobileSwipeY.current = e.touches[0].clientY; mobileSwipeT.current = Date.now(); }}
-        onTouchEnd={(e) => {
-          const dx = e.changedTouches[0].clientX - mobileSwipeX.current;
-          const dy = e.changedTouches[0].clientY - mobileSwipeY.current;
-          const dt = Date.now() - mobileSwipeT.current;
-          const isQuickFlick = dt < 400 && Math.abs(dy) > 80;
-          const isLongSwipe = Math.abs(dy) > 160;
-          if (Math.abs(dy) > Math.abs(dx) * 1.5 && (isQuickFlick || isLongSwipe)) {
-            if (dy < 0) goNext();
-            else goPrev();
-          }
-        }}
-      >
+      {/* ── Mobile view (scroll-snap, smooth scroll between posts) ── */}
+      <div className="hidden max-sm:block relative h-[calc(100dvh-152px)]">
 
         {isFetching && posts.length === 0 && <MobileFeedSkeleton />}
         {!isFetching && posts.length === 0 && error && (
@@ -1216,26 +1210,53 @@ function FeedContent() {
           </div>
         )}
 
-        {currentFeedItem?.kind === "live" ? (
-          <LiveFeedCard
-            key={`live-m-${currentFeedItem.stream.roomId}`}
-            stream={currentFeedItem.stream}
-            onPrev={goPrev}
-            onNext={goNext}
-            hasPrev={currentIdx > 0}
-            hasNext={currentIdx < feedItems.length - 1 || hasMore}
-          />
-        ) : currentGroup ? (
-          <MobileShortsCard
-            key={currentGroup[0].id}
-            items={currentGroup}
-            onComment={openComment}
-            onPrev={goPrev}
-            onNext={goNext}
-            hasPrev={currentIdx > 0}
-            hasNext={currentIdx < feedItems.length - 1 || hasMore}
-          />
-        ) : null}
+        {feedItems.length > 0 && (
+          <div
+            ref={mobileScrollRef}
+            className="no-scrollbar h-full overflow-y-auto"
+            style={{ scrollSnapType: "y mandatory", WebkitOverflowScrolling: "touch" }}
+            onScroll={() => {
+              const el = mobileScrollRef.current;
+              if (!el || mobileScrollLock.current) return;
+              const h = el.clientHeight;
+              if (h === 0) return;
+              const idx = Math.round(el.scrollTop / h);
+              if (idx !== currentIdx) {
+                setCurrentIdx(idx);
+                try { sessionStorage.setItem("stories_idx", String(idx)); } catch {}
+              }
+            }}
+          >
+            {feedItems.map((item, idx) => {
+              const isNearby = Math.abs(idx - currentIdx) <= 2;
+              const key = item.kind === "live" ? `live-${item.stream.roomId}` : item.posts[0].id;
+              return (
+                <div key={key} className="h-full" style={{ scrollSnapAlign: "start", scrollSnapStop: "always" }}>
+                  {isNearby ? (
+                    item.kind === "live" ? (
+                      <LiveFeedCard
+                        stream={item.stream}
+                        onPrev={goPrev}
+                        onNext={goNext}
+                        hasPrev={idx > 0}
+                        hasNext={idx < feedItems.length - 1 || hasMore}
+                      />
+                    ) : (
+                      <MobileShortsCard
+                        items={item.posts}
+                        onComment={openComment}
+                        onPrev={goPrev}
+                        onNext={goNext}
+                        hasPrev={idx > 0}
+                        hasNext={idx < feedItems.length - 1 || hasMore}
+                      />
+                    )
+                  ) : <div className="h-full" />}
+                </div>
+              );
+            })}
+          </div>
+        )}
 
         <CommentsDrawer
           postId={commentPanelPostId}
