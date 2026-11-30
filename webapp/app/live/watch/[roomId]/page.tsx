@@ -8,6 +8,8 @@ import {
   IoPersonOutline,
   IoSend,
   IoExpandOutline,
+  IoHeart,
+  IoChatbubbleOutline,
 } from "react-icons/io5";
 import { useAuth } from "@/lib/AuthContext";
 import { LiveStreamService, ChatMessage } from "@/lib/LiveStreamService";
@@ -27,6 +29,11 @@ export default function WatchPage() {
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
   const [chatInput, setChatInput] = useState("");
   const [hasVideo, setHasVideo] = useState(false);
+  const [likeCount, setLikeCount] = useState(0);
+  const [commentCount, setCommentCount] = useState(0);
+  const [floatingHearts, setFloatingHearts] = useState<{ id: number; x: number; y: number }[]>([]);
+  const heartIdRef = useRef(0);
+  const lastClickRef = useRef(0);
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -168,7 +175,8 @@ export default function WatchPage() {
           if (!cancelled) setPhase("error");
         }
       },
-      onChat: (msg) => setChatMessages((prev) => [...prev.slice(-200), msg]),
+      onChat: (msg) => { setChatMessages((prev) => [...prev.slice(-200), msg]); setCommentCount(c => c + 1); },
+      onLike: (count) => setLikeCount(count),
       onViewerCount: (c) => setViewerCount(c),
       onViewerJoined: (_uid, name) => {
         setChatMessages((prev) => [...prev.slice(-200), { userId: "", user: "", color: "#888", text: `${name} joined` }]);
@@ -195,14 +203,25 @@ export default function WatchPage() {
     setChatInput("");
   }, [chatInput, isAuthenticated, router]);
 
+  const handleDoubleTap = useCallback((e: React.MouseEvent) => {
+    const now = Date.now();
+    if (now - lastClickRef.current < 350) {
+      setLikeCount(c => c + 1);
+      serviceRef.current?.sendLike();
+      const id = ++heartIdRef.current;
+      const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+      setFloatingHearts(prev => [...prev.slice(-8), { id, x: e.clientX - rect.left, y: e.clientY - rect.top }]);
+      setTimeout(() => setFloatingHearts(prev => prev.filter(h => h.id !== id)), 1200);
+    }
+    lastClickRef.current = now;
+  }, []);
+
   const toggleFullscreen = useCallback(() => {
     const el = videoRef.current;
     if (!el) return;
     if (document.fullscreenElement) document.exitFullscreen();
     else el.requestFullscreen().catch(() => {});
   }, []);
-
-  if (!isAuthenticated) return null;
 
   if (phase === "ended") {
     return (
@@ -262,16 +281,24 @@ export default function WatchPage() {
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
           Live
         </span>
-        <div className="flex items-center gap-1.5 text-white/60">
-          <IoEyeOutline size={14} />
-          <span className="text-[12px] font-semibold">{viewerCount}</span>
+        <div className="flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-white/60">
+          <IoEyeOutline size={13} />
+          <span className="text-[11px] font-semibold">{viewerCount}</span>
+        </div>
+        <div className="flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1">
+          <IoHeart size={12} className="text-[#FF2D55]" />
+          <span className="text-[11px] font-semibold text-white/60">{likeCount}</span>
+        </div>
+        <div className="flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-white/60">
+          <IoChatbubbleOutline size={12} />
+          <span className="text-[11px] font-semibold">{commentCount}</span>
         </div>
       </div>
 
       {/* Main area */}
       <div className="flex flex-1 gap-0 overflow-hidden">
         {/* Video */}
-        <div className="relative flex-1 bg-zinc-950">
+        <div className="relative flex-1 bg-zinc-950 select-none" onClick={handleDoubleTap}>
           {/* Camera-off blur */}
           {phase === "live" && !hasVideo && hostPhoto && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -302,8 +329,19 @@ export default function WatchPage() {
             </div>
           )}
 
+          {/* Floating hearts */}
+          {floatingHearts.map(h => (
+            <span
+              key={h.id}
+              className="pointer-events-none absolute animate-[float-heart_1.2s_ease-out_forwards]"
+              style={{ left: h.x - 15, top: h.y - 15 }}
+            >
+              <IoHeart size={30} className="text-[#FF2D55]" />
+            </span>
+          ))}
+
           <button
-            onClick={toggleFullscreen}
+            onClick={(e) => { e.stopPropagation(); toggleFullscreen(); }}
             className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70"
           >
             <IoExpandOutline size={18} />

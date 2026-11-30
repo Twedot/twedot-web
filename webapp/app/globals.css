@@ -119,6 +119,12 @@ body {
   50%       { box-shadow: 0 0 0 4px rgba(255,0,64,0); }
 }
 
+@keyframes float-heart {
+  0% { opacity: 1; transform: translateY(0) scale(0.5); }
+  20% { opacity: 1; transform: translateY(-40px) scale(1.2); }
+  100% { opacity: 0; transform: translateY(-250px) scale(0.8); }
+}
+
 /* Bold all outline SVG icons app-wide — overrides the stroke-width="32"
    baked into Ionicons path elements (filled icons are unaffected because
    their paths use stroke="none" explicitly) */

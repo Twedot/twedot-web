@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useCallback, useState } from "react";
+import { IoEyeOutline, IoHeartOutline, IoChatbubbleOutline } from "react-icons/io5";
 import LiveStreamPlayer from "./LiveStreamPlayer";
 
 export interface LiveStream {
@@ -11,6 +12,8 @@ export interface LiveStream {
   hostPhoto: string;
   title: string;
   viewers: number;
+  likeCount: number;
+  commentCount: number;
   price: number;
   startedAt: number;
   rank?: string;
@@ -36,6 +39,8 @@ export function useLiveStreams(): LiveStream[] {
           // strip leading '#' — the API sometimes includes it; we always add one in display
           title: ((r.title as string) || "").replace(/^#+/, "").trim(),
           viewers: (r.viewers as number) || 0,
+          likeCount: (r.likeCount as number) || 0,
+          commentCount: (r.commentCount as number) || 0,
           price: (r.price as number) || 0,
           startedAt: (r.startedAt as number) || 0,
           rank: (r.rank as string) || undefined,
@@ -155,12 +160,27 @@ export default function LiveStreamCard({ stream }: { stream: LiveStream }) {
                 {[stream.rank, stream.occupation].filter(Boolean).join(" · ")}
               </p>
             )}
-            <p className="mt-0.5 text-[11px] text-light-text">
-              <span className="animate-pulse text-red-400">●</span>{" "}
-              {stream.viewers.toLocaleString()} watching
-              {stream.startedAt > 0 ? ` · ${elapsedStr(stream.startedAt)}` : ""}
-              {stream.title ? ` · #${stream.title}` : ""}
-            </p>
+            <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-light-text">
+              <span className="flex items-center gap-1">
+                <span className="animate-pulse text-red-400">●</span>
+                <IoEyeOutline size={12} />
+                {stream.viewers.toLocaleString()}
+              </span>
+              {stream.likeCount > 0 && (
+                <span className="flex items-center gap-0.5">
+                  <IoHeartOutline size={12} className="text-[#FF2D55]" />
+                  {stream.likeCount.toLocaleString()}
+                </span>
+              )}
+              {stream.commentCount > 0 && (
+                <span className="flex items-center gap-0.5">
+                  <IoChatbubbleOutline size={12} />
+                  {stream.commentCount.toLocaleString()}
+                </span>
+              )}
+              {stream.startedAt > 0 && <span>{elapsedStr(stream.startedAt)}</span>}
+              {stream.title && <span>#{stream.title}</span>}
+            </div>
           </div>
 
           {/* Full-screen button */}

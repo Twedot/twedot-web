@@ -39,6 +39,7 @@ type EventHandler = {
   onViewerCount?: (count: number) => void;
   onJoined?: (info: JoinedInfo) => void;
   onChat?: (msg: ChatMessage) => void;
+  onLike?: (likeCount: number) => void;
   onStreamEnded?: () => void;
   onError?: (msg: string) => void;
   onNoActiveStream?: () => void;
@@ -168,6 +169,11 @@ export class LiveStreamService {
           color: "#" + ((msg.userId as string) ?? "").slice(-6).replace(/[^0-9a-f]/gi, "a"),
           text: msg.text as string,
         });
+        break;
+
+      case "like":
+      case "like_update":
+        if (typeof msg.likeCount === "number") this.handlers.onLike?.(msg.likeCount as number);
         break;
 
       case "stream_ended":
@@ -329,6 +335,10 @@ export class LiveStreamService {
 
   sendChat(text: string) {
     this.send({ type: "chat", text });
+  }
+
+  sendLike() {
+    this.send({ type: "like" });
   }
 
   // ── Internals ────────────────────────────────────────
