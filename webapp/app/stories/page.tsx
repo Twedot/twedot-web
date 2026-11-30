@@ -1019,13 +1019,14 @@ function FeedContent() {
   const navigateTo = useCallback((idx: number, smooth = true) => {
     setCurrentIdx(idx);
     try { sessionStorage.setItem("stories_idx", String(idx)); } catch {}
-    const el = scrollRef.current;
-    if (el) el.scrollTo({ top: idx * el.clientHeight, behavior: smooth ? "smooth" : "instant" });
-    const mel = mobileScrollRef.current;
-    if (mel) {
-      mobileScrollLock.current = true;
-      mel.scrollTo({ top: idx * mel.clientHeight, behavior: smooth ? "smooth" : "instant" });
-      setTimeout(() => { mobileScrollLock.current = false; }, smooth ? 400 : 50);
+    for (const ref of [scrollRef, mobileScrollRef]) {
+      const el = ref.current;
+      if (!el) continue;
+      if (ref === scrollRef) desktopScrollLock.current = true;
+      else mobileScrollLock.current = true;
+      el.scrollTo({ top: idx * el.clientHeight, behavior: smooth ? "smooth" : "instant" });
+      const lockRef = ref === scrollRef ? desktopScrollLock : mobileScrollLock;
+      setTimeout(() => { lockRef.current = false; }, smooth ? 400 : 50);
     }
   }, []);
 
@@ -1057,24 +1058,19 @@ function FeedContent() {
     return () => window.removeEventListener("keydown", onKey);
   }, [goNext, goPrev]);
 
-  // Wheel — block native scroll, navigate one post with 700ms cooldown
-  useEffect(() => {
+  // Desktop scroll — track current index from native scroll position
+  const desktopScrollLock = useRef(false);
+  const handleDesktopScroll = useCallback(() => {
     const el = scrollRef.current;
-    if (!el) return;
-    const onWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const now = Date.now();
-      if (now - lastNavTime.current < 700) { accDelta.current = 0; return; }
-      accDelta.current += e.deltaY;
-      if (Math.abs(accDelta.current) < 80) return;
-      lastNavTime.current = now;
-      if (accDelta.current > 0) goNext(); else goPrev();
-      accDelta.current = 0;
-    };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
-  }, [goNext, goPrev]);
+    if (!el || desktopScrollLock.current) return;
+    const h = el.clientHeight;
+    if (h === 0) return;
+    const idx = Math.round(el.scrollTop / h);
+    if (idx !== currentIdx) {
+      setCurrentIdx(idx);
+      try { sessionStorage.setItem("stories_idx", String(idx)); } catch {}
+    }
+  }, [currentIdx]);
 
   // Restore saved position once feed loads
   const didRestore = useRef(false);
@@ -1137,12 +1133,12 @@ function FeedContent() {
         )}
 
         {feedItems.length > 0 && (
-          <div ref={scrollRef} className="no-scrollbar h-full overflow-y-auto" style={{ touchAction: "none" }}>
+          <div ref={scrollRef} className="no-scrollbar h-full overflow-y-auto" style={{ scrollSnapType: "y mandatory", WebkitOverflowScrolling: "touch" }} onScroll={handleDesktopScroll}>
             {feedItems.map((item, idx) => {
               const isNearby = Math.abs(idx - currentIdx) <= 2;
               const key = item.kind === "live" ? `live-${item.stream.roomId}` : item.posts[0].id;
               return (
-                <div key={key} className="h-full">
+                <div key={key} className="h-full" style={{ scrollSnapAlign: "start", scrollSnapStop: "always" }}>
                   {isNearby ? (
                     item.kind === "live" ? (
                       <LiveFeedCard
