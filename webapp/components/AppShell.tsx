@@ -123,21 +123,25 @@ function AppShellLayout({ children }: { children: ReactNode }) {
 
 // Routes guests can browse without logging in
 const PUBLIC_ROUTES = [
+  "/",
   "/stories",
   "/search",
   "/status/",
   "/p/",
   "/u/",
+  "/profile/",
   "/channels",
   "/c/",
   "/nearby",
   "/live",
   "/rank",
+  "/help",
+  "/job-request",
 ];
 
 function isPublicRoute(pathname: string) {
   return PUBLIC_ROUTES.some(
-    (r) => pathname === r || pathname.startsWith(r)
+    (r) => pathname === r || (r !== "/" && pathname.startsWith(r))
   );
 }
 
