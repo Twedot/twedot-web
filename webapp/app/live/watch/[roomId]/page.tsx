@@ -36,15 +36,11 @@ export default function WatchPage() {
   const roomRef = useRef<any>(null);
 
   useEffect(() => {
-    if (!isLoading && !isAuthenticated) router.replace("/login");
-  }, [isLoading, isAuthenticated, router]);
-
-  useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [chatMessages]);
 
   useEffect(() => {
-    if (!user?.id || !roomId) return;
+    if (isLoading || !roomId) return;
 
     let cancelled = false;
 
@@ -181,7 +177,8 @@ export default function WatchPage() {
       onError: () => setPhase("error"),
     });
 
-    svc.connect(user.id);
+    const viewerId = user?.id ?? `anon-${Math.random().toString(36).slice(2, 10)}`;
+    svc.connect(viewerId);
     svc.joinStream(roomId);
 
     return () => {
@@ -192,10 +189,11 @@ export default function WatchPage() {
   }, [user?.id, roomId]);
 
   const sendChat = useCallback(() => {
+    if (!isAuthenticated) { router.push("/login"); return; }
     if (!chatInput.trim() || !serviceRef.current) return;
     serviceRef.current.sendChat(chatInput.trim());
     setChatInput("");
-  }, [chatInput]);
+  }, [chatInput, isAuthenticated, router]);
 
   const toggleFullscreen = useCallback(() => {
     const el = videoRef.current;

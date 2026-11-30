@@ -286,14 +286,14 @@ export default function PostPageClient() {
 
   // Step 1: resolve short ID → full UUID + seed post data
   useEffect(() => {
-    if (!isAuthenticated || !postId || statusId) return;
+    if (isLoading || !postId || statusId) return;
     apiGet<{ id: string; type: string; caption: string | null; thumbnailUrl: string | null; ownerId: string; ownerName: string; ownerPhoto: string | null }>(
-      `/status/by-short/${postId}`
+      `/status/by-short/${postId}`, { auth: false }
     )
       .then(async (preview) => {
         setStatusId(preview.id);
         // Try to find full post data in the author's public feed
-        const feed = await apiGet<StatusPost[]>(`/status/public?authorId=${preview.ownerId}`);
+        const feed = await apiGet<StatusPost[]>(`/status/public?authorId=${preview.ownerId}`, { auth: false });
         const found = Array.isArray(feed) ? feed.find((p) => p.id === preview.id) : null;
         if (found) {
           setPost(found);
@@ -328,7 +328,7 @@ export default function PostPageClient() {
       })
       .catch(() => {})
       .finally(() => setLoadingPost(false));
-  }, [isAuthenticated, postId, statusId]);
+  }, [isLoading, postId, statusId]);
 
   // Step 2: fetch follow status + increment view count once post is known
   useEffect(() => {
@@ -346,7 +346,7 @@ export default function PostPageClient() {
   // Step 3: fetch comments once statusId is known
   useEffect(() => {
     if (!statusId) return;
-    apiGet<Comment[]>(`/status/${statusId}/comments`)
+    apiGet<Comment[]>(`/status/${statusId}/comments`, { auth: false })
       .then((res) => { if (Array.isArray(res)) setComments(res); })
       .catch(() => {});
   }, [statusId]);
@@ -445,6 +445,7 @@ export default function PostPageClient() {
   }, [socket, statusId]);
 
   const handleLike = useCallback(() => {
+    if (!isAuthenticated) { router.push("/login"); return; }
     if (!socket || !post || !statusId) return;
     const nowLiked = !isLiked;
     setIsLiked(nowLiked);
@@ -453,6 +454,7 @@ export default function PostPageClient() {
   }, [socket, post, isLiked, statusId]);
 
   const handleToggleFollow = useCallback(async () => {
+    if (!isAuthenticated) { router.push("/login"); return; }
     if (!post || followLoadingRef.current) return;
     followLoadingRef.current = true;
     const was = isFollowingAuthor;
@@ -525,6 +527,7 @@ export default function PostPageClient() {
   );
 
   const handleSubmit = useCallback(async () => {
+    if (!isAuthenticated) { router.push("/login"); return; }
     if (!replyText.trim() || submitting || !statusId) return;
     setSubmitting(true);
     try {
@@ -558,12 +561,7 @@ export default function PostPageClient() {
     setTimeout(() => inputRef.current?.focus(), 50);
   }, []);
 
-  useEffect(() => {
-    if (!isLoading && !isAuthenticated) router.replace("/login");
-  }, [isLoading, isAuthenticated, router]);
-
-  if (!isAuthenticated) return null;
-  if (loadingPost && !post) {
+  if (isLoading || (loadingPost && !post)) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
         <div className="h-6 w-6 animate-spin rounded-full border-2 border-zinc-400 border-t-transparent" />

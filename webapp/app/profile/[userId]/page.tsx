@@ -82,10 +82,6 @@ export default function OtherUserProfilePage() {
   const [isFollowing, setIsFollowing] = useState(false);
   const followLoadingRef = useRef(false);
 
-  useEffect(() => {
-    if (!isLoading && !isAuthenticated) router.replace("/login");
-  }, [isLoading, isAuthenticated, router]);
-
   // Redirect own profile to /profile instead of showing visitor view
   useEffect(() => {
     if (!isLoading && me?.id && userId && me.id === userId) {
@@ -94,11 +90,11 @@ export default function OtherUserProfilePage() {
   }, [isLoading, me, userId, router]);
 
   useEffect(() => {
-    if (!isAuthenticated || !userId) return;
-    apiGet<UserProfile>(`/users/getby_id/${userId}`)
+    if (!userId) return;
+    apiGet<UserProfile>(`/users/getby_id/${userId}`, { auth: false })
       .then((p) => { setProfile(p); setIsFollowing(p.is_following ?? false); })
       .catch((err) => setError(err instanceof ApiError ? err.message : "Couldn't load this profile."));
-    apiGet<StatusPost[]>(`/status/public?authorId=${userId}`)
+    apiGet<StatusPost[]>(`/status/public?authorId=${userId}`, { auth: false })
       .then((res) => { if (Array.isArray(res)) setPosts(res); })
       .catch(() => {});
   }, [isAuthenticated, userId]);
@@ -116,6 +112,7 @@ export default function OtherUserProfilePage() {
   }, [socket, userId]);
 
   const handleToggleFollow = useCallback(async () => {
+    if (!isAuthenticated) { router.push("/login"); return; }
     if (followLoadingRef.current) return;
     followLoadingRef.current = true;
 

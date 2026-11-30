@@ -395,13 +395,10 @@ export default function SideNav() {
           {!isAuthenticated ? (
             <Link
               href="/login"
-              title="Sign in"
-              className={`flex items-center gap-3.5 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-light-text hover:bg-feed-bg hover:text-text ${sidebarCollapsed ? "justify-center px-0" : ""}`}
+              title="Login"
+              className={`flex items-center justify-center rounded-lg border border-border px-3 py-2 text-center text-sm font-medium text-light-text hover:bg-feed-bg hover:text-text ${sidebarCollapsed ? "px-1.5" : "mx-1"}`}
             >
-              <span className="icon-bold flex h-5 w-5 flex-shrink-0 items-center justify-center">
-                <IoLogOutOutline size={20} className="text-light-text" style={{ transform: 'scaleX(-1)' }} />
-              </span>
-              {!sidebarCollapsed && "Sign in"}
+              {sidebarCollapsed ? <IoLogOutOutline size={18} className="text-light-text" style={{ transform: 'scaleX(-1)' }} /> : "Login"}
             </Link>
           ) : (<>
           <Link
