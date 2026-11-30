@@ -1107,7 +1107,6 @@ function FeedContent() {
     <>
       {/* ── Desktop view ── */}
       <div ref={desktopRef} className={`relative h-[calc(100vh-56px)] overflow-hidden transition-[padding] duration-300 max-sm:hidden ${drawerOpen ? "pr-[400px]" : ""}`}>
-        {!isAuthenticated && <LoginBanner />}
         {query && (
           <div className="absolute top-0 left-0 right-0 z-20 border-b border-border bg-background/80 backdrop-blur px-4 py-3 text-sm text-light-text">
             Results for <span className="font-semibold text-text">{query}</span>
@@ -1201,7 +1200,6 @@ function FeedContent() {
           }
         }}
       >
-        {!isAuthenticated && <LoginBanner />}
 
         {isFetching && posts.length === 0 && <MobileFeedSkeleton />}
         {!isFetching && posts.length === 0 && error && (

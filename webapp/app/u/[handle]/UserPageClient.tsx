@@ -213,8 +213,6 @@ export default function UserPageClient() {
 
   return (
     <div className="flex flex-col pb-12">
-      {isGuest && <LoginBanner />}
-
       {/* ── Profile header ── */}
       <div className="flex gap-5 px-6 pb-5 pt-7">
         <div className="relative flex-shrink-0">
