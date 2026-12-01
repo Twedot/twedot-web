@@ -18,6 +18,65 @@ const emojiDataRaw = require("@emoji-mart/data");
 const emojiData = emojiDataRaw?.default ?? emojiDataRaw;
 const EmojiPicker = dynamic(() => import("@emoji-mart/react"), { ssr: false });
 
+const URL_RE = /((https?:\/\/[^\s]+)|(www\.[^\s]+)|([a-zA-Z0-9][-a-zA-Z0-9]*\.[a-zA-Z]{2,}(\/[^\s]*)?))/gi;
+
+function Linkify({ children, className }: { children: string; className?: string }) {
+  const text = children;
+  const parts: { type: "text" | "link"; value: string }[] = [];
+  let last = 0;
+  let m: RegExpExecArray | null;
+  URL_RE.lastIndex = 0;
+  while ((m = URL_RE.exec(text)) !== null) {
+    if (m.index > last) parts.push({ type: "text", value: text.slice(last, m.index) });
+    parts.push({ type: "link", value: m[0] });
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) parts.push({ type: "text", value: text.slice(last) });
+  if (parts.length <= 1 && parts[0]?.type === "text") return <span className={className}>{text}</span>;
+  return (
+    <span className={className}>
+      {parts.map((p, i) => {
+        if (p.type === "link") {
+          const href = p.value.startsWith("http") ? p.value : `https://${p.value}`;
+          return <a key={i} href={href} target="_blank" rel="noopener noreferrer" className="underline break-all hover:opacity-80">{p.value}</a>;
+        }
+        return <span key={i}>{p.value}</span>;
+      })}
+    </span>
+  );
+}
+
+function extractFirstUrl(text: string): string | null {
+  URL_RE.lastIndex = 0;
+  const m = URL_RE.exec(text);
+  if (!m) return null;
+  return m[0].startsWith("http") ? m[0] : `https://${m[0]}`;
+}
+
+function LinkPreview({ url }: { url: string }) {
+  const [meta, setMeta] = useState<{ title: string | null; description: string | null; image: string | null; siteName: string | null } | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`/api/og-meta?url=${encodeURIComponent(url)}`)
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (!cancelled && d && (d.title || d.image)) setMeta(d); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [url]);
+  if (!meta) return null;
+  const domain = (() => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; } })();
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer" className="block mt-1 rounded-lg overflow-hidden border border-white/10 bg-black/20 hover:bg-black/30 transition-colors max-w-[260px]">
+      {meta.image && <img src={meta.image} alt="" className="w-full h-[120px] object-cover" onError={e => (e.currentTarget.style.display = "none")} />}
+      <div className="px-2.5 py-2">
+        {domain && <p className="text-[10px] text-white/40 truncate">{meta.siteName || domain}</p>}
+        {meta.title && <p className="text-[12px] font-semibold leading-tight line-clamp-2 mt-0.5">{meta.title}</p>}
+        {meta.description && <p className="text-[10px] text-white/50 leading-tight line-clamp-2 mt-0.5">{meta.description}</p>}
+      </div>
+    </a>
+  );
+}
+
 interface ReceiptMeta { orderId: string; productName: string; productImage?: string; amount: number; quantity?: number; variantLabel?: string; buyerName: string; sellerName: string; }
 interface EscrowMeta { orderId: string; productName: string; amount: number; escrowEvent: string; reason?: string; }
 interface ProductInquiryMeta { productId: string; productName: string; productPrice: number; productImage?: string; postImage?: string; sellerId?: string; }
@@ -939,7 +998,7 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
                               );
                             }
 
-                            return <span className="text-[13px]">{msg.content}</span>;
+                            return <Linkify className="text-[13px]">{msg.content}</Linkify>;
                           })()
                         ) : (
                         <div className={`rounded-2xl text-[13px] leading-[1.4] overflow-hidden ${isCard ? "p-0" : "px-3 py-1"} ${
@@ -1024,11 +1083,14 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
                                     )}
                                   </div>
                                 )}
-                                <p className="text-[12px] px-2 pb-1.5">{msg.content}</p>
+                                <p className="text-[12px] px-2 pb-1.5"><Linkify>{msg.content}</Linkify></p>
                               </div>
                             );
                           })() : (
-                            <span>{msg.content}</span>
+                            <>
+                              <Linkify>{msg.content}</Linkify>
+                              {extractFirstUrl(msg.content) && <LinkPreview url={extractFirstUrl(msg.content)!} />}
+                            </>
                           )}
                           {msg.status === "failed" && (
                             <span className="block text-[10px] text-red-400 px-1">Not connected</span>

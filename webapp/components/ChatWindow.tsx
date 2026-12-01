@@ -49,6 +49,37 @@ function Linkify({ children, className }: { children: string; className?: string
   );
 }
 
+function extractFirstUrl(text: string): string | null {
+  URL_RE.lastIndex = 0;
+  const m = URL_RE.exec(text);
+  if (!m) return null;
+  return m[0].startsWith("http") ? m[0] : `https://${m[0]}`;
+}
+
+function LinkPreview({ url }: { url: string }) {
+  const [meta, setMeta] = useState<{ title: string | null; description: string | null; image: string | null; siteName: string | null } | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`/api/og-meta?url=${encodeURIComponent(url)}`)
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (!cancelled && d && (d.title || d.image)) setMeta(d); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [url]);
+  if (!meta) return null;
+  const domain = (() => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; } })();
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer" className="block mt-1 rounded-lg overflow-hidden border border-white/10 bg-black/20 hover:bg-black/30 transition-colors max-w-[220px]">
+      {meta.image && <img src={meta.image} alt="" className="w-full h-[100px] object-cover" onError={e => (e.currentTarget.style.display = "none")} />}
+      <div className="px-2 py-1.5">
+        {domain && <p className="text-[9px] text-white/40 truncate">{meta.siteName || domain}</p>}
+        {meta.title && <p className="text-[10px] font-semibold leading-tight line-clamp-2 mt-0.5">{meta.title}</p>}
+        {meta.description && <p className="text-[9px] text-white/50 leading-tight line-clamp-2 mt-0.5">{meta.description}</p>}
+      </div>
+    </a>
+  );
+}
+
 function userColor(userId: string) {
   let hash = 0;
   for (let i = 0; i < userId.length; i++) hash = ((hash << 5) - hash + userId.charCodeAt(i)) | 0;
@@ -856,7 +887,10 @@ export default function ChatWindow({ userId }: { userId: string }) {
                               );
                             })()
                           ) : (
-                            <Linkify>{msg.content}</Linkify>
+                            <>
+                              <Linkify>{msg.content}</Linkify>
+                              {extractFirstUrl(msg.content) && <LinkPreview url={extractFirstUrl(msg.content)!} />}
+                            </>
                           )}
                           {msg.status === "failed" && (
                             <span className="block text-[8px] text-red-400">Not connected</span>
