@@ -36,36 +36,7 @@ interface ConnectedStore {
   created_at: string;
 }
 
-// ─── Mock store data ─────────────────────────────────────────────────────────
-
-const MOCK_STORES: ConnectedStore[] = [
-  {
-    id: "mock-1",
-    platform: "custom_api",
-    store_name: "Nike Store",
-    store_url: "https://nikestore.com",
-    connection_status: "active",
-    checkout_configuration: { twedotEnabled: true, externalEnabled: true, defaultCheckout: "twedot" },
-    product_count: 128,
-    last_synced_at: new Date(Date.now() - 2 * 60000).toISOString(),
-    store_image_url: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=128&h=128&fit=crop&q=80",
-    verified: true,
-    created_at: "2026-10-15T10:00:00Z",
-  },
-  {
-    id: "mock-2",
-    platform: "custom_api",
-    store_name: "Bella Styles",
-    store_url: "https://bellastyles.com",
-    connection_status: "active",
-    checkout_configuration: { twedotEnabled: true, externalEnabled: true, defaultCheckout: "twedot" },
-    product_count: 64,
-    last_synced_at: new Date(Date.now() - 5 * 60000).toISOString(),
-    store_image_url: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=128&h=128&fit=crop&q=80",
-    verified: true,
-    created_at: "2026-11-02T14:30:00Z",
-  },
-];
+// ─── No mock data — real API only ────────────────────────────────────────────
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -269,9 +240,9 @@ export default function ConnectPage() {
     try {
       const res = await apiGet<{ stores: ConnectedStore[] } | ConnectedStore[]>("/integrations");
       const list = Array.isArray(res) ? res : Array.isArray((res as any)?.stores) ? (res as any).stores : [];
-      setStores(list.length > 0 ? list : MOCK_STORES);
+      setStores(list);
     } catch {
-      setStores(MOCK_STORES);
+      setStores([]);
     }
   }, []);
 
@@ -316,6 +287,7 @@ export default function ConnectPage() {
               </p>
 
               <button
+                onClick={() => router.push("/connect/new")}
                 className="mt-6 inline-flex items-center gap-2 rounded-full"
                 style={{ background: "#1a1a2e", color: "#ffffff", padding: "12px 28px", fontSize: 14, fontWeight: 600, boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}
               >
@@ -344,41 +316,41 @@ export default function ConnectPage() {
               <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--text)" }}>Supported Platforms</h2>
               <p style={{ marginTop: 4, fontSize: 13, color: "var(--light-text)" }}>Choose a platform to connect your store</p>
             </div>
-            <button className="flex items-center gap-1" style={{ fontSize: 13, fontWeight: 600, color: "#6B4EFF" }}>
+            <button onClick={() => router.push("/connect/new")} className="flex items-center gap-1" style={{ fontSize: 13, fontWeight: 600, color: "#6B4EFF" }}>
               View all platforms
               <IoChevronForward size={14} />
             </button>
           </div>
 
           <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {/* Custom Website */}
+            <button onClick={() => router.push("/connect/new")} className="group flex items-center gap-4 rounded-2xl border border-border bg-background px-4 py-5 text-left transition-all hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5">
+              <CustomWebsiteIcon />
+              <div className="min-w-0 flex-1">
+                <p style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>Custom Website</p>
+                <p style={{ marginTop: 3, fontSize: 11, color: "var(--light-text)" }}>Connect any website with an API</p>
+              </div>
+              <IoChevronForward size={16} className="flex-shrink-0 text-light-text transition-colors group-hover:text-primary" />
+            </button>
+
             {/* Shopify */}
-            <button className="group flex items-center gap-4 rounded-2xl border border-border bg-background px-4 py-5 text-left transition-all hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5">
+            <button className="group flex items-center gap-4 rounded-2xl border border-border bg-background px-4 py-5 text-left transition-all hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 opacity-70">
               <ShopifyBagLogo size={48} />
               <div className="min-w-0 flex-1">
                 <p style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>Shopify</p>
                 <p style={{ marginTop: 3, fontSize: 11, color: "var(--light-text)" }}>Link your Shopify store</p>
               </div>
-              <IoChevronForward size={16} className="flex-shrink-0 text-light-text transition-colors group-hover:text-primary" />
+              <span className="flex-shrink-0 rounded-full px-2.5 py-0.5" style={{ fontSize: 10, fontWeight: 600, background: "rgba(107,78,255,0.1)", color: "#6B4EFF" }}>Coming Soon</span>
             </button>
 
             {/* WooCommerce */}
-            <button className="group flex items-center gap-4 rounded-2xl border border-border bg-background px-4 py-5 text-left transition-all hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5">
+            <button className="group flex items-center gap-4 rounded-2xl border border-border bg-background px-4 py-5 text-left transition-all hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 opacity-70">
               <WooCommerceLogo size={48} />
               <div className="min-w-0 flex-1">
                 <p style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>WooCommerce</p>
                 <p style={{ marginTop: 3, fontSize: 11, color: "var(--light-text)" }}>Connect your WooCommerce store</p>
               </div>
-              <IoChevronForward size={16} className="flex-shrink-0 text-light-text transition-colors group-hover:text-primary" />
-            </button>
-
-            {/* Other Platforms */}
-            <button className="group flex items-center gap-4 rounded-2xl border border-border bg-background px-4 py-5 text-left transition-all hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5">
-              <OtherPlatformsIcon />
-              <div className="min-w-0 flex-1">
-                <p style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>Custom Connect</p>
-                <p style={{ marginTop: 3, fontSize: 11, color: "var(--light-text)" }}>Use our API for custom integrations</p>
-              </div>
-              <IoChevronForward size={16} className="flex-shrink-0 text-light-text transition-colors group-hover:text-primary" />
+              <span className="flex-shrink-0 rounded-full px-2.5 py-0.5" style={{ fontSize: 10, fontWeight: 600, background: "rgba(107,78,255,0.1)", color: "#6B4EFF" }}>Coming Soon</span>
             </button>
           </div>
         </section>
@@ -398,6 +370,7 @@ export default function ConnectPage() {
               </div>
             </div>
             <button
+              onClick={() => router.push("/connect/new")}
               className="flex items-center gap-2 rounded-full"
               style={{ background: "#1a1a2e", color: "#ffffff", padding: "10px 22px", fontSize: 13, fontWeight: 600 }}
             >
@@ -434,6 +407,14 @@ export default function ConnectPage() {
                 <p style={{ maxWidth: 300, fontSize: 13, color: "var(--light-text)" }}>
                   Connect your first store and start showing your products to the Twedot network.
                 </p>
+                <button
+                  onClick={() => router.push("/connect/new")}
+                  className="mt-3 inline-flex items-center gap-2 rounded-full"
+                  style={{ background: "#6B4EFF", color: "#ffffff", padding: "10px 24px", fontSize: 13, fontWeight: 600 }}
+                >
+                  Connect a Store
+                  <IoChevronForward size={14} />
+                </button>
               </div>
             ) : (
               <div className="divide-y divide-border">
@@ -552,10 +533,11 @@ export default function ConnectPage() {
             </div>
 
             <button
+              onClick={() => router.push("/connect/new")}
               className="hidden flex-shrink-0 items-center gap-2 rounded-full md:flex"
               style={{ background: "#1a1a2e", color: "#ffffff", padding: "12px 28px", fontSize: 14, fontWeight: 600, boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}
             >
-              Learn More
+              Connect Now
               <IoChevronForward size={15} />
             </button>
           </div>
