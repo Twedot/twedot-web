@@ -108,7 +108,7 @@ export default function ConnectNewStorePage() {
 
   return (
     <div className="h-[calc(100vh-3.5rem)] overflow-y-auto">
-      <div className="mx-auto max-w-[600px] px-5 py-6 md:px-8">
+      <div className="mx-auto max-w-[720px] px-5 py-6 md:px-8">
 
         {/* Header */}
         <div className="flex items-center gap-3 mb-8">
@@ -147,53 +147,44 @@ export default function ConnectNewStorePage() {
 
         {/* ═══ Step 1: Platform ═══ */}
         {step === "platform" && (
-          <div className="space-y-3">
+          <div className="grid grid-cols-3 gap-4">
             <button
               onClick={() => { set("platform", "custom_api"); setStep("url"); }}
-              className="group w-full flex items-center gap-4 rounded-2xl border border-border bg-background px-5 py-5 text-left transition-all hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5"
+              className="group flex flex-col items-center gap-3 rounded-2xl border border-border bg-background px-4 py-6 text-center transition-all hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5"
             >
-              <div className="flex items-center justify-center rounded-xl" style={{ width: 56, height: 56, background: "#EDE9FE" }}>
+              <div className="flex items-center justify-center rounded-xl" style={{ width: 56, height: 56, background: "rgba(107,78,255,0.1)" }}>
                 <IoGlobeOutline size={28} style={{ color: "#6B4EFF" }} />
               </div>
-              <div className="flex-1 min-w-0">
-                <p style={{ fontSize: 15, fontWeight: 700, color: "var(--text)" }}>Custom Website</p>
-                <p style={{ fontSize: 12, color: "var(--light-text)", marginTop: 2 }}>Connect any website with an API</p>
+              <div>
+                <p style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>Custom Website</p>
+                <p style={{ fontSize: 11, color: "var(--light-text)", marginTop: 3 }}>Connect any website with an API</p>
               </div>
-              <IoChevronForward size={18} className="text-light-text group-hover:text-primary transition-colors" />
             </button>
 
             <button
-              onClick={() => { set("platform", "shopify"); setStep("url"); }}
-              className="group w-full flex items-center gap-4 rounded-2xl border border-border bg-background px-5 py-5 text-left transition-all hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5"
+              className="group flex flex-col items-center gap-3 rounded-2xl border border-border bg-background px-4 py-6 text-center transition-all opacity-50 cursor-not-allowed"
             >
               <div className="flex items-center justify-center" style={{ width: 56, height: 56 }}>
                 <ShopifyIcon />
               </div>
-              <div className="flex-1 min-w-0">
-                <p style={{ fontSize: 15, fontWeight: 700, color: "var(--text)" }}>Shopify</p>
-                <p style={{ fontSize: 12, color: "var(--light-text)", marginTop: 2 }}>Connect your Shopify store</p>
+              <div>
+                <p style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>Shopify</p>
+                <p style={{ fontSize: 11, color: "var(--light-text)", marginTop: 3 }}>Link your Shopify store</p>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="rounded-full px-2.5 py-0.5" style={{ fontSize: 10, fontWeight: 600, background: "rgba(107,78,255,0.1)", color: "#6B4EFF" }}>Coming Soon</span>
-                <IoChevronForward size={18} className="text-light-text" />
-              </div>
+              <span className="rounded-full px-2.5 py-0.5" style={{ fontSize: 10, fontWeight: 600, background: "rgba(107,78,255,0.1)", color: "#6B4EFF" }}>Coming Soon</span>
             </button>
 
             <button
-              onClick={() => { set("platform", "woocommerce"); setStep("url"); }}
-              className="group w-full flex items-center gap-4 rounded-2xl border border-border bg-background px-5 py-5 text-left transition-all hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5"
+              className="group flex flex-col items-center gap-3 rounded-2xl border border-border bg-background px-4 py-6 text-center transition-all opacity-50 cursor-not-allowed"
             >
               <div className="flex items-center justify-center" style={{ width: 56, height: 56 }}>
                 <WooIcon />
               </div>
-              <div className="flex-1 min-w-0">
-                <p style={{ fontSize: 15, fontWeight: 700, color: "var(--text)" }}>WooCommerce</p>
-                <p style={{ fontSize: 12, color: "var(--light-text)", marginTop: 2 }}>Connect your WooCommerce store</p>
+              <div>
+                <p style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>WooCommerce</p>
+                <p style={{ fontSize: 11, color: "var(--light-text)", marginTop: 3 }}>Connect your WooCommerce store</p>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="rounded-full px-2.5 py-0.5" style={{ fontSize: 10, fontWeight: 600, background: "rgba(107,78,255,0.1)", color: "#6B4EFF" }}>Coming Soon</span>
-                <IoChevronForward size={18} className="text-light-text" />
-              </div>
+              <span className="rounded-full px-2.5 py-0.5" style={{ fontSize: 10, fontWeight: 600, background: "rgba(107,78,255,0.1)", color: "#6B4EFF" }}>Coming Soon</span>
             </button>
           </div>
         )}
