@@ -55,7 +55,14 @@ const INITIAL: FormState = {
   defaultCheckout: "twedot",
 };
 
-const C = { green: "#7CB342", dark: "#1a1a2e", accent: "#6B4EFF" };
+const C = {
+  red: "#FF4757",
+  green: "#2ED573",
+  blue: "#1E90FF",
+  orange: "#FFA502",
+  dark: "#1a1a2e",
+  accent: "#6B4EFF",
+};
 
 function ShopifyIcon() {
   return (
@@ -84,13 +91,13 @@ function StorePreview({ name, url }: { name: string; url: string }) {
   return (
     <div className="rounded-2xl border border-border overflow-hidden" style={{ background: "var(--background)" }}>
       {/* Store header banner */}
-      <div className="relative" style={{ height: 100, background: `linear-gradient(135deg, ${C.green}30, ${C.accent}20)` }}>
+      <div className="relative" style={{ height: 100, background: `linear-gradient(135deg, ${C.blue}25, ${C.accent}18, ${C.green}15)` }}>
         <div className="absolute -bottom-6 left-5">
           <div
             className="flex items-center justify-center rounded-2xl border-4"
             style={{ width: 56, height: 56, background: "var(--background)", borderColor: "var(--background)" }}
           >
-            <IoStorefrontOutline size={26} style={{ color: C.green }} />
+            <IoStorefrontOutline size={26} style={{ color: C.blue }} />
           </div>
         </div>
       </div>
@@ -104,14 +111,16 @@ function StorePreview({ name, url }: { name: string; url: string }) {
 
         {/* Mock product grid */}
         <div className="grid grid-cols-2 gap-2.5 mt-4">
-          {[0, 1, 2, 3].map(i => (
+          {[0, 1, 2, 3].map(i => {
+            const cardColors = [C.blue, C.orange, C.green, C.red];
+            return (
             <div key={i} className="rounded-xl overflow-hidden border border-border" style={{ background: "var(--feed-bg)" }}>
-              <div className="relative" style={{ height: 72, background: `linear-gradient(135deg, var(--feed-bg), ${i % 2 === 0 ? C.green : C.accent}08)` }}>
+              <div className="relative" style={{ height: 72, background: `linear-gradient(135deg, var(--feed-bg), ${cardColors[i]}08)` }}>
                 <div className="flex items-center justify-center h-full">
-                  {i === 0 && <IoBagHandleOutline size={24} style={{ color: "var(--light-text)", opacity: 0.4 }} />}
-                  {i === 1 && <IoImageOutline size={24} style={{ color: "var(--light-text)", opacity: 0.4 }} />}
-                  {i === 2 && <IoCartOutline size={24} style={{ color: "var(--light-text)", opacity: 0.4 }} />}
-                  {i === 3 && <IoStarOutline size={24} style={{ color: "var(--light-text)", opacity: 0.4 }} />}
+                  {i === 0 && <IoBagHandleOutline size={24} style={{ color: cardColors[i], opacity: 0.35 }} />}
+                  {i === 1 && <IoImageOutline size={24} style={{ color: cardColors[i], opacity: 0.35 }} />}
+                  {i === 2 && <IoCartOutline size={24} style={{ color: cardColors[i], opacity: 0.35 }} />}
+                  {i === 3 && <IoStarOutline size={24} style={{ color: cardColors[i], opacity: 0.35 }} />}
                 </div>
                 <button className="absolute top-1.5 right-1.5 flex items-center justify-center rounded-full" style={{ width: 22, height: 22, background: "rgba(255,255,255,0.8)" }}>
                   <IoHeartOutline size={12} style={{ color: "var(--light-text)" }} />
@@ -121,16 +130,17 @@ function StorePreview({ name, url }: { name: string; url: string }) {
                 <div className="h-2 rounded-full" style={{ width: "70%", background: "var(--border)" }} />
                 <div className="h-1.5 rounded-full mt-1.5" style={{ width: "40%", background: "var(--border)" }} />
                 <div className="flex items-center justify-between mt-2">
-                  <div className="h-2 rounded-full" style={{ width: 28, background: C.green, opacity: 0.5 }} />
-                  <div className="rounded-full" style={{ width: 18, height: 18, background: `${C.green}15` }}>
+                  <div className="h-2 rounded-full" style={{ width: 28, background: cardColors[i], opacity: 0.4 }} />
+                  <div className="rounded-full" style={{ width: 18, height: 18, background: `${cardColors[i]}15` }}>
                     <div className="flex items-center justify-center h-full">
-                      <IoCartOutline size={10} style={{ color: C.green }} />
+                      <IoCartOutline size={10} style={{ color: cardColors[i] }} />
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         <div className="flex items-center justify-between mt-4 pt-3 border-t" style={{ borderColor: "var(--border)" }}>
@@ -144,7 +154,7 @@ function StorePreview({ name, url }: { name: string; url: string }) {
               <p style={{ fontSize: 9, color: "var(--light-text)" }}>Followers</p>
             </div>
           </div>
-          <div className="rounded-full px-3 py-1" style={{ background: C.green, fontSize: 10, fontWeight: 700, color: "white" }}>
+          <div className="rounded-full px-3 py-1" style={{ background: C.blue, fontSize: 10, fontWeight: 700, color: "white" }}>
             Follow
           </div>
         </div>
@@ -240,11 +250,11 @@ function ConnectNewStoreContent() {
             {/* Hero banner */}
             <div
               className="rounded-2xl overflow-hidden mb-6"
-              style={{ background: `linear-gradient(135deg, ${C.green}20, ${C.accent}10)` }}
+              style={{ background: `linear-gradient(135deg, ${C.blue}15, ${C.accent}10, ${C.orange}08)` }}
             >
               <div className="flex items-center gap-6 p-6">
                 <div className="flex-1">
-                  <span className="inline-block rounded-full px-3 py-1 mb-3" style={{ fontSize: 11, fontWeight: 700, background: `${C.green}20`, color: C.green }}>
+                  <span className="inline-block rounded-full px-3 py-1 mb-3" style={{ fontSize: 11, fontWeight: 700, background: `${C.blue}20`, color: C.blue }}>
                     Twedot Connect
                   </span>
                   <h2 style={{ fontSize: 22, fontWeight: 800, color: "var(--text)", lineHeight: 1.3 }}>
@@ -256,13 +266,13 @@ function ConnectNewStoreContent() {
                 </div>
                 {/* Mini illustration */}
                 <div className="hidden sm:flex flex-col items-center gap-2 flex-shrink-0">
-                  <div className="flex items-center justify-center rounded-2xl" style={{ width: 80, height: 80, background: `${C.green}15` }}>
-                    <IoStorefrontOutline size={40} style={{ color: C.green }} />
+                  <div className="flex items-center justify-center rounded-2xl" style={{ width: 80, height: 80, background: `${C.blue}15` }}>
+                    <IoStorefrontOutline size={40} style={{ color: C.blue }} />
                   </div>
                   <div className="flex gap-1.5">
+                    <div className="rounded-full" style={{ width: 6, height: 6, background: C.red }} />
                     <div className="rounded-full" style={{ width: 6, height: 6, background: C.green }} />
-                    <div className="rounded-full" style={{ width: 6, height: 6, background: C.accent }} />
-                    <div className="rounded-full" style={{ width: 6, height: 6, background: "#FFA502" }} />
+                    <div className="rounded-full" style={{ width: 6, height: 6, background: C.orange }} />
                   </div>
                 </div>
               </div>
@@ -274,11 +284,11 @@ function ConnectNewStoreContent() {
             <div className="space-y-3">
               <button
                 onClick={() => { set("platform", "custom_api"); setStep("setup"); }}
-                className="group w-full flex items-center gap-4 rounded-2xl border border-border p-4 text-left transition-all hover:border-green-400/40 hover:shadow-lg"
+                className="group w-full flex items-center gap-4 rounded-2xl border border-border p-4 text-left transition-all hover:border-blue-400/40 hover:shadow-lg"
                 style={{ background: "var(--background)" }}
               >
-                <div className="flex items-center justify-center rounded-xl flex-shrink-0" style={{ width: 52, height: 52, background: `${C.green}12` }}>
-                  <IoGlobeOutline size={26} style={{ color: C.green }} />
+                <div className="flex items-center justify-center rounded-xl flex-shrink-0" style={{ width: 52, height: 52, background: `${C.blue}12` }}>
+                  <IoGlobeOutline size={26} style={{ color: C.blue }} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
@@ -287,7 +297,7 @@ function ConnectNewStoreContent() {
                   </div>
                   <p style={{ fontSize: 12, color: "var(--light-text)", marginTop: 2 }}>Connect any store with an API</p>
                 </div>
-                <div className="flex items-center justify-center rounded-full flex-shrink-0 transition-all group-hover:scale-110" style={{ width: 36, height: 36, background: C.green }}>
+                <div className="flex items-center justify-center rounded-full flex-shrink-0 transition-all group-hover:scale-110" style={{ width: 36, height: 36, background: C.blue }}>
                   <IoChevronForward size={16} style={{ color: "white" }} />
                 </div>
               </button>
@@ -299,7 +309,7 @@ function ConnectNewStoreContent() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>Shopify</p>
-                    <span style={{ fontSize: 10, fontWeight: 600, color: "#FFA502" }}>Coming Soon</span>
+                    <span style={{ fontSize: 10, fontWeight: 600, color: C.orange }}>Coming Soon</span>
                   </div>
                 </div>
 
@@ -309,7 +319,7 @@ function ConnectNewStoreContent() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>WooCommerce</p>
-                    <span style={{ fontSize: 10, fontWeight: 600, color: "#FFA502" }}>Coming Soon</span>
+                    <span style={{ fontSize: 10, fontWeight: 600, color: C.orange }}>Coming Soon</span>
                   </div>
                 </div>
               </div>
@@ -325,8 +335,8 @@ function ConnectNewStoreContent() {
               {/* Store Name — inline edit style */}
               <div className="rounded-2xl border border-border p-5" style={{ background: "var(--background)" }}>
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="flex items-center justify-center rounded-xl" style={{ width: 36, height: 36, background: `${C.green}12` }}>
-                    <IoStorefrontOutline size={18} style={{ color: C.green }} />
+                  <div className="flex items-center justify-center rounded-xl" style={{ width: 36, height: 36, background: `${C.orange}12` }}>
+                    <IoStorefrontOutline size={18} style={{ color: C.orange }} />
                   </div>
                   <div>
                     <p style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>Store Name</p>
@@ -340,7 +350,7 @@ function ConnectNewStoreContent() {
                   onChange={e => set("storeName", e.target.value)}
                   className="w-full rounded-xl px-4 py-3 text-[15px] font-semibold outline-none transition-all"
                   style={{ background: "var(--feed-bg)", border: "1.5px solid transparent", color: "var(--text)" }}
-                  onFocus={e => e.currentTarget.style.borderColor = C.green}
+                  onFocus={e => e.currentTarget.style.borderColor = C.orange}
                   onBlur={e => e.currentTarget.style.borderColor = "transparent"}
                 />
               </div>
@@ -348,11 +358,11 @@ function ConnectNewStoreContent() {
               {/* Store URL */}
               <div className="rounded-2xl border border-border p-5" style={{ background: "var(--background)" }}>
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="flex items-center justify-center rounded-xl" style={{ width: 36, height: 36, background: `${C.accent}12` }}>
-                    <IoLinkOutline size={18} style={{ color: C.accent }} />
+                  <div className="flex items-center justify-center rounded-xl" style={{ width: 36, height: 36, background: `${C.blue}12` }}>
+                    <IoLinkOutline size={18} style={{ color: C.blue }} />
                   </div>
                   <div>
-                    <p style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>Website URL <span style={{ fontSize: 10, color: "#FF4757", fontWeight: 600 }}>Required</span></p>
+                    <p style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>Website URL <span style={{ fontSize: 10, color: C.red, fontWeight: 600 }}>Required</span></p>
                     <p style={{ fontSize: 11, color: "var(--light-text)" }}>Your store&apos;s web address</p>
                   </div>
                 </div>
@@ -373,8 +383,8 @@ function ConnectNewStoreContent() {
               {form.platform === "custom_api" && (
                 <div className="rounded-2xl border border-border p-5" style={{ background: "var(--background)" }}>
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="flex items-center justify-center rounded-xl" style={{ width: 36, height: 36, background: "#FFA50212" }}>
-                      <IoOpenOutline size={18} style={{ color: "#FFA502" }} />
+                    <div className="flex items-center justify-center rounded-xl" style={{ width: 36, height: 36, background: `${C.green}12` }}>
+                      <IoOpenOutline size={18} style={{ color: C.green }} />
                     </div>
                     <div>
                       <p style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>API Endpoint <span style={{ fontSize: 10, color: "var(--light-text)", fontWeight: 400 }}>Optional</span></p>
@@ -388,15 +398,15 @@ function ConnectNewStoreContent() {
                     onChange={e => set("apiBaseUrl", e.target.value)}
                     className="w-full rounded-xl px-4 py-3 text-[13px] font-mono outline-none transition-all"
                     style={{ background: "var(--feed-bg)", border: "1.5px solid transparent", color: "var(--text)" }}
-                    onFocus={e => e.currentTarget.style.borderColor = "#FFA502"}
+                    onFocus={e => e.currentTarget.style.borderColor = C.green}
                     onBlur={e => e.currentTarget.style.borderColor = "transparent"}
                   />
                 </div>
               )}
 
               {error && (
-                <div className="flex items-center gap-2 rounded-xl px-4 py-3" style={{ background: "#FF47570A", border: "1px solid #FF475720" }}>
-                  <IoCloseCircle size={16} style={{ color: "#FF4757", flexShrink: 0 }} />
+                <div className="flex items-center gap-2 rounded-xl px-4 py-3" style={{ background: `${C.red}0A`, border: `1px solid ${C.red}20` }}>
+                  <IoCloseCircle size={16} style={{ color: C.red, flexShrink: 0 }} />
                   <p style={{ fontSize: 12, color: "var(--text)" }}>{error}</p>
                 </div>
               )}
@@ -409,7 +419,7 @@ function ConnectNewStoreContent() {
                 }}
                 disabled={!canProceedSetup}
                 className="w-full flex items-center justify-center gap-2 rounded-xl py-3.5 text-white font-bold transition-all disabled:opacity-30"
-                style={{ background: C.green, fontSize: 15 }}
+                style={{ background: C.blue, fontSize: 15 }}
               >
                 Continue
                 <IoChevronForward size={16} />
@@ -442,11 +452,11 @@ function ConnectNewStoreContent() {
               {/* API Key */}
               <div className="rounded-2xl border border-border p-5" style={{ background: "var(--background)" }}>
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="flex items-center justify-center rounded-xl" style={{ width: 36, height: 36, background: "#FFA50212" }}>
-                    <IoKeyOutline size={18} style={{ color: "#FFA502" }} />
+                  <div className="flex items-center justify-center rounded-xl" style={{ width: 36, height: 36, background: `${C.orange}12` }}>
+                    <IoKeyOutline size={18} style={{ color: C.orange }} />
                   </div>
                   <div>
-                    <p style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>API Key <span style={{ fontSize: 10, color: "#FF4757", fontWeight: 600 }}>Required</span></p>
+                    <p style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>API Key <span style={{ fontSize: 10, color: C.red, fontWeight: 600 }}>Required</span></p>
                     <p style={{ fontSize: 11, color: "var(--light-text)" }}>Your store&apos;s API authentication key</p>
                   </div>
                 </div>
@@ -457,7 +467,7 @@ function ConnectNewStoreContent() {
                   onChange={e => set("apiKey", e.target.value)}
                   className="w-full rounded-xl px-4 py-3 text-[13px] font-mono outline-none transition-all"
                   style={{ background: "var(--feed-bg)", border: "1.5px solid transparent", color: "var(--text)" }}
-                  onFocus={e => e.currentTarget.style.borderColor = "#FFA502"}
+                  onFocus={e => e.currentTarget.style.borderColor = C.orange}
                   onBlur={e => e.currentTarget.style.borderColor = "transparent"}
                 />
               </div>
@@ -465,8 +475,8 @@ function ConnectNewStoreContent() {
               {/* API Secret */}
               <div className="rounded-2xl border border-border p-5" style={{ background: "var(--background)" }}>
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="flex items-center justify-center rounded-xl" style={{ width: 36, height: 36, background: "#FF475712" }}>
-                    <IoLockClosedOutline size={18} style={{ color: "#FF4757" }} />
+                  <div className="flex items-center justify-center rounded-xl" style={{ width: 36, height: 36, background: `${C.red}12` }}>
+                    <IoLockClosedOutline size={18} style={{ color: C.red }} />
                   </div>
                   <div>
                     <p style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>API Secret <span style={{ fontSize: 10, color: "var(--light-text)", fontWeight: 400 }}>Optional</span></p>
@@ -480,14 +490,14 @@ function ConnectNewStoreContent() {
                   onChange={e => set("apiSecret", e.target.value)}
                   className="w-full rounded-xl px-4 py-3 text-[13px] font-mono outline-none transition-all"
                   style={{ background: "var(--feed-bg)", border: "1.5px solid transparent", color: "var(--text)" }}
-                  onFocus={e => e.currentTarget.style.borderColor = "#FF4757"}
+                  onFocus={e => e.currentTarget.style.borderColor = C.red}
                   onBlur={e => e.currentTarget.style.borderColor = "transparent"}
                 />
               </div>
 
               {verifyError && (
-                <div className="flex items-center gap-2 rounded-xl px-4 py-3" style={{ background: "#FF47570A", border: "1px solid #FF475720" }}>
-                  <IoCloseCircle size={16} style={{ color: "#FF4757", flexShrink: 0 }} />
+                <div className="flex items-center gap-2 rounded-xl px-4 py-3" style={{ background: `${C.red}0A`, border: `1px solid ${C.red}20` }}>
+                  <IoCloseCircle size={16} style={{ color: C.red, flexShrink: 0 }} />
                   <p style={{ fontSize: 12, color: "var(--text)" }}>{verifyError}</p>
                 </div>
               )}
@@ -496,7 +506,7 @@ function ConnectNewStoreContent() {
                 onClick={() => { if (canProceedCreds) setStep("checkout"); }}
                 disabled={!canProceedCreds}
                 className="w-full flex items-center justify-center gap-2 rounded-xl py-3.5 text-white font-bold transition-all disabled:opacity-30"
-                style={{ background: C.green, fontSize: 15 }}
+                style={{ background: C.orange, fontSize: 15 }}
               >
                 Continue
                 <IoChevronForward size={16} />
@@ -609,8 +619,8 @@ function ConnectNewStoreContent() {
               )}
 
               {!form.twedotCheckout && !form.externalCheckout && (
-                <div className="flex items-center gap-2 rounded-xl px-4 py-3" style={{ background: "#FF47570A", border: "1px solid #FF475720" }}>
-                  <IoCloseCircle size={16} style={{ color: "#FF4757", flexShrink: 0 }} />
+                <div className="flex items-center gap-2 rounded-xl px-4 py-3" style={{ background: `${C.red}0A`, border: `1px solid ${C.red}20` }}>
+                  <IoCloseCircle size={16} style={{ color: C.red, flexShrink: 0 }} />
                   <p style={{ fontSize: 12, color: "var(--text)" }}>Enable at least one checkout method.</p>
                 </div>
               )}
@@ -619,7 +629,7 @@ function ConnectNewStoreContent() {
                 onClick={handleConnect}
                 disabled={!form.twedotCheckout && !form.externalCheckout}
                 className="w-full flex items-center justify-center gap-2 rounded-xl py-3.5 text-white font-bold transition-all disabled:opacity-30"
-                style={{ background: C.green, fontSize: 15 }}
+                style={{ background: C.accent, fontSize: 15 }}
               >
                 <IoRocketOutline size={18} />
                 Connect Store
@@ -637,9 +647,9 @@ function ConnectNewStoreContent() {
         {/* ── VERIFYING ──────────────────────────────────────────── */}
         {step === "verifying" && (
           <div className="flex flex-col items-center justify-center py-24 gap-6">
-            <div className="flex items-center justify-center rounded-full" style={{ width: 80, height: 80, background: `${C.green}10` }}>
+            <div className="flex items-center justify-center rounded-full" style={{ width: 80, height: 80, background: `${C.blue}10` }}>
               <div className="animate-spin">
-                <IoRefreshOutline size={36} style={{ color: C.green }} />
+                <IoRefreshOutline size={36} style={{ color: C.blue }} />
               </div>
             </div>
             <div className="text-center">
@@ -671,7 +681,7 @@ function ConnectNewStoreContent() {
               <button
                 onClick={() => router.push("/connect")}
                 className="flex items-center gap-2 rounded-xl px-6 py-3 text-white text-sm font-bold"
-                style={{ background: C.green }}
+                style={{ background: C.blue }}
               >
                 <IoStorefrontOutline size={16} />
                 View Stores
@@ -698,7 +708,7 @@ export default function ConnectNewStorePage() {
   return (
     <Suspense fallback={
       <div className="flex items-center justify-center h-[calc(100vh-3.5rem)]">
-        <IoRefreshOutline size={32} className="animate-spin" style={{ color: "#7CB342" }} />
+        <IoRefreshOutline size={32} className="animate-spin" style={{ color: "#6B4EFF" }} />
       </div>
     }>
       <ConnectNewStoreContent />
