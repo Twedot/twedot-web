@@ -324,7 +324,7 @@ export default function ConnectPage() {
 
           <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {/* Custom Website */}
-            <button onClick={() => router.push("/connect/new")} className="group flex items-center gap-4 rounded-2xl border border-border bg-background px-4 py-5 text-left transition-all hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5">
+            <button onClick={() => router.push("/connect/new?platform=custom_api")} className="group flex items-center gap-4 rounded-2xl border border-border bg-background px-4 py-5 text-left transition-all hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5">
               <CustomWebsiteIcon />
               <div className="min-w-0 flex-1">
                 <p style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>Custom Website</p>
