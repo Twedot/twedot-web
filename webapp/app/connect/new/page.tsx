@@ -1,8 +1,6 @@
 "use client";
 
-export const dynamic = "force-dynamic";
-
-import { useState, useEffect } from "react";
+import { Suspense, useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   IoArrowBack,
@@ -79,6 +77,14 @@ function WooIcon() {
 }
 
 export default function ConnectNewStorePage() {
+  return (
+    <Suspense fallback={<div className="flex items-center justify-center h-[calc(100vh-3.5rem)]"><IoRefreshOutline size={32} className="animate-spin" style={{ color: "#1E90FF" }} /></div>}>
+      <ConnectNewStoreContent />
+    </Suspense>
+  );
+}
+
+function ConnectNewStoreContent() {
   const { isAuthenticated, isLoading } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
