@@ -12,6 +12,7 @@ import {
   IoOpenOutline,
   IoLinkOutline,
   IoWalletOutline,
+  IoGlobeOutline,
 } from "react-icons/io5";
 import { useAuth } from "@/lib/AuthContext";
 import { apiGet } from "@/lib/api";
@@ -75,14 +76,9 @@ function WooCommerceLogo({ size = 48 }: { size?: number }) {
 
 function CustomWebsiteIcon() {
   return (
-    <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-      <rect width="48" height="48" rx="12" fill="#EDE9FE"/>
-      <circle cx="24" cy="24" r="12" stroke="#6B4EFF" strokeWidth="2.2" fill="none"/>
-      <ellipse cx="24" cy="24" rx="6" ry="12" stroke="#6B4EFF" strokeWidth="2" fill="none"/>
-      <line x1="12" y1="24" x2="36" y2="24" stroke="#6B4EFF" strokeWidth="2"/>
-      <line x1="14" y1="18" x2="34" y2="18" stroke="#6B4EFF" strokeWidth="1.4"/>
-      <line x1="14" y1="30" x2="34" y2="30" stroke="#6B4EFF" strokeWidth="1.4"/>
-    </svg>
+    <div className="flex items-center justify-center rounded-xl flex-shrink-0" style={{ width: 48, height: 48, background: "rgba(30,144,255,0.12)" }}>
+      <IoGlobeOutline size={26} style={{ color: "#1E90FF" }} />
+    </div>
   );
 }
 
