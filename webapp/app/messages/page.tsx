@@ -6,9 +6,9 @@ import { useChatStore, type ChatContact } from "@/lib/chatStore";
 import { chatSocket, type ChatMessage } from "@/lib/chatSocket";
 import { AuthStorage } from "@/lib/authStorage";
 import { apiUploadFile } from "@/lib/api";
-import { IoArrowBack, IoSend, IoHappyOutline, IoImageOutline, IoCloseCircle, IoShieldCheckmarkOutline, IoCheckmarkCircle, IoAlertCircleOutline, IoVideocamOutline, IoDocumentOutline, IoMicOutline, IoStopCircleOutline, IoPlay, IoPause, IoPlayOutline, IoPauseOutline, IoVolumeMute, IoVolumeHigh, IoExpand, IoCloseOutline, IoArrowUndoOutline, IoHappySharp } from "react-icons/io5";
+import { IoArrowBack, IoSend, IoHappyOutline, IoImageOutline, IoCloseCircle, IoShieldCheckmarkOutline, IoCheckmarkCircle, IoAlertCircleOutline, IoVideocamOutline, IoDocumentOutline, IoMicOutline, IoStopCircleOutline, IoPlay, IoPause, IoPlayOutline, IoPauseOutline, IoVolumeMute, IoVolumeHigh, IoExpand, IoCloseOutline, IoArrowUndoOutline, IoArrowRedoOutline, IoHappySharp, IoClose } from "react-icons/io5";
 import RankBadge from "@/components/RankBadge";
-import { apiGet } from "@/lib/api";
+import { apiGet, apiPost } from "@/lib/api";
 import { useJobSocket } from "@/lib/jobSocket";
 import dynamic from "next/dynamic";
 import ProductBuyModal from "@/components/ProductBuyModal";
@@ -566,6 +566,20 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
   const { socket: ioSocket } = useJobSocket();
   const [reactions, setReactions] = useState<Record<string, Record<string, string[]>>>({});
   const [buyModal, setBuyModal] = useState<{ productId: string; sellerId: string } | null>(null);
+  const [forwardMsg, setForwardMsg] = useState<import("@/lib/chatSocket").ChatMessage | null>(null);
+  const doForward = useCallback((targetUserId: string) => {
+    if (!forwardMsg || !myUserId) return;
+    chatSocket.send(targetUserId, forwardMsg.content, forwardMsg.messageType);
+    try {
+      apiPost("/messages/forward", {
+        originalMessageId: forwardMsg.id,
+        chainRootId: forwardMsg.id,
+        recipientId: targetUserId,
+        hopMessageId: `${Date.now()}-fwd`,
+      }).catch(() => {});
+    } catch {}
+    setForwardMsg(null);
+  }, [forwardMsg, myUserId]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -939,6 +953,9 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
                           <button className="p-0.5 rounded-full bg-black/40 text-white/80 hover:text-white hover:bg-black/60" onClick={() => setReplyTo(msg)}>
                             <IoArrowUndoOutline size={12} />
                           </button>
+                          <button className="p-0.5 rounded-full bg-black/40 text-white/80 hover:text-white hover:bg-black/60" onClick={() => setForwardMsg(msg)}>
+                            <IoArrowRedoOutline size={12} />
+                          </button>
                         </div>
                         {isMedia ? (
                           (() => {
@@ -954,6 +971,7 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
                                 }
                               } catch { /* not JSON */ }
                             }
+                            mediaUrls = mediaUrls.filter(u => u.startsWith("http"));
                             if (mediaUrls.length === 0 && msg.messageType === "image" && msg.content.startsWith("http")) {
                               mediaUrls = [msg.content];
                             }
@@ -998,7 +1016,20 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
                               );
                             }
 
-                            return <Linkify className="text-[13px]">{msg.content}</Linkify>;
+                            return (
+                              <div
+                                className="rounded-xl overflow-hidden p-[1px] relative"
+                                style={{ backgroundColor: isMine ? color : undefined, borderTopRightRadius: isMine ? 4 : 12, borderTopLeftRadius: !isMine ? 4 : 12 }}
+                              >
+                                <div className="flex flex-col items-center justify-center gap-1 rounded-[11px]" style={{ width: 220, height: 130, background: "var(--feed-bg)" }}>
+                                  <IoImageOutline size={24} className="text-light-text" style={{ opacity: 0.5 }} />
+                                  <span className="text-[9px] text-light-text">Media unavailable</span>
+                                </div>
+                                <div className="absolute bottom-1.5 right-2 bg-black/50 rounded-full px-1.5 py-0.5">
+                                  <span className="text-[10px] text-white/90">{timeLabel(toDate(msg.timestamp))}</span>
+                                </div>
+                              </div>
+                            );
                           })()
                         ) : (
                         <div className={`rounded-2xl text-[13px] leading-[1.4] overflow-hidden ${isCard ? "p-0" : "px-3 py-1"} ${
@@ -1344,6 +1375,39 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
           sellerId={buyModal.sellerId}
           onClose={() => setBuyModal(null)}
         />
+      )}
+      {forwardMsg && (
+        <div className="fixed inset-0 z-[200] bg-black/60 flex items-center justify-center" onClick={() => setForwardMsg(null)}>
+          <div className="bg-background border border-border rounded-xl w-[280px] max-h-[360px] overflow-hidden" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center justify-between px-3 py-2 border-b border-border">
+              <span className="text-[12px] font-bold text-text">Forward to</span>
+              <button onClick={() => setForwardMsg(null)} className="text-light-text hover:text-text"><IoClose size={16} /></button>
+            </div>
+            <div className="overflow-y-auto max-h-[300px] py-1">
+              {(() => {
+                const allThreads = Array.from(useChatStore.getState().threads.entries())
+                  .filter(([id]) => id !== userId)
+                  .sort((a, b) => {
+                    const tA = a[1].lastMessage?.timestamp ? new Date(a[1].lastMessage.timestamp).getTime() : 0;
+                    const tB = b[1].lastMessage?.timestamp ? new Date(b[1].lastMessage.timestamp).getTime() : 0;
+                    return tB - tA;
+                  });
+                if (allThreads.length === 0) {
+                  return <p className="text-center text-light-text text-[11px] py-6">No conversations to forward to</p>;
+                }
+                return allThreads.map(([id, t]) => (
+                  <button key={id} onClick={() => doForward(id)} className="flex w-full items-center gap-2 px-3 py-2 hover:bg-feed-bg transition-colors text-left">
+                    {t.contact.photo
+                      ? <img src={t.contact.photo} alt="" className="w-8 h-8 rounded-full object-cover flex-shrink-0" />
+                      : <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-[10px] font-bold text-text flex-shrink-0">{t.contact.name?.[0]?.toUpperCase() ?? "?"}</div>
+                    }
+                    <span className="text-[12px] font-semibold text-text truncate">{t.contact.name}</span>
+                  </button>
+                ));
+              })()}
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

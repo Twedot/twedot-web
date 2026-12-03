@@ -6,7 +6,7 @@ import { useChatStore } from "@/lib/chatStore";
 import { chatSocket, type ChatMessage, type ProductInquiryMeta } from "@/lib/chatSocket";
 import { AuthStorage } from "@/lib/authStorage";
 import { apiUploadFile, apiPost, apiGet } from "@/lib/api";
-import { IoClose, IoChevronDown, IoSend, IoHappyOutline, IoImageOutline, IoCloseCircle, IoCartOutline, IoCheckmarkCircle, IoShieldCheckmarkOutline, IoAlertCircleOutline, IoPlay, IoPause, IoPlayOutline, IoPauseOutline, IoVolumeMute, IoVolumeHigh, IoExpand, IoMicOutline, IoCloseOutline, IoCopyOutline, IoArrowUndoOutline, IoTrashOutline } from "react-icons/io5";
+import { IoClose, IoChevronDown, IoSend, IoHappyOutline, IoImageOutline, IoCloseCircle, IoCartOutline, IoCheckmarkCircle, IoShieldCheckmarkOutline, IoAlertCircleOutline, IoPlay, IoPause, IoPlayOutline, IoPauseOutline, IoVolumeMute, IoVolumeHigh, IoExpand, IoMicOutline, IoCloseOutline, IoCopyOutline, IoArrowUndoOutline, IoArrowRedoOutline, IoTrashOutline } from "react-icons/io5";
 import RankBadge from "@/components/RankBadge";
 import dynamic from "next/dynamic";
 import ProductBuyModal from "@/components/ProductBuyModal";
@@ -633,6 +633,27 @@ export default function ChatWindow({ userId }: { userId: string }) {
     } catch {}
   }, [ctxMenu, userId, removeMessage]);
 
+  const [forwardMsg, setForwardMsg] = useState<ChatMessage | null>(null);
+  const handleForward = useCallback(() => {
+    if (!ctxMenu) return;
+    setForwardMsg(ctxMenu.msg);
+    setCtxMenu(null);
+  }, [ctxMenu]);
+
+  const doForward = useCallback((targetUserId: string) => {
+    if (!forwardMsg || !myUserId) return;
+    chatSocket.send(targetUserId, forwardMsg.content, forwardMsg.messageType);
+    try {
+      apiPost("/messages/forward", {
+        originalMessageId: forwardMsg.id,
+        chainRootId: forwardMsg.id,
+        recipientId: targetUserId,
+        hopMessageId: `${Date.now()}-fwd`,
+      }).catch(() => {});
+    } catch {}
+    setForwardMsg(null);
+  }, [forwardMsg, myUserId]);
+
   if (!thread) return null;
   const { contact, messages, isTyping, isOnline } = thread;
   const grouped = groupMessages(messages);
@@ -727,6 +748,7 @@ export default function ChatWindow({ userId }: { userId: string }) {
                                 }
                               } catch { /* not JSON */ }
                             }
+                            mediaUrls = mediaUrls.filter(u => u.startsWith("http"));
                             if (mediaUrls.length === 0 && msg.messageType === "image" && msg.content.startsWith("http")) {
                               mediaUrls = [msg.content];
                             }
@@ -771,7 +793,20 @@ export default function ChatWindow({ userId }: { userId: string }) {
                               );
                             }
 
-                            return <Linkify className="text-[11px]">{msg.content}</Linkify>;
+                            return (
+                              <div
+                                className="rounded-xl overflow-hidden p-[1px] relative"
+                                style={{ backgroundColor: isMine ? color : "var(--feed-bg)", borderTopRightRadius: isMine ? 3 : 12, borderTopLeftRadius: !isMine ? 3 : 12 }}
+                              >
+                                <div className="flex flex-col items-center justify-center gap-1 rounded-[11px]" style={{ width: 170, height: 100, background: "var(--feed-bg)" }}>
+                                  <IoImageOutline size={24} className="text-light-text" style={{ opacity: 0.5 }} />
+                                  <span className="text-[9px] text-light-text">Media unavailable</span>
+                                </div>
+                                <div className="absolute bottom-1 right-1.5 bg-black/50 rounded-full px-1 py-0.5">
+                                  <span className="text-[8px] text-white/90">{timeLabel(toDate(msg.timestamp))}</span>
+                                </div>
+                              </div>
+                            );
                           })()
                         ) : isProductInquiry ? (
                           (() => {
@@ -1030,6 +1065,9 @@ export default function ChatWindow({ userId }: { userId: string }) {
           <button onClick={handleReply} className="flex w-full items-center gap-2 px-3 py-1.5 text-text hover:bg-feed-bg">
             <IoArrowUndoOutline size={13} className="shrink-0" /> Reply
           </button>
+          <button onClick={handleForward} className="flex w-full items-center gap-2 px-3 py-1.5 text-text hover:bg-feed-bg">
+            <IoArrowRedoOutline size={13} className="shrink-0" /> Forward
+          </button>
           <button onClick={handleDelete} className="flex w-full items-center gap-2 px-3 py-1.5 text-red-400 hover:bg-feed-bg">
             <IoTrashOutline size={13} className="shrink-0" /> Delete
           </button>
@@ -1069,6 +1107,40 @@ export default function ChatWindow({ userId }: { userId: string }) {
           sellerId={buyModal.sellerId}
           onClose={() => setBuyModal(null)}
         />
+      )}
+
+      {forwardMsg && (
+        <div className="fixed inset-0 z-[200] bg-black/60 flex items-center justify-center" onClick={() => setForwardMsg(null)}>
+          <div className="bg-background border border-border rounded-xl w-[260px] max-h-[320px] overflow-hidden" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center justify-between px-3 py-2 border-b border-border">
+              <span className="text-[12px] font-bold text-text">Forward to</span>
+              <button onClick={() => setForwardMsg(null)} className="text-light-text hover:text-text"><IoClose size={16} /></button>
+            </div>
+            <div className="overflow-y-auto max-h-[260px] py-1">
+              {(() => {
+                const allThreads = Array.from(useChatStore.getState().threads.entries())
+                  .filter(([id]) => id !== userId)
+                  .sort((a, b) => {
+                    const tA = a[1].lastMessage?.timestamp ? new Date(a[1].lastMessage.timestamp).getTime() : 0;
+                    const tB = b[1].lastMessage?.timestamp ? new Date(b[1].lastMessage.timestamp).getTime() : 0;
+                    return tB - tA;
+                  });
+                if (allThreads.length === 0) {
+                  return <p className="text-center text-light-text text-[11px] py-6">No conversations to forward to</p>;
+                }
+                return allThreads.map(([id, t]) => (
+                  <button key={id} onClick={() => doForward(id)} className="flex w-full items-center gap-2 px-3 py-2 hover:bg-feed-bg transition-colors text-left">
+                    {t.contact.photo
+                      ? <img src={t.contact.photo} alt="" className="w-7 h-7 rounded-full object-cover flex-shrink-0" />
+                      : <div className="w-7 h-7 rounded-full bg-primary/20 flex items-center justify-center text-[10px] font-bold text-text flex-shrink-0">{t.contact.name?.[0]?.toUpperCase() ?? "?"}</div>
+                    }
+                    <span className="text-[11px] font-semibold text-text truncate">{t.contact.name}</span>
+                  </button>
+                ));
+              })()}
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
