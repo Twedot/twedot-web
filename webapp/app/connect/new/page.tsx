@@ -200,13 +200,42 @@ function ConnectNewStoreContent() {
   const searchParams = useSearchParams();
   const preselectedPlatform = searchParams.get("platform") as Platform | null;
 
-  const [step, setStep] = useState<Step>(preselectedPlatform ? "setup" : "platform");
-  const [form, setForm] = useState<FormState>({
-    ...INITIAL,
-    platform: preselectedPlatform || "custom_api",
+  const STORAGE_KEY = "twedot_connect_draft";
+
+  const [step, setStep] = useState<Step>(() => {
+    if (typeof window === "undefined") return preselectedPlatform ? "setup" : "platform";
+    try {
+      const saved = sessionStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.step && parsed.step !== "verifying" && parsed.step !== "done") return parsed.step as Step;
+      }
+    } catch {}
+    return preselectedPlatform ? "setup" : "platform";
   });
+
+  const [form, setForm] = useState<FormState>(() => {
+    if (typeof window === "undefined") return { ...INITIAL, platform: preselectedPlatform || "custom_api" };
+    try {
+      const saved = sessionStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.form) return { ...INITIAL, ...parsed.form, platform: preselectedPlatform || parsed.form.platform || "custom_api" };
+      }
+    } catch {}
+    return { ...INITIAL, platform: preselectedPlatform || "custom_api" };
+  });
+
   const [error, setError] = useState("");
   const [verifyError, setVerifyError] = useState("");
+
+  useEffect(() => {
+    if (step === "done") {
+      sessionStorage.removeItem(STORAGE_KEY);
+      return;
+    }
+    try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ step, form })); } catch {}
+  }, [step, form]);
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) router.replace("/login");
