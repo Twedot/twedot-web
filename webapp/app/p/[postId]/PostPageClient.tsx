@@ -864,8 +864,8 @@ export default function PostPageClient() {
                     onClick={handleToggleFollow}
                     className={`flex-shrink-0 rounded-full px-4 py-1.5 text-[12px] font-bold transition-colors ${
                       isFollowingAuthor
-                        ? "border border-border text-text hover:bg-feed-bg"
-                        : "bg-primary text-black hover:opacity-90"
+                        ? "border border-border text-text hover:bg-foreground/10"
+                        : "bg-foreground text-background hover:opacity-90"
                     }`}
                   >
                     {isFollowingAuthor ? "Following" : "Follow"}

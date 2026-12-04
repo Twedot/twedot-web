@@ -57,8 +57,8 @@ function VendorRow({
         onClick={onToggleFollow}
         className={`flex-shrink-0 rounded-full px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
           isFollowing
-            ? "border border-border bg-feed-bg text-text hover:bg-border/40"
-            : "bg-primary text-black hover:opacity-90"
+            ? "border border-border text-text hover:bg-foreground/10"
+            : "bg-foreground text-background hover:opacity-90"
         }`}
       >
         {isFollowing ? "Following" : "Follow"}

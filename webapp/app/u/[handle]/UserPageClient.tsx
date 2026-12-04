@@ -296,8 +296,8 @@ export default function UserPageClient() {
               onClick={handleToggleFollow}
               className={`flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
                 isFollowing
-                  ? "bg-primary/10 text-[#6B4EFF] hover:bg-primary/20"
-                  : "bg-primary text-black hover:bg-primary/90"
+                  ? "border border-border text-text hover:bg-foreground/10"
+                  : "bg-foreground text-background hover:opacity-90"
               }`}
             >
               <IoPersonAddOutline size={13} />

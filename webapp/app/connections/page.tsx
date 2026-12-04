@@ -56,11 +56,11 @@ function PersonRow({
         className="min-w-0 flex-1 text-left"
       >
         <div className="flex items-center gap-1.5">
-          <span className="truncate text-[13px] font-semibold text-text">{person.name ?? "Unknown"}</span>
+          <span className="truncate text-[13px] font-bold text-text">{person.name ?? "Unknown"}</span>
           <RankBadge activityScore={person.global_activity_score ?? 0} rankVisible={person.rank_visible ?? true} />
         </div>
         {person.occupation && (
-          <p className="truncate text-[11px] text-light-text">{person.occupation}</p>
+          <p className="truncate text-[11px] font-bold text-text">{person.occupation}</p>
         )}
       </button>
       {!isMe && (
@@ -68,8 +68,8 @@ function PersonRow({
           onClick={onToggle}
           className={`flex-shrink-0 rounded-full px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
             isFollowing
-              ? "border border-border bg-feed-bg text-text hover:bg-border/40"
-              : "bg-primary text-black hover:opacity-90"
+              ? "border border-border text-text hover:bg-foreground/10"
+              : "bg-foreground text-background hover:opacity-90"
           }`}
         >
           {isFollowing ? "Following" : isFollower ? "Follow back" : "Follow"}
@@ -153,54 +153,56 @@ function ConnectionsContent() {
 
   return (
     <div className="min-h-full bg-background">
-      {/* Header */}
-      <div className="sticky top-0 z-10 flex items-center gap-2 border-b border-border bg-background px-3 py-3">
-        <button
-          onClick={() => router.back()}
-          className="flex h-8 w-8 items-center justify-center rounded-full text-text hover:bg-feed-bg"
-        >
-          <IoChevronBack size={20} />
-        </button>
-        <h1 className="text-[15px] font-bold text-text">Connections</h1>
-      </div>
-
-      {/* Tab strip */}
-      <div className="flex border-b border-border">
-        {tabs.map((tab) => (
+      <div className="mx-auto max-w-[600px]">
+        {/* Header */}
+        <div className="sticky top-0 z-10 flex items-center gap-2 border-b border-border bg-background px-4 py-3">
           <button
-            key={tab.key}
-            onClick={() => { setActiveTab(tab.key); router.replace(`/connections?tab=${tab.key}`); }}
-            className={`flex-1 py-3 text-[13px] font-semibold transition-colors ${
-              activeTab === tab.key
-                ? "border-b-2 border-primary text-[#6B4EFF]"
-                : "text-light-text hover:text-text"
-            }`}
+            onClick={() => router.back()}
+            className="flex h-8 w-8 items-center justify-center rounded-full text-text hover:bg-feed-bg"
           >
-            {tab.label}
+            <IoChevronBack size={20} />
           </button>
-        ))}
-      </div>
-
-      {loading ? (
-        <div className="flex items-center justify-center py-16 text-sm text-light-text">Loading…</div>
-      ) : activeData.length === 0 ? (
-        <div className="flex items-center justify-center py-16 text-sm text-light-text">
-          {activeTab === "followers" ? "No followers yet." : activeTab === "following" ? "Not following anyone yet." : "No suggestions right now."}
+          <h1 className="text-[15px] font-bold text-text">Connections</h1>
         </div>
-      ) : (
-        <div className="flex flex-col">
-          {activeData.map((person) => (
-            <PersonRow
-              key={person.id}
-              person={person}
-              isFollowing={followingIds.has(person.id)}
-              isFollower={followerIds.has(person.id)}
-              isMe={person.id === user?.id}
-              onToggle={() => toggleFollow(person.id)}
-            />
+
+        {/* Tab strip */}
+        <div className="flex border-b border-border">
+          {tabs.map((tab) => (
+            <button
+              key={tab.key}
+              onClick={() => { setActiveTab(tab.key); router.replace(`/connections?tab=${tab.key}`); }}
+              className={`flex-1 py-3 text-[13px] font-bold transition-colors ${
+                activeTab === tab.key
+                  ? "border-b-2 border-[#6B4EFF] text-[#6B4EFF]"
+                  : "text-text hover:text-[#6B4EFF]"
+              }`}
+            >
+              {tab.label}
+            </button>
           ))}
         </div>
-      )}
+
+        {loading ? (
+          <div className="flex items-center justify-center py-16 text-sm font-bold text-text">Loading…</div>
+        ) : activeData.length === 0 ? (
+          <div className="flex items-center justify-center py-16 text-sm font-bold text-text">
+            {activeTab === "followers" ? "No followers yet." : activeTab === "following" ? "Not following anyone yet." : "No suggestions right now."}
+          </div>
+        ) : (
+          <div className="flex flex-col">
+            {activeData.map((person) => (
+              <PersonRow
+                key={person.id}
+                person={person}
+                isFollowing={followingIds.has(person.id)}
+                isFollower={followerIds.has(person.id)}
+                isMe={person.id === user?.id}
+                onToggle={() => toggleFollow(person.id)}
+              />
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
