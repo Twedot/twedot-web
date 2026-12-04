@@ -209,7 +209,7 @@ function CommentItem({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={comment.content} alt="sticker" className="mt-1.5 h-20 w-20 object-contain" />
         ) : (
-          <p className="mt-0.5 text-[13px] leading-[18px] text-text">{comment.content}</p>
+          <p className="mt-0.5 text-[13px] font-bold leading-[18px] text-text">{comment.content}</p>
         )}
         <div className="mt-1.5 flex items-center gap-3">
           <button onClick={() => handleReact("agree")} className={`flex items-center gap-1 text-[11px] font-bold ${myReaction === "agree" ? "text-[#6B4EFF]" : "text-light-text"}`}>
@@ -805,7 +805,7 @@ export default function PostPageClient() {
                   onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSubmit(); } }}
                   placeholder={`Reply to ${replyTo?.name ?? threadComment.userName}…`}
                   rows={1}
-                  className="w-full resize-none overflow-hidden bg-transparent text-[13px] text-text placeholder-light-text outline-none"
+                  className="w-full resize-none overflow-hidden bg-transparent text-[13px] font-bold text-text placeholder-light-text placeholder:font-bold outline-none"
                   style={{ minHeight: 24 }}
                 />
                 <div className="mt-2 flex justify-end">
@@ -1134,7 +1134,7 @@ export default function PostPageClient() {
                 onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSubmit(); } }}
                 placeholder="Write a comment…"
                 rows={1}
-                className="w-full resize-none overflow-hidden bg-transparent text-[13px] text-text placeholder-light-text outline-none"
+                className="w-full resize-none overflow-hidden bg-transparent text-[13px] font-bold text-text placeholder-light-text placeholder:font-bold outline-none"
                 style={{ minHeight: 20, maxHeight: 80 }}
               />
             </div>

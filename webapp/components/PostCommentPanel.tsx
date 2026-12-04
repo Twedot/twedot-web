@@ -411,7 +411,7 @@ export default function PostCommentPanel() {
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSubmit(); } }}
             placeholder="Write a comment…"
             rows={1}
-            className="flex-1 resize-none rounded-2xl bg-feed-bg px-3 py-2 text-[13px] text-text placeholder-light-text outline-none"
+            className="flex-1 resize-none rounded-2xl bg-feed-bg px-3 py-2 text-[13px] font-bold text-text placeholder-light-text placeholder:font-bold outline-none"
           />
           <button
             onClick={handleSubmit}

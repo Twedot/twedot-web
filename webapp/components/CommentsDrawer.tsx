@@ -68,14 +68,14 @@ function CommentRow({
       )}
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5 mb-0.5">
-          <span className="text-[12px] font-semibold text-text">{comment.userName}</span>
+          <span className="text-[12px] font-bold text-text">{comment.userName}</span>
           <RankBadge activityScore={comment.userGlobalActivityScore ?? 0} rankVisible={comment.userRankVisible !== false} plain className="" />
           <span className="text-[10px] text-light-text">{timeAgo(comment.createdAt)}</span>
         </div>
-        <p className="text-[13px] leading-[18px] text-text/80 break-words">{comment.content}</p>
+        <p className="text-[13px] font-bold leading-[18px] text-text/80 break-words">{comment.content}</p>
         <button
           onClick={() => onReply(comment.userName, comment.id)}
-          className="mt-1 flex items-center gap-1 text-[11px] text-light-text hover:text-text transition-colors"
+          className="mt-1 flex items-center gap-1 text-[11px] font-bold text-light-text hover:text-text transition-colors"
         >
           <IoArrowUndoOutline size={11} />
           Reply{replyCount > 0 ? ` (${replyCount})` : ""}
@@ -205,7 +205,7 @@ export default function CommentsDrawer({
             ) : (
               <IoChatbubbleEllipsesOutline size={18} className="text-light-text" />
             )}
-            <span className="text-[14px] font-semibold text-text">
+            <span className="text-[14px] font-bold text-text">
               {threadCommentId ? "Replies" : "Comments"}
             </span>
             {!threadCommentId && count > 0 && <span className="text-[12px] text-light-text">({count})</span>}
@@ -305,7 +305,7 @@ export default function CommentsDrawer({
                 placeholder={isAuthenticated ? (replyTo ? `Reply to @${replyTo.name}…` : "Write a comment…") : "Log in to comment"}
                 disabled={!isAuthenticated}
                 rows={1}
-                className="w-full resize-none overflow-hidden bg-transparent text-[13px] text-text placeholder-light-text outline-none"
+                className="w-full resize-none overflow-hidden bg-transparent text-[13px] font-bold text-text placeholder-light-text placeholder:font-bold outline-none"
                 style={{ minHeight: 20, maxHeight: 80 }}
               />
             </div>
