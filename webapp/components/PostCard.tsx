@@ -623,31 +623,31 @@ export default function PostCard({ items, compact = false }: { items: StatusPost
             {/* Desktop: vertical action rail to the right of media */}
             <div className="hidden sm:flex sm:flex-shrink-0 sm:flex-col sm:items-center sm:gap-3">
               <div className="flex flex-col items-center gap-0.5">
-                <button onClick={handleLike} className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors ${isLiked ? "bg-red-500/15 text-red-500" : "bg-red-500/10 text-red-500 hover:bg-red-500/20"}`}>
+                <button onClick={handleLike} className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors ${isLiked ? "bg-red-500/15 text-red-500" : "bg-feed-bg text-text hover:bg-red-500/10 hover:text-red-500"}`}>
                   {isLiked ? <IoHeart size={16} /> : <IoHeartOutline size={16} />}
                 </button>
                 <span className="text-[10px] font-bold text-light-text">{likeCount}</span>
               </div>
               <div className="flex flex-col items-center gap-0.5">
-                <button onClick={(e) => { e.stopPropagation(); if (requireLogin()) openDetail(); }} className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-500/10 text-blue-400 transition-colors hover:bg-blue-500/20">
+                <button onClick={(e) => { e.stopPropagation(); if (requireLogin()) openDetail(); }} className="flex h-8 w-8 items-center justify-center rounded-full bg-feed-bg text-text transition-colors hover:bg-blue-500/10 hover:text-blue-400">
                   <IoChatbubbleEllipsesOutline size={16} />
                 </button>
                 <span className="text-[10px] font-bold text-light-text">{active.commentCount}</span>
               </div>
               <div className="flex flex-col items-center gap-0.5">
-                <button onClick={(e) => { e.stopPropagation(); if (requireLogin()) toggleBookmark(); }} className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors ${isBookmarked ? "bg-amber-500/15 text-[#D4A400]" : "bg-amber-500/10 text-amber-400 hover:bg-amber-500/20"}`}>
+                <button onClick={(e) => { e.stopPropagation(); if (requireLogin()) toggleBookmark(); }} className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors ${isBookmarked ? "bg-amber-500/15 text-[#D4A400]" : "bg-feed-bg text-text hover:bg-amber-500/10 hover:text-amber-400"}`}>
                   {isBookmarked ? <IoBookmark size={16} /> : <IoBookmarkOutline size={16} />}
                 </button>
               </div>
               {!isOwnPost && (
                 <div className="flex flex-col items-center gap-0.5">
-                  <button onClick={(e) => { e.stopPropagation(); notify("Repost is coming soon"); }} className="flex h-8 w-8 items-center justify-center rounded-full bg-purple-500/10 text-purple-400 transition-colors hover:bg-purple-500/20">
+                  <button onClick={(e) => { e.stopPropagation(); notify("Repost is coming soon"); }} className="flex h-8 w-8 items-center justify-center rounded-full bg-feed-bg text-text transition-colors hover:bg-purple-500/10 hover:text-purple-400">
                     <FaRetweet size={14} />
                   </button>
                 </div>
               )}
               <div className="flex flex-col items-center gap-0.5">
-                <button onClick={(e) => { e.stopPropagation(); notify("Share is coming soon"); }} className="flex h-8 w-8 items-center justify-center rounded-full bg-feed-bg text-text transition-colors hover:bg-border/50">
+                <button onClick={(e) => { e.stopPropagation(); notify("Share is coming soon"); }} className="flex h-8 w-8 items-center justify-center rounded-full bg-feed-bg text-text transition-colors hover:bg-emerald-500/10 hover:text-emerald-400">
                   <IoShareOutline size={16} />
                 </button>
                 <span className="text-[10px] font-bold text-light-text">Share</span>
@@ -660,23 +660,23 @@ export default function PostCard({ items, compact = false }: { items: StatusPost
       {/* ── Action bar — mobile: below media / desktop: below caption for text posts only ── */}
       {!compact && (
         <footer className={`flex items-center gap-1.5 pt-0.5 ${hasMedia ? "sm:hidden" : "sm:ml-[46px]"}`}>
-          <button onClick={handleLike} className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-bold transition-colors ${isLiked ? "bg-red-500/15 text-red-500" : "bg-red-500/10 text-red-500"}`}>
+          <button onClick={handleLike} className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-bold transition-colors ${isLiked ? "bg-red-500/15 text-red-500" : "bg-feed-bg text-text active:bg-red-500/10 active:text-red-500"}`}>
             {isLiked ? <IoHeart size={16} /> : <IoHeartOutline size={16} />}
             <span>{likeCount}</span>
           </button>
-          <button onClick={(e) => { e.stopPropagation(); if (requireLogin()) openDetail(); }} className="flex items-center gap-1.5 rounded-full bg-blue-500/10 px-3 py-1.5 text-[13px] font-bold text-blue-400 transition-colors">
+          <button onClick={(e) => { e.stopPropagation(); if (requireLogin()) openDetail(); }} className="flex items-center gap-1.5 rounded-full bg-feed-bg px-3 py-1.5 text-[13px] font-bold text-text transition-colors active:bg-blue-500/10 active:text-blue-400">
             <IoChatbubbleEllipsesOutline size={16} />
             <span>{active.commentCount}</span>
           </button>
-          <button onClick={(e) => { e.stopPropagation(); if (requireLogin()) toggleBookmark(); }} className={`flex items-center justify-center rounded-full p-[9px] transition-colors ${isBookmarked ? "bg-amber-500/15 text-[#D4A400]" : "bg-amber-500/10 text-amber-400"}`}>
+          <button onClick={(e) => { e.stopPropagation(); if (requireLogin()) toggleBookmark(); }} className={`flex items-center justify-center rounded-full p-[9px] transition-colors ${isBookmarked ? "bg-amber-500/15 text-[#D4A400]" : "bg-feed-bg text-text active:bg-amber-500/10 active:text-amber-400"}`}>
             {isBookmarked ? <IoBookmark size={16} /> : <IoBookmarkOutline size={16} />}
           </button>
           {!isOwnPost && (
-            <button onClick={(e) => { e.stopPropagation(); notify("Repost is coming soon"); }} className="flex items-center justify-center rounded-full bg-purple-500/10 p-[9px] text-purple-400 transition-colors">
+            <button onClick={(e) => { e.stopPropagation(); notify("Repost is coming soon"); }} className="flex items-center justify-center rounded-full bg-feed-bg p-[9px] text-text transition-colors active:bg-purple-500/10 active:text-purple-400">
               <FaRetweet size={15} />
             </button>
           )}
-          <button onClick={(e) => { e.stopPropagation(); notify("Share is coming soon"); }} className="flex items-center justify-center rounded-full bg-emerald-500/10 p-[9px] text-emerald-400 transition-colors">
+          <button onClick={(e) => { e.stopPropagation(); notify("Share is coming soon"); }} className="flex items-center justify-center rounded-full bg-feed-bg p-[9px] text-text transition-colors active:bg-emerald-500/10 active:text-emerald-400">
             <IoShareOutline size={16} />
           </button>
         </footer>

@@ -714,18 +714,18 @@ export default function PostPageClient() {
       {/* Action buttons — right side */}
       <div className="absolute right-3 bottom-20 z-10 flex flex-col items-center gap-4">
         <div className="flex flex-col items-center gap-0.5">
-          <button onClick={handleLike} className={`flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-sm ${isLiked ? "bg-red-500/15 text-red-500" : "bg-red-500/10 text-red-500"}`}>
+          <button onClick={handleLike} className={`flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-sm transition-colors ${isLiked ? "bg-red-500/15 text-red-500" : "bg-feed-bg text-text active:bg-red-500/10 active:text-red-500"}`}>
             {isLiked ? <IoHeart size={18} /> : <IoHeartOutline size={18} />}
           </button>
           <span className="text-[10px] font-bold text-light-text">{fmt(likeCount)}</span>
         </div>
         <div className="flex flex-col items-center gap-0.5">
-          <button onClick={() => setMobileCommentOpen(true)} className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-500/10 backdrop-blur-sm text-blue-400">
+          <button onClick={() => setMobileCommentOpen(true)} className="flex h-8 w-8 items-center justify-center rounded-full bg-feed-bg backdrop-blur-sm text-text transition-colors active:bg-blue-500/10 active:text-blue-400">
             <IoChatbubbleEllipsesOutline size={18} />
           </button>
           <span className="text-[10px] font-bold text-light-text">{fmt(commentCount)}</span>
         </div>
-        <button onClick={toggleBookmark} className={`flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-sm ${isBookmarked ? "bg-amber-500/15 text-[#D4A400]" : "bg-amber-500/10 text-amber-400"}`}>
+        <button onClick={toggleBookmark} className={`flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-sm transition-colors ${isBookmarked ? "bg-amber-500/15 text-[#D4A400]" : "bg-feed-bg text-text active:bg-amber-500/10 active:text-amber-400"}`}>
           {isBookmarked ? <IoBookmark size={18} /> : <IoBookmarkOutline size={18} />}
         </button>
         <button
@@ -733,7 +733,7 @@ export default function PostPageClient() {
             const url = window.location.href;
             try { if (navigator.share) await navigator.share({ url }); else { await navigator.clipboard.writeText(url); notify("Link copied"); } } catch {}
           }}
-          className="flex h-8 w-8 items-center justify-center rounded-full bg-feed-bg backdrop-blur-sm text-text"
+          className="flex h-8 w-8 items-center justify-center rounded-full bg-feed-bg backdrop-blur-sm text-text transition-colors active:bg-emerald-500/10 active:text-emerald-400"
         >
           <IoShareOutline size={18} />
         </button>
@@ -974,19 +974,19 @@ export default function PostPageClient() {
             {/* ── Action rail ── */}
             <div className="flex flex-col items-center gap-3 flex-shrink-0 self-end pb-2">
               <div className="flex flex-col items-center gap-1">
-                <button onClick={handleLike} className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${isLiked ? "bg-red-500/15 text-red-500" : "bg-red-500/10 text-red-500"}`}>
+                <button onClick={handleLike} className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${isLiked ? "bg-red-500/15 text-red-500" : "bg-feed-bg text-text hover:bg-red-500/10 hover:text-red-500"}`}>
                   {isLiked ? <IoHeart size={20} /> : <IoHeartOutline size={20} />}
                 </button>
                 <span className="text-[10px] font-bold text-light-text">{fmt(likeCount)}</span>
               </div>
               <div className="flex flex-col items-center gap-1">
-                <button onClick={() => inputRef.current?.focus()} className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-500/10 text-blue-400 transition-colors">
+                <button onClick={() => inputRef.current?.focus()} className="flex h-9 w-9 items-center justify-center rounded-full bg-feed-bg text-text transition-colors hover:bg-blue-500/10 hover:text-blue-400">
                   <IoChatbubbleEllipsesOutline size={20} />
                 </button>
                 <span className="text-[10px] font-bold text-light-text">{fmt(commentCount)}</span>
               </div>
               <div className="flex flex-col items-center gap-1">
-                <button onClick={toggleBookmark} className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${isBookmarked ? "bg-amber-500/15 text-[#D4A400]" : "bg-amber-500/10 text-amber-400"}`}>
+                <button onClick={toggleBookmark} className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${isBookmarked ? "bg-amber-500/15 text-[#D4A400]" : "bg-feed-bg text-text hover:bg-amber-500/10 hover:text-amber-400"}`}>
                   {isBookmarked ? <IoBookmark size={20} /> : <IoBookmarkOutline size={20} />}
                 </button>
               </div>
@@ -996,7 +996,7 @@ export default function PostPageClient() {
                     const url = window.location.href;
                     try { if (navigator.share) await navigator.share({ url }); else { await navigator.clipboard.writeText(url); notify("Link copied"); } } catch {}
                   }}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-feed-bg text-text transition-colors"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-feed-bg text-text transition-colors hover:bg-emerald-500/10 hover:text-emerald-400"
                 >
                   <IoShareOutline size={20} />
                 </button>
