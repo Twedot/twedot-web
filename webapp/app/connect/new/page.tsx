@@ -208,7 +208,7 @@ function ConnectNewStoreContent() {
       const saved = sessionStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (parsed.step && parsed.step !== "verifying" && parsed.step !== "done") return parsed.step as Step;
+        if (parsed.step && parsed.step !== "verifying") return parsed.step as Step;
       }
     } catch {}
     return preselectedPlatform ? "setup" : "platform";
@@ -230,12 +230,12 @@ function ConnectNewStoreContent() {
   const [verifyError, setVerifyError] = useState("");
 
   useEffect(() => {
-    if (step === "done") {
-      sessionStorage.removeItem(STORAGE_KEY);
-      return;
-    }
     try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ step, form })); } catch {}
   }, [step, form]);
+
+  useEffect(() => {
+    return () => { if (step === "done") try { sessionStorage.removeItem(STORAGE_KEY); } catch {} };
+  }, [step]);
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) router.replace("/login");
@@ -623,36 +623,37 @@ function ConnectNewStoreContent() {
 
         {/* ── DONE ───────────────────────────────────────────────── */}
         {step === "done" && (
-          <div className="flex flex-col items-center justify-center py-16 gap-6">
-            <div className="flex items-center justify-center rounded-full" style={{ width: 88, height: 88, background: `${C.green}12` }}>
-              <IoCheckmarkCircle size={52} style={{ color: C.green }} />
+          <div className="flex flex-col items-center justify-center py-8 gap-4">
+            <div className="flex items-center justify-center rounded-full" style={{ width: 64, height: 64, background: `${C.green}12` }}>
+              <IoCheckmarkCircle size={38} style={{ color: C.green }} />
             </div>
             <div className="text-center">
-              <p style={{ fontSize: 26, fontWeight: 800, color: "var(--text)" }}>Store Connected!</p>
-              <p style={{ fontSize: 14, color: "var(--light-text)", marginTop: 6, maxWidth: 400, lineHeight: 1.65 }}>
-                <strong style={{ color: "var(--text)" }}>{form.storeName || "Your store"}</strong> is now live on Twedot. Products will be pulled directly from your store and shown in the feed.
+              <p style={{ fontSize: 22, fontWeight: 800, color: "var(--text)" }}>Store Connected!</p>
+              <p style={{ fontSize: 13, color: "var(--light-text)", marginTop: 4, maxWidth: 380, lineHeight: 1.6 }}>
+                <strong style={{ color: "var(--text)" }}>{form.storeName || "Your store"}</strong> is now live on Twedot.
               </p>
             </div>
 
-            <div style={{ width: "100%", maxWidth: 320 }}>
+            {/* Half-height preview card — shows header + name, products peek below */}
+            <div style={{ width: "100%", maxWidth: 300, height: 160, overflow: "hidden", borderRadius: 16 }} className="border border-border">
               <StorePreview name={form.storeName} url={form.storeUrl} />
             </div>
 
-            <div className="flex gap-3 mt-2">
+            <div className="flex gap-3">
               <button
-                onClick={() => router.push("/connect")}
-                className="flex items-center gap-2 rounded-xl px-6 py-3 text-white text-sm font-bold"
+                onClick={() => { sessionStorage.removeItem(STORAGE_KEY); router.push("/connect"); }}
+                className="flex items-center gap-2 rounded-xl px-5 py-2.5 text-white text-sm font-bold"
                 style={{ background: C.blue }}
               >
-                <IoStorefrontOutline size={16} />
+                <IoStorefrontOutline size={15} />
                 View Stores
               </button>
               <button
-                onClick={() => { setForm(INITIAL); setStep("platform"); }}
-                className="flex items-center gap-2 rounded-xl border border-border px-6 py-3 text-sm font-bold transition-colors hover:bg-feed-bg"
+                onClick={() => { sessionStorage.removeItem(STORAGE_KEY); setForm(INITIAL); setStep("platform"); }}
+                className="flex items-center gap-2 rounded-xl border border-border px-5 py-2.5 text-sm font-bold transition-colors hover:bg-feed-bg"
                 style={{ color: "var(--text)" }}
               >
-                <IoFlashOutline size={16} />
+                <IoFlashOutline size={15} />
                 Connect Another
               </button>
             </div>
