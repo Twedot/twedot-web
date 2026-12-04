@@ -466,7 +466,7 @@ export default function CreatePostPage() {
               <img src={user.profile_photo_url} alt="" className="h-10 w-10 flex-shrink-0 rounded-full object-cover" />
             ) : (
               <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
-                <IoPersonOutline size={20} className="text-primary" />
+                <IoPersonOutline size={20} className="text-[#6B4EFF]" />
               </div>
             )}
             <div className="flex-1">
@@ -616,7 +616,7 @@ export default function CreatePostPage() {
           onClick={() => setIsSelling((v) => !v)}
           className="flex w-full items-center gap-2 text-[13px] font-semibold text-text transition-colors"
         >
-          <IoPricetagOutline size={16} className={isSelling ? "text-primary" : "text-light-text"} />
+          <IoPricetagOutline size={16} className={isSelling ? "text-[#6B4EFF]" : "text-light-text"} />
           Sell this item
           <span className={`relative ml-auto inline-flex h-5 w-9 flex-shrink-0 rounded-full transition-colors ${isSelling ? "bg-primary" : "bg-border"}`}>
             <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform ${isSelling ? "translate-x-4" : "translate-x-0.5"}`} />
@@ -742,14 +742,14 @@ export default function CreatePostPage() {
         <div className="flex items-center gap-4">
           <button
             onClick={() => mode === "text" ? setTextContent((t) => `${t}#`) : setCaption((c) => `${c}#`)}
-            className="flex items-center gap-1 text-[12px] font-bold text-light-text hover:text-primary transition-colors"
+            className="flex items-center gap-1 text-[12px] font-bold text-light-text hover:text-[#6B4EFF] transition-colors"
           >
             <span className="text-[13px] font-bold leading-none">#</span>
             Hashtag
           </button>
           <button
             onClick={() => mode === "text" ? setTextContent((t) => `${t}@`) : setCaption((c) => `${c}@`)}
-            className="flex items-center gap-1 text-[12px] font-bold text-light-text hover:text-primary transition-colors"
+            className="flex items-center gap-1 text-[12px] font-bold text-light-text hover:text-[#6B4EFF] transition-colors"
           >
             <IoAtOutline size={12} />
             Mention

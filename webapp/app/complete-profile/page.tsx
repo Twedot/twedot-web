@@ -385,7 +385,7 @@ const quickPicks = allOccupations.slice(0, 12);
                           key={o}
                           type="button"
                           onClick={() => { setOccupation(o); setShowDropdown(false); }}
-                          className="rounded-full border border-border px-3 py-1 text-[12px] text-text hover:border-primary hover:text-primary"
+                          className="rounded-full border border-border px-3 py-1 text-[12px] text-text hover:border-primary hover:text-[#6B4EFF]"
                         >
                           {o}
                         </button>

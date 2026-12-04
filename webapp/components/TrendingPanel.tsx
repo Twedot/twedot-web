@@ -185,7 +185,7 @@ export default function TrendingPanel() {
         <div className="rounded-2xl bg-feed-bg">
           <div className="flex items-center justify-between px-4 py-3">
             <h2 className="text-xs font-medium uppercase tracking-wide text-light-text">Recent Posts</h2>
-            <button onClick={load} className="text-xs font-medium text-primary hover:underline">
+            <button onClick={load} className="text-xs font-medium text-[#6B4EFF] hover:underline">
               Refresh
             </button>
           </div>
@@ -272,7 +272,7 @@ export default function TrendingPanel() {
             ))}
           </ul>
           <div className="px-4 pb-3 pt-1">
-            <button onClick={() => router.push("/connections?tab=suggested")} className="text-[13px] font-medium text-primary hover:underline">
+            <button onClick={() => router.push("/connections?tab=suggested")} className="text-[13px] font-medium text-[#6B4EFF] hover:underline">
               Show more
             </button>
           </div>

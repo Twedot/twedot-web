@@ -415,7 +415,7 @@ function SeeMore({ label, onPress }: { label: string; onPress: () => void }) {
   return (
     <button
       onMouseDown={(e) => { e.preventDefault(); onPress(); }}
-      className="flex w-full items-center gap-1.5 px-4 py-2 text-left text-xs font-bold text-primary hover:underline"
+      className="flex w-full items-center gap-1.5 px-4 py-2 text-left text-xs font-bold text-[#6B4EFF] hover:underline"
     >
       See more {label}
       <IoChevronForwardOutline size={12} />

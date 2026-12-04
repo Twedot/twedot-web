@@ -447,11 +447,11 @@ function MessageBubble({
                 className="flex items-center gap-0.5 transition-colors disabled:opacity-40"
               >
                 {msg.userVote === 1
-                  ? <IoArrowUpCircle size={14} className="text-primary" />
+                  ? <IoArrowUpCircle size={14} className="text-[#6B4EFF]" />
                   : <IoArrowUpCircleOutline size={14} className="text-light-text hover:text-text" />}
               </button>
               <span className={`text-[11px] font-bold tabular-nums px-0.5 ${
-                (msg.score ?? 0) > 0 ? "text-primary" : (msg.score ?? 0) < 0 ? "text-red-500" : "text-light-text"
+                (msg.score ?? 0) > 0 ? "text-[#6B4EFF]" : (msg.score ?? 0) < 0 ? "text-red-500" : "text-light-text"
               }`}>
                 {msg.score ?? 0}
               </span>
@@ -986,7 +986,7 @@ export default function ChannelDetailPage({ roomId: propRoomId }: { roomId?: str
     return (
       <div className="flex flex-col items-center justify-center gap-4 py-20 text-center px-6">
         <p className="text-[16px] font-semibold text-text">{error ?? "Channel not found"}</p>
-        <button onClick={() => router.back()} className="text-[13px] font-medium text-primary hover:underline">
+        <button onClick={() => router.back()} className="text-[13px] font-medium text-[#6B4EFF] hover:underline">
           Go back
         </button>
       </div>
@@ -1017,7 +1017,7 @@ export default function ChannelDetailPage({ roomId: propRoomId }: { roomId?: str
               <img src={room.photo_url} alt={room.name} className="h-8 w-8 flex-shrink-0 rounded-full object-cover" />
             ) : (
               <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary/15">
-                <span className="text-[12px] font-bold text-primary">#</span>
+                <span className="text-[12px] font-bold text-[#6B4EFF]">#</span>
               </div>
             )}
             <div className="min-w-0">
@@ -1150,7 +1150,7 @@ export default function ChannelDetailPage({ roomId: propRoomId }: { roomId?: str
                   {!uploadingMedia && (
                     <button
                       onClick={() => fileInputRef.current?.click()}
-                      className="flex flex-shrink-0 items-center justify-center rounded-lg border-2 border-dashed border-border text-light-text hover:border-primary hover:text-primary transition-colors"
+                      className="flex flex-shrink-0 items-center justify-center rounded-lg border-2 border-dashed border-border text-light-text hover:border-primary hover:text-[#6B4EFF] transition-colors"
                       style={{ width: 72, height: 72 }}
                       title="Add more"
                     >
@@ -1507,7 +1507,7 @@ export default function ChannelDetailPage({ roomId: propRoomId }: { roomId?: str
                 <img src={room.photo_url} alt={room.name} className="h-20 w-20 rounded-2xl object-cover" />
               ) : (
                 <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-primary/15">
-                  <span className="text-[28px] font-bold text-primary">#</span>
+                  <span className="text-[28px] font-bold text-[#6B4EFF]">#</span>
                 </div>
               )}
               <div className="text-center">
@@ -1521,7 +1521,7 @@ export default function ChannelDetailPage({ roomId: propRoomId }: { roomId?: str
               {room.categories && room.categories.length > 0 && (
                 <div className="flex flex-wrap justify-center gap-1.5">
                   {room.categories.map((c) => (
-                    <span key={c} className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-medium text-primary capitalize">
+                    <span key={c} className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-medium text-[#6B4EFF] capitalize">
                       {c.replace(/_/g, " ")}
                     </span>
                   ))}
@@ -1538,7 +1538,7 @@ export default function ChannelDetailPage({ roomId: propRoomId }: { roomId?: str
                 <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-light-text">Invite Link</p>
                 <div className="flex items-center gap-2 rounded-xl bg-feed-bg px-3 py-2">
                   <p className="min-w-0 flex-1 truncate text-[12px] text-text">twedot.com/r/{room.invite_code}</p>
-                  <button onClick={copyInviteCode} className="flex-shrink-0 text-primary hover:text-primary/80 transition-colors">
+                  <button onClick={copyInviteCode} className="flex-shrink-0 text-[#6B4EFF] hover:text-[#6B4EFF]/80 transition-colors">
                     {copiedInvite ? <IoCheckmarkOutline size={16} /> : <IoCopyOutline size={16} />}
                   </button>
                 </div>
@@ -1554,7 +1554,7 @@ export default function ChannelDetailPage({ roomId: propRoomId }: { roomId?: str
                     onClick={() => { setEditName(room.name); setEditDesc(room.description ?? ""); setEditJoinType(room.join_type); setShowEditRoom(true); }}
                     className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] text-text hover:bg-feed-bg transition-colors"
                   >
-                    <IoPencilOutline size={16} className="text-primary" />
+                    <IoPencilOutline size={16} className="text-[#6B4EFF]" />
                     Edit Channel
                   </button>
                   <button
@@ -1605,7 +1605,7 @@ export default function ChannelDetailPage({ roomId: propRoomId }: { roomId?: str
                         <button
                           key={jt}
                           onClick={() => setEditJoinType(jt)}
-                          className={`flex items-center gap-2 rounded-xl px-3 py-2 text-[12px] transition-colors ${editJoinType === jt ? "bg-primary/10 text-primary font-medium" : "text-text hover:bg-feed-bg"}`}
+                          className={`flex items-center gap-2 rounded-xl px-3 py-2 text-[12px] transition-colors ${editJoinType === jt ? "bg-primary/10 text-[#6B4EFF] font-medium" : "text-text hover:bg-feed-bg"}`}
                         >
                           {jt === "open" && <IoAddOutline size={14} />}
                           {jt === "invite_request" && <IoLockClosedOutline size={14} />}
@@ -1637,7 +1637,7 @@ export default function ChannelDetailPage({ roomId: propRoomId }: { roomId?: str
                   >
                     {notifMuted
                       ? <IoNotificationsOffOutline size={16} className="text-light-text" />
-                      : <IoNotificationsOutline size={16} className="text-primary" />}
+                      : <IoNotificationsOutline size={16} className="text-[#6B4EFF]" />}
                     {notifMuted ? "Unmute Notifications" : "Mute Notifications"}
                   </button>
                   {!isAdmin && (
@@ -1670,7 +1670,7 @@ export default function ChannelDetailPage({ roomId: propRoomId }: { roomId?: str
                         <img src={(m as any).photoUrl} alt="" className="h-8 w-8 flex-shrink-0 rounded-full object-cover" />
                       ) : (
                         <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
-                          <IoPersonOutline size={14} className="text-primary" />
+                          <IoPersonOutline size={14} className="text-[#6B4EFF]" />
                         </div>
                       )}
                       <div className="min-w-0 flex-1">
@@ -1679,7 +1679,7 @@ export default function ChannelDetailPage({ roomId: propRoomId }: { roomId?: str
                             {(m as any).name ?? "Member"}
                           </span>
                           {memberRole === "admin" && (
-                            <IoShieldOutline size={11} className="flex-shrink-0 text-primary" />
+                            <IoShieldOutline size={11} className="flex-shrink-0 text-[#6B4EFF]" />
                           )}
                         </div>
                         <div className="flex items-center gap-1 mt-[2px]">

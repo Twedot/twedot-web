@@ -72,7 +72,7 @@ const BOOKING_STATUS_LABEL: Record<BookingStatus, string> = {
 };
 
 const BOOKING_STATUS_COLOR: Record<BookingStatus, string> = {
-  processing: "bg-primary/10 text-primary",
+  processing: "bg-primary/10 text-[#6B4EFF]",
   ongoing:    "bg-green-50 text-green-600",
   completed:  "bg-sky-50 text-sky-600",
   paid:       "bg-emerald-50 text-emerald-600",
@@ -121,8 +121,8 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 function ReadOnlyBanner() {
   return (
     <div className="mx-4 mb-4 flex items-start gap-2.5 rounded-xl bg-primary/10 px-4 py-3">
-      <IoPhonePortraitOutline size={16} className="mt-0.5 flex-shrink-0 text-primary" />
-      <p className="text-[12px] leading-[17px] text-primary">
+      <IoPhonePortraitOutline size={16} className="mt-0.5 flex-shrink-0 text-[#6B4EFF]" />
+      <p className="text-[12px] leading-[17px] text-[#6B4EFF]">
         <span className="font-semibold">View only.</span> To place bids, accept requests, or manage jobs, open the{" "}
         <span className="font-semibold">Twedot app</span> on your phone.
       </p>
@@ -182,7 +182,7 @@ function BidCard({ bid }: { bid: VendorBid }) {
           <p className="text-[11px] text-light-text">Looking for · {req?.category}</p>
           <p className="mt-0.5 text-[12px] font-bold text-text">Your bid: ₦{bid.price.toLocaleString()}</p>
         </div>
-        <span className="rounded-lg bg-primary/10 px-2.5 py-1 text-[11px] font-bold text-primary">Pending</span>
+        <span className="rounded-lg bg-primary/10 px-2.5 py-1 text-[11px] font-bold text-[#6B4EFF]">Pending</span>
       </div>
 
       {location && <div className="mt-2"><LocationLine label={location} /></div>}
@@ -503,8 +503,8 @@ export default function JobRequestPage() {
             Add what you do on your profile in the Twedot app so we can match you with people who need it.
           </p>
           <div className="mt-1 flex items-center gap-1.5 rounded-lg bg-primary/10 px-3 py-1.5">
-            <IoCheckmarkCircle size={13} className="text-primary" />
-            <span className="text-[11px] font-semibold text-primary">Update your profile in the app</span>
+            <IoCheckmarkCircle size={13} className="text-[#6B4EFF]" />
+            <span className="text-[11px] font-semibold text-[#6B4EFF]">Update your profile in the app</span>
           </div>
         </div>
       ) : !hasAnything ? (

@@ -81,7 +81,7 @@ function ItemCard({ item, active, onClick }: { item: InventoryItem; active: bool
       <div className="p-2.5">
         <p className="truncate text-[12px] font-semibold text-text">{item.title}</p>
         {price != null && price > 0 ? (
-          <p className="mt-0.5 text-[11px] font-semibold text-primary">₦{price.toLocaleString()}</p>
+          <p className="mt-0.5 text-[11px] font-semibold text-[#6B4EFF]">₦{price.toLocaleString()}</p>
         ) : (
           <p className="mt-0.5 text-[11px] text-light-text">No price</p>
         )}
@@ -331,7 +331,7 @@ export default function InventoryPage() {
 
         {/* Info banner */}
         <div className="mx-4 mt-3 mb-1 flex items-start gap-2 rounded-xl bg-primary/[0.07] p-3">
-          <IoInformationCircleOutline size={16} className="mt-0.5 flex-shrink-0 text-primary" />
+          <IoInformationCircleOutline size={16} className="mt-0.5 flex-shrink-0 text-[#6B4EFF]" />
           <p className="text-[11px] leading-[17px] text-text/80">
             Add items to your inventory so other users can see your products and services.
           </p>
@@ -550,7 +550,7 @@ export default function InventoryPage() {
                   {canAddMore && (
                     <button
                       onClick={() => fileInputRef.current?.click()}
-                      className="flex h-[72px] w-[72px] flex-shrink-0 flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-border bg-feed-bg text-light-text hover:border-primary/50 hover:text-primary transition-colors"
+                      className="flex h-[72px] w-[72px] flex-shrink-0 flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-border bg-feed-bg text-light-text hover:border-primary/50 hover:text-[#6B4EFF] transition-colors"
                     >
                       <IoCloudUploadOutline size={20} />
                       <span className="text-[9px] font-semibold">Add</span>

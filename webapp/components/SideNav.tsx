@@ -194,14 +194,14 @@ export default function SideNav() {
             <Link
               href="/channels"
               title="Channels"
-              className={`flex items-center justify-center rounded-lg px-0 py-2.5 hover:bg-feed-bg ${pathname.startsWith("/channels") ? "text-primary" : "text-text"}`}
+              className={`flex items-center justify-center rounded-lg px-0 py-2.5 hover:bg-feed-bg ${pathname.startsWith("/channels") ? "text-[#6B4EFF]" : "text-text"}`}
             >
-              <span className={`text-lg font-bold ${pathname.startsWith("/channels") ? "text-primary" : "text-light-text"}`}>#</span>
+              <span className={`text-lg font-bold ${pathname.startsWith("/channels") ? "text-[#6B4EFF]" : "text-light-text"}`}>#</span>
             </Link>
             <Link
               href="/plugins"
               title="Twedot Plugins"
-              className={`flex items-center justify-center rounded-lg px-0 py-2.5 hover:bg-feed-bg ${pathname.startsWith("/plugins") ? "text-primary" : "text-text"}`}
+              className={`flex items-center justify-center rounded-lg px-0 py-2.5 hover:bg-feed-bg ${pathname.startsWith("/plugins") ? "text-[#6B4EFF]" : "text-text"}`}
             >
               <IoGameControllerOutline size={22} />
             </Link>
@@ -216,7 +216,7 @@ export default function SideNav() {
                 My Channels
                 {feedsOpen ? <IoChevronUpOutline size={12} /> : <IoChevronDownOutline size={12} />}
               </button>
-              <Link href="/channels" className="ml-2 text-[11px] font-semibold text-primary hover:underline">
+              <Link href="/channels" className="ml-2 text-[11px] font-semibold text-[#6B4EFF] hover:underline">
                 See all
               </Link>
             </div>
@@ -238,13 +238,13 @@ export default function SideNav() {
               <Link
                 key={rid}
                 href={cUrl}
-                className={`flex items-center gap-3 rounded-xl px-2.5 py-1.5 text-left text-[13px] font-bold hover:bg-feed-bg ${pathname === cUrl ? "text-primary font-extrabold" : "text-text"}`}
+                className={`flex items-center gap-3 rounded-xl px-2.5 py-1.5 text-left text-[13px] font-bold hover:bg-feed-bg ${pathname === cUrl ? "text-[#6B4EFF] font-extrabold" : "text-text"}`}
               >
                 {room.photo_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={room.photo_url} alt={room.name} className="h-6 w-6 flex-shrink-0 rounded-full object-cover" />
                 ) : (
-                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-bold text-primary">
+                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-bold text-[#6B4EFF]">
                     #
                   </span>
                 )}

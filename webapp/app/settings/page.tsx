@@ -97,7 +97,7 @@ function AppearancePanel() {
             onClick={() => { setTheme(value); applyTheme(value); }}
             className="flex w-full items-center gap-4 px-5 py-3.5 text-left transition-colors hover:bg-feed-bg"
           >
-            <Icon size={20} className={active ? "text-primary" : "text-light-text"} />
+            <Icon size={20} className={active ? "text-[#6B4EFF]" : "text-light-text"} />
             <div className="flex-1">
               <p className="text-[14px] font-semibold text-text">{label}</p>
               <p className="mt-0.5 text-[12px] text-light-text">{description}</p>
@@ -297,7 +297,7 @@ function EditProfilePanel() {
           </button>
         </div>
         <button onClick={() => fileInputRef.current?.click()} disabled={photoUploading}
-          className="text-[12px] font-medium text-primary hover:underline disabled:opacity-60">
+          className="text-[12px] font-medium text-[#6B4EFF] hover:underline disabled:opacity-60">
           {photoUploading ? "Uploading…" : "Change profile photo"}
         </button>
         {photoError && <p className="text-[11px] text-red-500">{photoError}</p>}
@@ -359,7 +359,7 @@ function EditProfilePanel() {
                 <button key={s.id} onMouseDown={(e) => e.preventDefault()}
                   onClick={() => { setSchool(s.name); setSchoolSuggestions([]); }}
                   className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-[13px] text-text hover:bg-feed-bg">
-                  <IoSchoolOutline size={13} className="flex-shrink-0 text-primary" />
+                  <IoSchoolOutline size={13} className="flex-shrink-0 text-[#6B4EFF]" />
                   <span className="truncate">{s.name}{s.country ? ` · ${s.country}` : ""}</span>
                 </button>
               ))}
@@ -376,7 +376,7 @@ function EditProfilePanel() {
               return (
                 <button key={day} onClick={() => toggleDay(day)}
                   className={`rounded-full px-3 py-1.5 text-[12px] font-semibold transition-colors ${
-                    active ? "bg-primary text-black" : "border border-border text-light-text hover:border-primary hover:text-primary"
+                    active ? "bg-primary text-black" : "border border-border text-light-text hover:border-primary hover:text-[#6B4EFF]"
                   }`}>
                   {day}
                 </button>
@@ -531,7 +531,7 @@ function HelpCenterPanel() {
         <p className="text-[14px] font-semibold text-text">More questions?</p>
         <p className="mt-1 text-[13px] text-light-text">
           Email us at{" "}
-          <span className="font-medium text-primary">hi@twedot.com</span>
+          <span className="font-medium text-[#6B4EFF]">hi@twedot.com</span>
         </p>
       </div>
     </div>
@@ -578,7 +578,7 @@ function SendFeedbackPanel() {
         <p className="max-w-xs text-[13px] leading-[20px] text-light-text">
           We'll get back to you soon at hi@twedot.com.
         </p>
-        <button onClick={() => setSent(false)} className="mt-2 text-[13px] font-medium text-primary hover:underline">
+        <button onClick={() => setSent(false)} className="mt-2 text-[13px] font-medium text-[#6B4EFF] hover:underline">
           Send another
         </button>
       </div>
@@ -654,7 +654,7 @@ function AppUpdatesPanel() {
       <p className="mb-4 text-[11px] font-bold uppercase tracking-widest text-light-text">App Updates</p>
       <div className="flex items-center gap-4 rounded-xl border border-border bg-feed-bg p-4">
         <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-primary/10">
-          <span className="text-[20px] font-black text-primary">T</span>
+          <span className="text-[20px] font-black text-[#6B4EFF]">T</span>
         </div>
         <div className="flex-1">
           <p className="text-[14px] font-semibold text-text">Twedot Web</p>
@@ -734,7 +734,7 @@ function BlockedAccountsPanel() {
                   <img src={person.profile_photo_url} alt="" className="h-10 w-10 flex-shrink-0 rounded-full object-cover" />
                 ) : (
                   <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
-                    <IoPersonOutline size={18} className="text-primary" />
+                    <IoPersonOutline size={18} className="text-[#6B4EFF]" />
                   </div>
                 )}
                 <div className="min-w-0 flex-1">
@@ -744,7 +744,7 @@ function BlockedAccountsPanel() {
                 <button
                   onClick={() => unblock(person)}
                   disabled={unblocking === person.id}
-                  className="flex-shrink-0 rounded-full border border-border px-3 py-1.5 text-[12px] font-semibold text-light-text hover:border-primary hover:text-primary disabled:opacity-50 transition-colors"
+                  className="flex-shrink-0 rounded-full border border-border px-3 py-1.5 text-[12px] font-semibold text-light-text hover:border-primary hover:text-[#6B4EFF] disabled:opacity-50 transition-colors"
                 >
                   {unblocking === person.id ? "…" : "Unblock"}
                 </button>
@@ -1071,9 +1071,9 @@ function SettingsContent() {
                     isActive ? "bg-feed-bg" : "hover:bg-feed-bg/60"
                   }`}
                 >
-                  <Icon size={17} className={`flex-shrink-0 ${isActive ? "text-primary" : "text-light-text"}`} />
+                  <Icon size={17} className={`flex-shrink-0 ${isActive ? "text-[#6B4EFF]" : "text-light-text"}`} />
                   <span className="flex-1 text-[13px] font-medium text-text">{cat.label}</span>
-                  <IoChevronForward size={13} className={`flex-shrink-0 ${isActive ? "text-primary" : "text-light-text"}`} />
+                  <IoChevronForward size={13} className={`flex-shrink-0 ${isActive ? "text-[#6B4EFF]" : "text-light-text"}`} />
                 </button>
               );
             })

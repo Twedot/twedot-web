@@ -385,7 +385,7 @@ export default function BroadcastPage() {
                     key={c}
                     onClick={() => { setCategory(c); setShowCatDrop(false); }}
                     className={`block w-full whitespace-nowrap px-4 py-2 text-left text-[12px] hover:bg-feed-bg ${
-                      category === c ? "font-bold text-primary" : "text-text"
+                      category === c ? "font-bold text-[#6B4EFF]" : "text-text"
                     }`}
                   >
                     {c}

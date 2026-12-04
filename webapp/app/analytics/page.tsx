@@ -131,7 +131,7 @@ export default function AnalyticsPage() {
           <button
             key={d}
             onClick={() => handleDays(d)}
-            className={`rounded-full px-3 py-1.5 text-[11px] font-bold transition-colors ${days === d ? "bg-primary/15 text-primary" : "text-light-text hover:bg-feed-bg"}`}
+            className={`rounded-full px-3 py-1.5 text-[11px] font-bold transition-colors ${days === d ? "bg-primary/15 text-[#6B4EFF]" : "text-light-text hover:bg-feed-bg"}`}
           >
             {d}d
           </button>
@@ -150,7 +150,7 @@ export default function AnalyticsPage() {
               <button
                 key={d}
                 onClick={() => handleDays(d)}
-                className={`rounded-2xl px-3.5 py-[7px] text-[12.5px] font-bold transition-colors ${days === d ? "bg-feed-bg text-primary" : "text-light-text hover:bg-feed-bg/60"}`}
+                className={`rounded-2xl px-3.5 py-[7px] text-[12.5px] font-bold transition-colors ${days === d ? "bg-feed-bg text-[#6B4EFF]" : "text-light-text hover:bg-feed-bg/60"}`}
               >
                 {d} days
               </button>
@@ -162,7 +162,7 @@ export default function AnalyticsPage() {
             onClick={() => router.push("/wallet")}
             className="flex w-full items-center gap-2.5 rounded-[14px] bg-feed-bg p-3.5 text-left hover:bg-feed-bg/70 transition-colors"
           >
-            <IoWalletOutline size={18} className="flex-shrink-0 text-primary" />
+            <IoWalletOutline size={18} className="flex-shrink-0 text-[#6B4EFF]" />
             <span className="flex-1 text-[13px] font-semibold text-text">View Wallet balance</span>
             <IoChevronForward size={14} className="flex-shrink-0 text-light-text" />
           </button>
@@ -225,7 +225,7 @@ export default function AnalyticsPage() {
                 onClick={() => router.push("/wallet")}
                 className="mt-4 flex w-full items-center gap-2.5 rounded-[14px] border border-border bg-feed-bg p-4 text-left hover:bg-feed-bg/70 transition-colors"
               >
-                <IoWalletOutline size={18} className="flex-shrink-0 text-primary" />
+                <IoWalletOutline size={18} className="flex-shrink-0 text-[#6B4EFF]" />
                 <span className="flex-1 text-[13px] font-semibold text-text">View Wallet balance &amp; history</span>
                 <IoChevronForward size={16} className="flex-shrink-0 text-light-text" />
               </button>

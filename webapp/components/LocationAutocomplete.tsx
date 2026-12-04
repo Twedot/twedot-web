@@ -138,7 +138,7 @@ export default function LocationAutocomplete({
                   className="w-full flex items-start gap-2.5 px-3 py-2.5 hover:bg-feed-bg transition-colors text-left"
                   onMouseDown={(e) => { e.preventDefault(); handleSelect(item); }}
                 >
-                  <IoLocationOutline size={13} className="text-primary flex-shrink-0 mt-0.5" />
+                  <IoLocationOutline size={13} className="text-[#6B4EFF] flex-shrink-0 mt-0.5" />
                   <div className="flex flex-col min-w-0 flex-1">
                     <span className="text-[12px] font-semibold text-text leading-tight">{main}</span>
                     {rest && <span className="text-[11px] text-light-text mt-0.5 truncate">{rest}</span>}

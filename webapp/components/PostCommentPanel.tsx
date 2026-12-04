@@ -306,7 +306,7 @@ export default function PostCommentPanel() {
             </button>
             <button
               onClick={goToPost}
-              className="ml-auto flex items-center gap-1 text-[11px] font-bold text-primary hover:opacity-80"
+              className="ml-auto flex items-center gap-1 text-[11px] font-bold text-[#6B4EFF] hover:opacity-80"
             >
               View post <IoArrowForward size={11} />
             </button>
@@ -360,7 +360,7 @@ export default function PostCommentPanel() {
               <div className="mt-1.5 flex items-center gap-3">
                 <button
                   onClick={() => handleReact(c.id, "agree", c.myReaction)}
-                  className={`flex items-center gap-1 text-[11px] font-bold ${c.myReaction === "agree" ? "text-primary" : "text-light-text"}`}
+                  className={`flex items-center gap-1 text-[11px] font-bold ${c.myReaction === "agree" ? "text-[#6B4EFF]" : "text-light-text"}`}
                 >
                   {c.myReaction === "agree" ? <IoThumbsUp size={12} /> : <IoThumbsUpOutline size={12} />}
                   {c.agreeCount > 0 && c.agreeCount}
@@ -389,7 +389,7 @@ export default function PostCommentPanel() {
       <div className="border-t border-border px-4 py-3">
         {replyTo && (
           <div className="mb-2 flex items-center gap-1.5 text-[11px] text-light-text">
-            <span>Replying to <span className="font-bold text-primary">@{replyTo.name}</span></span>
+            <span>Replying to <span className="font-bold text-[#6B4EFF]">@{replyTo.name}</span></span>
             <button onClick={() => { setReplyTo(null); setThreadCommentId(null); }} className="ml-auto text-light-text hover:text-text">
               <IoClose size={13} />
             </button>

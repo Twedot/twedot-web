@@ -175,7 +175,7 @@ function SearchPage() {
           {TABS.map((t) => (
             <button key={t.key} onClick={() => switchTab(t.key)}
               className={`flex-shrink-0 rounded-full px-3.5 py-1 text-[11px] font-medium transition-colors ${
-                tab === t.key ? "bg-primary/20 text-primary font-semibold" : "text-light-text hover:text-text hover:bg-feed-bg"
+                tab === t.key ? "bg-primary/20 text-[#6B4EFF] font-semibold" : "text-light-text hover:text-text hover:bg-feed-bg"
               }`}>
               {t.label}
             </button>
@@ -184,10 +184,10 @@ function SearchPage() {
 
         {/* Sort row */}
         <div className="flex items-center gap-3">
-          <button className="flex items-center gap-0.5 text-[11px] font-medium text-text hover:text-primary">
+          <button className="flex items-center gap-0.5 text-[11px] font-medium text-text hover:text-[#6B4EFF]">
             Relevance <IoChevronDownOutline size={11} />
           </button>
-          <button className="flex items-center gap-0.5 text-[11px] font-medium text-text hover:text-primary">
+          <button className="flex items-center gap-0.5 text-[11px] font-medium text-text hover:text-[#6B4EFF]">
             All time <IoChevronDownOutline size={11} />
           </button>
         </div>
@@ -321,7 +321,7 @@ function Section({ label, onMore, children }: { label: string; onMore: () => voi
     <section className="mb-6">
       <div className="mb-2 flex items-center justify-between">
         <h2 className="text-[12px] font-bold text-text">{label}</h2>
-        <button onClick={onMore} className="flex items-center gap-0.5 text-[10px] font-medium text-primary hover:underline">
+        <button onClick={onMore} className="flex items-center gap-0.5 text-[10px] font-medium text-[#6B4EFF] hover:underline">
           See more <IoChevronForwardOutline size={11} />
         </button>
       </div>
@@ -439,7 +439,7 @@ function ItemCard({ item, large }: { item: InventoryItem; large?: boolean }) {
       <div className="p-2">
         <p className="line-clamp-2 text-[11px] font-medium leading-[15px] text-text">{item.title}</p>
         {item.price > 0 && (
-          <p className="mt-0.5 text-[11px] font-semibold text-primary">₦{item.price.toLocaleString()}</p>
+          <p className="mt-0.5 text-[11px] font-semibold text-[#6B4EFF]">₦{item.price.toLocaleString()}</p>
         )}
       </div>
     </div>
@@ -463,7 +463,7 @@ function ServiceRow({ item, large }: { item: InventoryItem; large?: boolean }) {
         <p className="truncate text-[11px] font-medium text-text">{item.title}</p>
         {item.description && <p className="line-clamp-1 text-[10px] text-light-text">{item.description}</p>}
         {item.price > 0 && (
-          <div className="mt-0.5 flex items-center gap-0.5 text-[10px] text-primary font-medium">
+          <div className="mt-0.5 flex items-center gap-0.5 text-[10px] text-[#6B4EFF] font-medium">
             <IoStarOutline size={9} />
             ₦{item.price.toLocaleString()}
           </div>

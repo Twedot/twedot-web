@@ -357,7 +357,7 @@ export default function PostCard({ items, compact = false }: { items: StatusPost
                 {isOwnPost && (
                   <>
                     <button onClick={() => { setMenuOpen(false); router.push(`/boost/${head.id}`); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-feed-bg transition-colors">
-                      <IoRocketOutline size={16} className="text-primary flex-shrink-0" />
+                      <IoRocketOutline size={16} className="text-[#6B4EFF] flex-shrink-0" />
                       <span className="truncate">Boost Post</span>
                     </button>
                     <button onClick={handlePin} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-feed-bg transition-colors">

@@ -156,7 +156,7 @@ export default function OrdersPage() {
               <button
                 key={t}
                 onClick={() => setTab(t)}
-                className={`rounded-full px-3.5 py-1.5 text-[11px] font-semibold transition-colors ${tab === t ? "bg-primary/15 text-primary" : "text-light-text hover:bg-feed-bg"}`}
+                className={`rounded-full px-3.5 py-1.5 text-[11px] font-semibold transition-colors ${tab === t ? "bg-primary/15 text-[#6B4EFF]" : "text-light-text hover:bg-feed-bg"}`}
               >
                 {t === "buying" ? "Buying" : "Selling"}
               </button>
@@ -175,13 +175,13 @@ export default function OrdersPage() {
           <div className="px-4 pt-3 flex flex-col gap-0.5">
             <button
               onClick={() => setTab("buying")}
-              className={`w-full flex items-center gap-2 rounded-lg px-3 py-2 text-left text-[12px] font-semibold transition-colors ${tab === "buying" ? "bg-feed-bg text-primary" : "text-light-text hover:bg-feed-bg/60"}`}
+              className={`w-full flex items-center gap-2 rounded-lg px-3 py-2 text-left text-[12px] font-semibold transition-colors ${tab === "buying" ? "bg-feed-bg text-[#6B4EFF]" : "text-light-text hover:bg-feed-bg/60"}`}
             >
               <IoBagHandleOutline size={16} /> My Purchases
             </button>
             <button
               onClick={() => setTab("selling")}
-              className={`w-full flex items-center gap-2 rounded-lg px-3 py-2 text-left text-[12px] font-semibold transition-colors ${tab === "selling" ? "bg-feed-bg text-primary" : "text-light-text hover:bg-feed-bg/60"}`}
+              className={`w-full flex items-center gap-2 rounded-lg px-3 py-2 text-left text-[12px] font-semibold transition-colors ${tab === "selling" ? "bg-feed-bg text-[#6B4EFF]" : "text-light-text hover:bg-feed-bg/60"}`}
             >
               <IoStorefrontOutline size={16} /> My Sales
             </button>

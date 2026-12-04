@@ -1044,7 +1044,7 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
                           {msg.messageType === "voice" ? (
                             <VoiceWaveformPlayer src={msg.content} duration={msg.duration || 0} isMine={isMine} color={color} />
                           ) : msg.messageType === "file" ? (
-                            <a href={msg.content} target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 py-1 ${isMine ? "text-white" : "text-primary"}`}>
+                            <a href={msg.content} target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 py-1 ${isMine ? "text-white" : "text-[#6B4EFF]"}`}>
                               <IoDocumentOutline size={16} className="shrink-0" />
                               <span className="text-[12px] underline truncate max-w-[160px]">{msg.fileName ?? "File"}</span>
                               {msg.fileSize ? <span className="text-[10px] opacity-60 shrink-0">{(msg.fileSize / 1024).toFixed(0)}KB</span> : null}
@@ -1173,7 +1173,7 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
       {replyTo && (
         <div className="flex items-center gap-2 px-3 py-1.5 border-t border-border bg-background">
           <div className="flex-1 border-l-2 border-primary pl-2">
-            <p className="text-[10px] font-semibold text-primary">{replyTo.senderId === myUserId ? "You" : contact.name}</p>
+            <p className="text-[10px] font-semibold text-[#6B4EFF]">{replyTo.senderId === myUserId ? "You" : contact.name}</p>
             <p className="text-[11px] text-light-text truncate">{replyPreviewText(replyTo.messageType, replyTo.content)}</p>
           </div>
           <button onClick={() => setReplyTo(null)} className="text-light-text hover:text-text shrink-0">

@@ -94,7 +94,7 @@ export default function ServiceHistoryPage() {
             <button
               key={r}
               onClick={() => setRole(r)}
-              className={`flex-1 rounded-[10px] py-2.5 text-[12px] font-semibold transition-colors ${role === r ? "bg-feed-bg text-primary" : "text-light-text hover:bg-feed-bg/60"}`}
+              className={`flex-1 rounded-[10px] py-2.5 text-[12px] font-semibold transition-colors ${role === r ? "bg-feed-bg text-[#6B4EFF]" : "text-light-text hover:bg-feed-bg/60"}`}
             >
               {r === "requester" ? "Requests I Made" : "Jobs I Did"}
             </button>
@@ -118,7 +118,7 @@ export default function ServiceHistoryPage() {
       <div className="flex flex-1 flex-col overflow-hidden">
         <div className="border-b border-border flex items-center justify-between px-5 py-4">
           <h2 className="text-[13px] font-bold text-text">{role === "requester" ? "Requests I Made" : "Jobs I Did"}</h2>
-          <button onClick={handleRefresh} disabled={refreshing} className="text-[11px] text-primary font-semibold disabled:opacity-50">
+          <button onClick={handleRefresh} disabled={refreshing} className="text-[11px] text-[#6B4EFF] font-semibold disabled:opacity-50">
             {refreshing ? "Refreshing…" : "Refresh"}
           </button>
         </div>
@@ -153,7 +153,7 @@ export default function ServiceHistoryPage() {
                       <img src={otherParty.profile_photo_url} alt="" className="h-11 w-11 flex-shrink-0 rounded-full object-cover" />
                     ) : (
                       <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
-                        <IoPersonOutline size={20} className="text-primary" />
+                        <IoPersonOutline size={20} className="text-[#6B4EFF]" />
                       </div>
                     )}
                     <div className="min-w-0 flex-1">

@@ -193,7 +193,7 @@ export default function OtherUserProfilePage() {
             />
           ) : (
             <div className="flex h-[68px] w-[68px] items-center justify-center rounded-full bg-primary/10 ring-2 ring-border">
-              <IoPersonOutline size={30} className="text-primary" />
+              <IoPersonOutline size={30} className="text-[#6B4EFF]" />
             </div>
           )}
         </div>
@@ -219,7 +219,7 @@ export default function OtherUserProfilePage() {
           <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
             {(profile.city || profile.country) && (
               <span className="flex items-center gap-1 text-[12px] text-light-text">
-                <IoLocationOutline size={13} className="flex-shrink-0 text-primary" />
+                <IoLocationOutline size={13} className="flex-shrink-0 text-[#6B4EFF]" />
                 {[profile.city, profile.country].filter(Boolean).join(", ")}
               </span>
             )}
@@ -228,7 +228,7 @@ export default function OtherUserProfilePage() {
                 href={profile.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1 text-[12px] text-primary hover:underline"
+                className="flex items-center gap-1 text-[12px] text-[#6B4EFF] hover:underline"
               >
                 <IoLinkOutline size={13} className="flex-shrink-0" />
                 {profile.website.replace(/^https?:\/\//, "")}
@@ -236,7 +236,7 @@ export default function OtherUserProfilePage() {
             )}
             {hasBusinessHours && (
               <span className="flex items-center gap-1 text-[12px] text-light-text">
-                <IoTimeOutline size={13} className="flex-shrink-0 text-primary" />
+                <IoTimeOutline size={13} className="flex-shrink-0 text-[#6B4EFF]" />
                 {formatBusinessHours(profile.working_days as string | null, opening!, closing!)}
               </span>
             )}
@@ -262,7 +262,7 @@ export default function OtherUserProfilePage() {
           onClick={handleToggleFollow}
           className={`flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
             isFollowing
-              ? "bg-primary/10 text-primary hover:bg-primary/20"
+              ? "bg-primary/10 text-[#6B4EFF] hover:bg-primary/20"
               : "bg-primary text-black hover:bg-primary/90"
           }`}
         >

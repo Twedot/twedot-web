@@ -212,7 +212,7 @@ export default function CreateChannelPage() {
             >
               <div className={`mt-0.5 h-4 w-4 flex-shrink-0 rounded-full border-2 ${joinType === t ? "border-primary bg-primary" : "border-border"}`} />
               <div>
-                <p className={`text-[13px] font-semibold ${joinType === t ? "text-primary" : "text-text"}`}>
+                <p className={`text-[13px] font-semibold ${joinType === t ? "text-[#6B4EFF]" : "text-text"}`}>
                   {t === "open" ? "Open" : t === "invite_request" ? "Request to Join" : "Additional Check"}
                 </p>
                 <p className="text-[11px] text-light-text">

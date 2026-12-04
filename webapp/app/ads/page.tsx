@@ -102,10 +102,10 @@ function PeriodDropdown({ days, onChange }: { days: number; onChange: (d: number
             <button
               key={d}
               onClick={() => { onChange(d); setOpen(false); }}
-              className={`flex w-full items-center justify-between px-4 py-3 text-[14px] font-semibold text-text hover:bg-feed-bg ${d === days ? "text-primary" : ""}`}
+              className={`flex w-full items-center justify-between px-4 py-3 text-[14px] font-semibold text-text hover:bg-feed-bg ${d === days ? "text-[#6B4EFF]" : ""}`}
             >
               Last {d} days
-              {d === days && <IoCheckmark size={18} className="text-primary" />}
+              {d === days && <IoCheckmark size={18} className="text-[#6B4EFF]" />}
             </button>
           ))}
         </div>
@@ -209,7 +209,7 @@ export default function AdsPage() {
             <button
               key={t}
               onClick={() => setTab(t)}
-              className={`relative flex-1 py-3 text-[11px] font-bold uppercase tracking-[0.3px] transition-colors ${tab === t ? "text-primary" : "text-light-text"}`}
+              className={`relative flex-1 py-3 text-[11px] font-bold uppercase tracking-[0.3px] transition-colors ${tab === t ? "text-[#6B4EFF]" : "text-light-text"}`}
             >
               {t.charAt(0).toUpperCase() + t.slice(1)}
               {tab === t && <span className="absolute bottom-0 left-0 right-0 h-[2.5px] rounded-full bg-primary" />}

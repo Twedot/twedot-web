@@ -286,7 +286,7 @@ export default function ProfileCardPage() {
           {products.length < 5 && (
             <button
               onClick={() => productFileRef.current?.click()}
-              className="ml-auto flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold text-primary hover:bg-feed-bg transition-colors"
+              className="ml-auto flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold text-[#6B4EFF] hover:bg-feed-bg transition-colors"
             >
               <IoAddCircleOutline size={14} />
               Add

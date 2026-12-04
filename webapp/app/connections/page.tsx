@@ -47,7 +47,7 @@ function PersonRow({
           <img src={person.profile_photo_url} alt="" className="h-10 w-10 rounded-full object-cover" />
         ) : (
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
-            <IoPersonOutline size={18} className="text-primary" />
+            <IoPersonOutline size={18} className="text-[#6B4EFF]" />
           </div>
         )}
       </button>
@@ -172,7 +172,7 @@ function ConnectionsContent() {
             onClick={() => { setActiveTab(tab.key); router.replace(`/connections?tab=${tab.key}`); }}
             className={`flex-1 py-3 text-[13px] font-semibold transition-colors ${
               activeTab === tab.key
-                ? "border-b-2 border-primary text-primary"
+                ? "border-b-2 border-primary text-[#6B4EFF]"
                 : "text-light-text hover:text-text"
             }`}
           >

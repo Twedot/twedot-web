@@ -77,7 +77,7 @@ export default function WalletPage() {
           <button
             key={t}
             onClick={() => setTab(t)}
-            className={`rounded-full px-4 py-1.5 text-[12px] font-semibold transition-colors ${tab === t ? "bg-primary/15 text-primary" : "text-light-text hover:bg-feed-bg"}`}
+            className={`rounded-full px-4 py-1.5 text-[12px] font-semibold transition-colors ${tab === t ? "bg-primary/15 text-[#6B4EFF]" : "text-light-text hover:bg-feed-bg"}`}
           >
             {t === "earnings" ? "Content" : t === "sales" ? "Sales" : "Credits"}
           </button>
@@ -94,7 +94,7 @@ export default function WalletPage() {
             <button
               key={t}
               onClick={() => setTab(t)}
-              className={`w-full rounded-lg px-3 py-2 text-left text-[12px] font-semibold transition-colors ${tab === t ? "bg-feed-bg text-primary" : "text-light-text hover:bg-feed-bg/60"}`}
+              className={`w-full rounded-lg px-3 py-2 text-left text-[12px] font-semibold transition-colors ${tab === t ? "bg-feed-bg text-[#6B4EFF]" : "text-light-text hover:bg-feed-bg/60"}`}
             >
               {t === "earnings" ? "Content Earnings" : t === "sales" ? "Sales Earnings" : "Twedot Credits"}
             </button>
@@ -247,7 +247,7 @@ export default function WalletPage() {
                 {/* Credits balance card */}
                 <div className="rounded-[18px] border border-white/[0.08] bg-[#12121A] p-[22px]">
                   <div className="flex items-center gap-2 mb-[18px]">
-                    <IoRocketOutline size={22} className="text-primary" />
+                    <IoRocketOutline size={22} className="text-[#6B4EFF]" />
                     <span className="text-[12px] font-bold tracking-[1.5px] uppercase text-white/70">TWEDOT CREDITS</span>
                   </div>
                   <p className="text-[12px] font-semibold text-white/50">Balance</p>
@@ -262,7 +262,7 @@ export default function WalletPage() {
                     <span className="text-[13px] font-bold tracking-[0.5px] text-white/85">{userName.toUpperCase()}</span>
                     <button
                       onClick={() => router.push("/wallet/buy-credits" as any)}
-                      className="text-[11px] font-extrabold tracking-[0.5px] text-primary hover:text-primary/80"
+                      className="text-[11px] font-extrabold tracking-[0.5px] text-[#6B4EFF] hover:text-[#6B4EFF]/80"
                     >
                       BUY CREDITS
                     </button>
@@ -295,7 +295,7 @@ export default function WalletPage() {
                   <IoChevronForward size={16} className="flex-shrink-0 text-light-text" />
                 </button>
                 <button onClick={() => router.push("/inventory")} className="flex w-full items-center gap-2.5 rounded-[14px] bg-feed-bg p-4 text-left hover:bg-feed-bg/70 transition-colors">
-                  <IoStorefrontOutline size={18} className="flex-shrink-0 text-primary" />
+                  <IoStorefrontOutline size={18} className="flex-shrink-0 text-[#6B4EFF]" />
                   <span className="flex-1 text-[12px] font-semibold text-text">My Inventory — manage your listings</span>
                   <IoChevronForward size={16} className="flex-shrink-0 text-light-text" />
                 </button>
@@ -308,7 +308,7 @@ export default function WalletPage() {
             ) : tab === "earnings" ? (
               <>
                 <button onClick={() => router.push("/analytics")} className="flex w-full items-center gap-2.5 rounded-[14px] bg-feed-bg p-4 text-left hover:bg-feed-bg/70 transition-colors">
-                  <IoDiamondOutline size={18} className="flex-shrink-0 text-primary" />
+                  <IoDiamondOutline size={18} className="flex-shrink-0 text-[#6B4EFF]" />
                   <span className="flex-1 text-[12px] font-semibold text-text">Content Monetization — earnings breakdown</span>
                   <IoChevronForward size={16} className="flex-shrink-0 text-light-text" />
                 </button>

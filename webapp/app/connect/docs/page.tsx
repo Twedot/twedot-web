@@ -162,7 +162,7 @@ export default function ConnectDocsPage() {
                   href={`#${n.id}`}
                   onClick={() => setActiveNav(n.id)}
                   className={`block px-3 py-1.5 rounded-lg text-[12px] font-medium transition-colors ${
-                    activeNav === n.id ? "bg-primary/10 text-primary" : "text-light-text hover:text-text hover:bg-feed-bg"
+                    activeNav === n.id ? "bg-primary/10 text-[#6B4EFF]" : "text-light-text hover:text-text hover:bg-feed-bg"
                   }`}
                 >
                   {n.label}

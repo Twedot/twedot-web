@@ -183,7 +183,7 @@ export default function ProfilePage() {
             />
           ) : (
             <div className="flex h-[68px] w-[68px] items-center justify-center rounded-full bg-primary/10 ring-2 ring-border">
-              <IoPersonOutline size={30} className="text-primary" />
+              <IoPersonOutline size={30} className="text-[#6B4EFF]" />
             </div>
           )}
           <button
@@ -223,7 +223,7 @@ export default function ProfilePage() {
           <div className="mt-1.5 flex w-full flex-wrap items-center gap-x-3 gap-y-1">
             {(user.city || user.country) && (
               <span className="flex items-center gap-1 text-[12px] text-light-text">
-                <IoLocationOutline size={13} className="flex-shrink-0 text-primary" />
+                <IoLocationOutline size={13} className="flex-shrink-0 text-[#6B4EFF]" />
                 {[user.city, user.country].filter(Boolean).join(", ")}
               </span>
             )}
@@ -232,7 +232,7 @@ export default function ProfilePage() {
                 href={user.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1 text-[12px] text-primary hover:underline"
+                className="flex items-center gap-1 text-[12px] text-[#6B4EFF] hover:underline"
               >
                 <IoLinkOutline size={13} className="flex-shrink-0" />
                 {user.website.replace(/^https?:\/\//, "")}
@@ -240,7 +240,7 @@ export default function ProfilePage() {
             )}
             {hasBusinessHours && (
               <span className="flex items-center gap-1 text-[12px] text-light-text">
-                <IoTimeOutline size={13} className="flex-shrink-0 text-primary" />
+                <IoTimeOutline size={13} className="flex-shrink-0 text-[#6B4EFF]" />
                 {formatBusinessHours(user.working_days as string | null, opening!, closing!)}
               </span>
             )}
@@ -299,14 +299,14 @@ export default function ProfilePage() {
 
       {/* ── Profile link + Balance ── */}
       <div className="mx-4 sm:mx-6 mt-4 flex items-center gap-2">
-        <IoLinkOutline size={13} className="flex-shrink-0 text-primary" />
+        <IoLinkOutline size={13} className="flex-shrink-0 text-[#6B4EFF]" />
         <span className="flex-1 truncate text-[12px] text-light-text">
           twedot.com/u/{inviteToken ?? "…"}
         </span>
         <button
           onClick={handleCopyLink}
           title={copied ? "Copied!" : "Copy link"}
-          className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors"
+          className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10 text-[#6B4EFF] transition-colors"
         >
           {copied
             ? <IoCheckmarkCircleOutline size={15} />

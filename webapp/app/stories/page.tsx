@@ -286,7 +286,7 @@ function ShortsCard({ items, onComment, onPrev, onNext, hasPrev, hasNext }: {
           <p onClick={() => setCaptionExpanded(e => !e)} className="text-[15px] leading-[22px] text-text font-bold cursor-pointer">
             {captionExpanded ? active.caption : active.caption.slice(0, 150)}
             {!captionExpanded && active.caption.length > 150 && (
-              <span className="text-light-text font-bold">... <span className="text-primary">more</span></span>
+              <span className="text-light-text font-bold">... <span className="text-[#6B4EFF]">more</span></span>
             )}
           </p>
         )}
@@ -376,7 +376,7 @@ function ShortsCard({ items, onComment, onPrev, onNext, hasPrev, hasNext }: {
                 {isOwnPost ? (
                   <>
                     <button onClick={() => { setMenuOpen(false); router.push(`/boost/${head.id}`); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
-                      <IoRocketOutline size={16} className="text-primary flex-shrink-0" /><span className="truncate">Boost Post</span>
+                      <IoRocketOutline size={16} className="text-[#6B4EFF] flex-shrink-0" /><span className="truncate">Boost Post</span>
                     </button>
                     <button onClick={handlePin} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
                       <IoPinOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">Pin to your profile</span>
@@ -626,7 +626,7 @@ function MobileShortsCard({ items, onComment, onPrev, onNext, hasPrev, hasNext }
           <p onClick={() => setCaptionExpanded(e => !e)} className="text-[15px] leading-[22px] text-text font-bold cursor-pointer">
             {captionExpanded ? active.caption : active.caption.slice(0, 150)}
             {!captionExpanded && active.caption.length > 150 && (
-              <span className="text-light-text font-bold">... <span className="text-primary">more</span></span>
+              <span className="text-light-text font-bold">... <span className="text-[#6B4EFF]">more</span></span>
             )}
           </p>
         )}

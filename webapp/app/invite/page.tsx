@@ -55,7 +55,7 @@ export default function InviteFriendPage() {
           {/* Hero icon */}
           <div className="flex flex-col items-center text-center">
             <div className="mb-3 flex h-[72px] w-[72px] items-center justify-center rounded-[20px] bg-primary/10">
-              <IoPeopleOutline size={36} className="text-primary" />
+              <IoPeopleOutline size={36} className="text-[#6B4EFF]" />
             </div>
             <p className="text-[13px] font-semibold leading-snug text-text">Twedot is better with friends!</p>
             <p className="mt-1.5 text-[12px] leading-5 text-light-text">Invite contacts to chat and trade with you on Twedot.</p>

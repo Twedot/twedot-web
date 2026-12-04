@@ -335,7 +335,7 @@ export default function ConnectPage() {
                 <p style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>Custom Website</p>
                 <p style={{ marginTop: 3, fontSize: 11, color: "var(--light-text)" }}>Connect any website with an API</p>
               </div>
-              <IoChevronForward size={16} className="flex-shrink-0 text-light-text transition-colors group-hover:text-primary" />
+              <IoChevronForward size={16} className="flex-shrink-0 text-light-text transition-colors group-hover:text-[#6B4EFF]" />
             </button>
 
             {/* Shopify */}

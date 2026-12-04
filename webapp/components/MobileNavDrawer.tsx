@@ -188,7 +188,7 @@ export default function MobileNavDrawer() {
               My Channels
               {feedsOpen ? <IoChevronUpOutline size={12} /> : <IoChevronDownOutline size={12} />}
             </button>
-            <button onClick={() => go("/channels")} className="ml-2 text-[10px] font-medium text-primary hover:underline">
+            <button onClick={() => go("/channels")} className="ml-2 text-[10px] font-medium text-[#6B4EFF] hover:underline">
               See all
             </button>
           </div>
@@ -205,13 +205,13 @@ export default function MobileNavDrawer() {
               <button
                 key={rid}
                 onClick={() => go(cUrl)}
-                className={`flex w-full items-center gap-3 rounded-xl px-4 py-1.5 text-left text-[14px] font-bold hover:bg-feed-bg ${pathname === cUrl ? "text-primary font-extrabold" : "text-text"}`}
+                className={`flex w-full items-center gap-3 rounded-xl px-4 py-1.5 text-left text-[14px] font-bold hover:bg-feed-bg ${pathname === cUrl ? "text-[#6B4EFF] font-extrabold" : "text-text"}`}
               >
                 {room.photo_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={room.photo_url} alt={room.name} className="h-6 w-6 flex-shrink-0 rounded-full object-cover" />
                 ) : (
-                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-bold text-primary">#</span>
+                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-bold text-[#6B4EFF]">#</span>
                 )}
                 <span className="min-w-0 flex-1 truncate">{room.name}</span>
                 {(room.unread_count ?? 0) > 0 && (

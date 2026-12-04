@@ -48,7 +48,7 @@ export default function LinkText({ text, onTagClick }: LinkTextProps) {
             <Link
               key={i}
               href={`/profile?username=${encodeURIComponent(part.slice(1))}`}
-              className="text-primary hover:underline"
+              className="text-[#6B4EFF] hover:underline"
               onClick={(e) => { e.stopPropagation(); onTagClick?.(); }}
             >
               {part}

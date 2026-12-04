@@ -164,7 +164,7 @@ export default function ProductBuyModal({ visible, productId, sellerId, onClose 
                 <h3 className="text-lg font-bold text-text">{product.name}</h3>
 
                 {/* Price */}
-                <p className="text-2xl font-extrabold text-primary mt-1">
+                <p className="text-2xl font-extrabold text-[#6B4EFF] mt-1">
                   ₦{unitPrice.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </p>
 
@@ -262,7 +262,7 @@ export default function ProductBuyModal({ visible, productId, sellerId, onClose 
             <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between px-4 py-3 border-t border-border bg-background">
               <div>
                 <p className="text-xs text-light-text">Total</p>
-                <p className="text-xl font-extrabold text-primary">
+                <p className="text-xl font-extrabold text-[#6B4EFF]">
                   ₦{totalPrice.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </p>
               </div>

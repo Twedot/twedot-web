@@ -142,7 +142,7 @@ export default function BoostPage() {
       {/* Header */}
       <div className="flex items-center justify-between border-b border-border px-4 py-3">
         <div className="flex items-center gap-2 flex-1 min-w-0 pr-4">
-          <IoInformationCircle size={17} className="flex-shrink-0 text-primary" />
+          <IoInformationCircle size={17} className="flex-shrink-0 text-[#6B4EFF]" />
           <p className="text-[13px] font-bold text-text">Boost your post to reach more people</p>
         </div>
         <button onClick={() => router.back()} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-feed-bg transition-colors">
@@ -185,7 +185,7 @@ export default function BoostPage() {
                       {audienceTags.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 mt-2">
                           {audienceTags.map((tag, ti) => (
-                            <span key={ti} className="flex items-center gap-1 rounded-md border border-primary/40 bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
+                            <span key={ti} className="flex items-center gap-1 rounded-md border border-primary/40 bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-[#6B4EFF]">
                               {tag}
                               <button onClick={() => setAudienceTags(prev => prev.filter((_, j) => j !== ti))}>
                                 <IoClose size={11} />
@@ -257,7 +257,7 @@ export default function BoostPage() {
                       {otherTags.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 mt-2">
                           {otherTags.map((tag, ti) => (
-                            <span key={ti} className="flex items-center gap-1 rounded-md border border-primary/40 bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
+                            <span key={ti} className="flex items-center gap-1 rounded-md border border-primary/40 bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-[#6B4EFF]">
                               {tag}
                               <button onClick={() => setOtherTags(prev => prev.filter((_, j) => j !== ti))}>
                                 <IoClose size={11} />

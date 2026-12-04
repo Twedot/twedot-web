@@ -192,7 +192,7 @@ export default function LoginPage() {
             href="https://about.twedot.com/privacy"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-primary"
+            className="font-medium text-[#6B4EFF]"
           >
             Privacy Policy &amp; Terms of Service
           </a>

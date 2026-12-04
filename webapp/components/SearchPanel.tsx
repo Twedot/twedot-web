@@ -113,7 +113,7 @@ function SearchPanelInner() {
             </h2>
             <button
               onClick={() => router.push(`/search?q=${encodeURIComponent(q)}&type=users`)}
-              className="text-[10px] font-medium text-primary hover:underline"
+              className="text-[10px] font-medium text-[#6B4EFF] hover:underline"
             >
               See all
             </button>
@@ -157,7 +157,7 @@ function SearchPanelInner() {
             </h2>
             <button
               onClick={() => router.push(`/search?q=${encodeURIComponent(q)}&type=products`)}
-              className="text-[10px] font-medium text-primary hover:underline"
+              className="text-[10px] font-medium text-[#6B4EFF] hover:underline"
             >
               See all
             </button>
@@ -179,7 +179,7 @@ function SearchPanelInner() {
                     <p className="truncate text-[11px] font-semibold text-text">{item.title}</p>
                     <p className="text-[10px] text-light-text capitalize">{item.type}</p>
                     {item.price > 0 && (
-                      <p className="text-[10px] font-medium text-primary">₦{item.price.toLocaleString()}</p>
+                      <p className="text-[10px] font-medium text-[#6B4EFF]">₦{item.price.toLocaleString()}</p>
                     )}
                   </div>
                 </div>

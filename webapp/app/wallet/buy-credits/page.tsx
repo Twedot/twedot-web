@@ -100,7 +100,7 @@ export default function BuyCreditsPage() {
           {/* Balance card */}
           <div className="rounded-[18px] border border-white/[0.08] bg-[#12121A] p-[22px]">
             <div className="flex items-center gap-2 mb-[14px]">
-              <IoRocketOutline size={20} className="text-primary" />
+              <IoRocketOutline size={20} className="text-[#6B4EFF]" />
               <span className="text-[11px] font-bold tracking-[1.5px] uppercase text-white/70">TWEDOT CREDITS</span>
             </div>
             <p className="text-[11px] font-semibold text-white/50">Balance</p>

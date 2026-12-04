@@ -212,7 +212,7 @@ function CommentItem({
           <p className="mt-0.5 text-[13px] leading-[18px] text-text">{comment.content}</p>
         )}
         <div className="mt-1.5 flex items-center gap-3">
-          <button onClick={() => handleReact("agree")} className={`flex items-center gap-1 text-[11px] font-bold ${myReaction === "agree" ? "text-primary" : "text-light-text"}`}>
+          <button onClick={() => handleReact("agree")} className={`flex items-center gap-1 text-[11px] font-bold ${myReaction === "agree" ? "text-[#6B4EFF]" : "text-light-text"}`}>
             {myReaction === "agree" ? <IoThumbsUp size={13} /> : <IoThumbsUpOutline size={13} />}
             {localAgree > 0 && localAgree}
           </button>
@@ -1013,7 +1013,7 @@ export default function PostPageClient() {
                       {user?.id === post.userId ? (
                         <>
                           <button onClick={() => { setMenuOpen(false); router.push(`/boost/${statusId}`); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-feed-bg">
-                            <IoRocketOutline size={16} className="text-primary flex-shrink-0" /><span className="truncate">Boost Post</span>
+                            <IoRocketOutline size={16} className="text-[#6B4EFF] flex-shrink-0" /><span className="truncate">Boost Post</span>
                           </button>
                           <button onClick={handlePin} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-feed-bg">
                             <IoPinOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">Pin to your profile</span>

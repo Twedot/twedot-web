@@ -136,7 +136,7 @@ function VerifyForm() {
               <button
                 type="button"
                 onClick={() => handleResend(otpChannel)}
-                className="text-[13px] font-medium text-primary"
+                className="text-[13px] font-medium text-[#6B4EFF]"
               >
                 Tap to get a code via {otpChannel === "email" ? "email" : "SMS"}
               </button>

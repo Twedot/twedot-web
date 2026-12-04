@@ -146,7 +146,7 @@ function RoomRow({ room, onClick }: { room: RoomListItem; onClick: () => void })
         <img src={room.photo_url} alt={room.name} className="flex-shrink-0 rounded-full object-cover" style={{ width: 32, height: 32, marginTop: 2 }} />
       ) : (
         <div className="flex flex-shrink-0 items-center justify-center rounded-full bg-primary/15" style={{ width: 32, height: 32, marginTop: 2 }}>
-          <span className="font-bold text-primary" style={{ fontSize: 10 }}>#</span>
+          <span className="font-bold text-[#6B4EFF]" style={{ fontSize: 10 }}>#</span>
         </div>
       )}
       <div className="min-w-0 flex-1">
@@ -308,7 +308,7 @@ export default function ChannelsPage() {
               onClick={() => setTab(t as "mine" | "discover")}
               className={`mr-4 pb-2 text-[12px] font-semibold capitalize transition-colors ${
                 tab === t
-                  ? "border-b-2 border-primary text-primary"
+                  ? "border-b-2 border-primary text-[#6B4EFF]"
                   : "text-light-text hover:text-text"
               }`}
             >
@@ -392,7 +392,7 @@ export default function ChannelsPage() {
               <div className="flex items-center gap-3 px-4 pt-3 pb-2">
                 <button
                   onClick={() => { setSelectedCat(null); setDiscoverRooms([]); }}
-                  className="text-[13px] font-medium text-primary hover:underline"
+                  className="text-[13px] font-medium text-[#6B4EFF] hover:underline"
                 >
                   ← All categories
                 </button>
@@ -440,7 +440,7 @@ export default function ChannelsPage() {
                   <span className="truncate text-[13px] font-semibold text-text">
                     {CATEGORY_LABELS[c.category] ?? c.category}
                   </span>
-                  <span className="ml-2 flex-shrink-0 rounded-full bg-primary/15 px-2 py-0.5 text-[11px] font-bold text-primary">
+                  <span className="ml-2 flex-shrink-0 rounded-full bg-primary/15 px-2 py-0.5 text-[11px] font-bold text-[#6B4EFF]">
                     {c.count}
                   </span>
                 </button>
