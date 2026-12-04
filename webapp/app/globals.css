@@ -50,7 +50,7 @@
 
 /* ── Light — via explicit user choice ── */
 [data-theme="light"] {
-  --background: #dfcfff;
+  --background: #f8f5ff;
   --foreground: #1e1e1e;
   --primary: #dfcfff;
   --primary-off: #c8bfff;
@@ -63,7 +63,7 @@
 /* ── Light — via OS preference (when user chose "System" and OS is light) ── */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --background: #dfcfff;
+    --background: #f8f5ff;
     --foreground: #1e1e1e;
     --primary: #dfcfff;
     --primary-off: #c8bfff;
