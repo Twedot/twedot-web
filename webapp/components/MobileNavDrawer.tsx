@@ -130,10 +130,10 @@ export default function MobileNavDrawer() {
               <button
                 key={item.href}
                 onClick={() => go(item.href)}
-                className={`flex w-full items-center gap-3.5 rounded-lg px-4 py-2.5 text-left text-[14px] font-semibold ${active ? "text-text" : "text-light-text hover:bg-feed-bg"}`}
+                className={`flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-left text-[14px] font-bold ${active ? "font-extrabold text-text bg-feed-bg" : "text-text hover:bg-feed-bg"}`}
               >
                 <span className="relative flex h-5 w-5 flex-shrink-0 items-center justify-center">
-                  <Icon size={20} className={active ? "text-text" : "text-light-text"} />
+                  <Icon size={20} className="text-text" />
                   {item.badge === "dot" && !active && (
                     <span className="absolute -right-0.5 -top-0.5 h-[10px] w-[10px] rounded-full border-2 border-background bg-[#FF3B30]" />
                   )}
@@ -154,7 +154,7 @@ export default function MobileNavDrawer() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={closeDrawer}
-            className="flex w-full items-center gap-3.5 rounded-lg px-4 py-2.5 text-left text-[14px] font-semibold text-[#FF3B30] hover:bg-feed-bg"
+            className="flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-left text-[14px] font-bold text-[#FF3B30] hover:bg-feed-bg"
           >
             <span className="relative flex h-5 w-5 flex-shrink-0 items-center justify-center">
               <IoRadioOutline size={20} className="text-[#FF3B30]" />
@@ -169,10 +169,10 @@ export default function MobileNavDrawer() {
           {/* Create Channel */}
           <button
             onClick={() => go("/channels/create")}
-            className="flex w-full items-center gap-3.5 rounded-lg px-4 py-2.5 text-left text-[14px] font-semibold text-light-text hover:bg-feed-bg"
+            className="flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-left text-[14px] font-bold text-text hover:bg-feed-bg"
           >
             <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center">
-              <IoAddOutline size={20} className="text-light-text" />
+              <IoAddOutline size={20} className="text-text" />
             </span>
             Create Channel
           </button>
@@ -183,7 +183,7 @@ export default function MobileNavDrawer() {
           <div className="flex items-center justify-between px-4 py-1.5">
             <button
               onClick={() => setFeedsOpen(v => !v)}
-              className="flex flex-1 items-center justify-between text-left text-[10px] font-bold uppercase tracking-wide text-light-text hover:text-text"
+              className="flex flex-1 items-center justify-between text-left text-[10px] font-extrabold uppercase tracking-wide text-light-text hover:text-text"
             >
               My Channels
               {feedsOpen ? <IoChevronUpOutline size={12} /> : <IoChevronDownOutline size={12} />}
@@ -193,7 +193,7 @@ export default function MobileNavDrawer() {
             </button>
           </div>
           {feedsOpen && myRooms.length === 0 && (
-            <button onClick={() => go("/channels")} className="flex w-full items-center gap-2 rounded-lg px-4 py-2 text-[12px] text-light-text hover:bg-feed-bg">
+            <button onClick={() => go("/channels")} className="flex w-full items-center gap-3 rounded-xl px-4 py-2 text-[14px] text-light-text hover:bg-feed-bg">
               <IoCompassOutline size={14} className="flex-shrink-0 text-light-text" />
               Discover channels
             </button>
@@ -205,7 +205,7 @@ export default function MobileNavDrawer() {
               <button
                 key={rid}
                 onClick={() => go(cUrl)}
-                className={`flex w-full items-center gap-2 rounded-lg px-4 py-1.5 text-left text-[13px] font-semibold hover:bg-feed-bg ${pathname === cUrl ? "text-primary" : "text-text"}`}
+                className={`flex w-full items-center gap-3 rounded-xl px-4 py-1.5 text-left text-[14px] font-bold hover:bg-feed-bg ${pathname === cUrl ? "text-primary font-extrabold" : "text-text"}`}
               >
                 {room.photo_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -215,7 +215,7 @@ export default function MobileNavDrawer() {
                 )}
                 <span className="min-w-0 flex-1 truncate">{room.name}</span>
                 {(room.unread_count ?? 0) > 0 && (
-                  <span className="flex-shrink-0 rounded-full bg-primary px-1.5 py-0.5 text-[10px] font-bold text-white">
+                  <span className="flex-shrink-0 rounded-full bg-primary px-1.5 py-0.5 text-[10px] font-bold text-black">
                     {(room.unread_count ?? 0) > 99 ? "99+" : room.unread_count}
                   </span>
                 )}
@@ -228,7 +228,7 @@ export default function MobileNavDrawer() {
           {/* Twedot Plugins */}
           <button
             onClick={() => setGamesOpen(v => !v)}
-            className="flex w-full items-center justify-between rounded-lg px-4 py-2 text-left text-[10px] font-bold uppercase tracking-wide text-light-text hover:bg-feed-bg"
+            className="flex w-full items-center justify-between rounded-lg px-4 py-2 text-left text-[10px] font-extrabold uppercase tracking-wide text-light-text hover:bg-feed-bg"
           >
             Twedot Plugins
             {gamesOpen ? <IoChevronUpOutline size={14} /> : <IoChevronDownOutline size={14} />}
@@ -236,22 +236,16 @@ export default function MobileNavDrawer() {
           {gamesOpen && (
             <>
               {PLUGIN_ITEMS.map(p => (
-                <button key={p.type} onClick={() => go(`/plugins?type=${p.type}`)} className="flex w-full items-center gap-3 rounded-lg px-4 py-2 text-left text-[13px] font-semibold text-light-text hover:bg-feed-bg">
+                <button key={p.type} onClick={() => go(`/plugins?type=${p.type}`)} className="flex w-full items-center gap-3 rounded-xl px-4 py-2 text-left text-[14px] font-bold text-text hover:bg-feed-bg">
                   <span className={`flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full ${p.color}`}>
                     <p.icon size={14} className="text-white" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <div className="truncate text-[13px] font-medium">{p.label}</div>
-                    <div className="truncate text-[11px] text-light-text">{p.desc}</div>
+                    <div className="truncate text-[14px] font-bold">{p.label}</div>
+                    <div className="truncate text-[11px] font-medium text-light-text">{p.desc}</div>
                   </span>
                 </button>
               ))}
-              <button onClick={() => go("/plugins")} className="flex w-full items-center gap-3.5 rounded-lg px-4 py-2 text-left text-[14px] font-semibold text-light-text hover:bg-feed-bg">
-                <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center">
-                  <IoGameControllerOutline size={20} className="text-light-text" />
-                </span>
-                Manage Plugins
-              </button>
             </>
           )}
 
@@ -260,20 +254,20 @@ export default function MobileNavDrawer() {
           {/* More */}
           <button
             onClick={() => setMoreOpen(v => !v)}
-            className="flex w-full items-center justify-between rounded-lg px-4 py-1.5 text-left text-[10px] font-bold uppercase tracking-wide text-light-text hover:bg-feed-bg"
+            className="flex w-full items-center justify-between rounded-lg px-4 py-1.5 text-left text-[10px] font-extrabold uppercase tracking-wide text-light-text hover:bg-feed-bg"
           >
             More
             {moreOpen ? <IoChevronUpOutline size={12} /> : <IoChevronDownOutline size={12} />}
           </button>
           {moreOpen && MORE_ITEMS.map(item => (
             "href" in item ? (
-              <button key={item.label} onClick={() => go(item.href)} className={`flex w-full items-center gap-3.5 rounded-lg px-4 py-2.5 text-left text-[14px] font-semibold ${pathname === item.href ? "text-text" : "text-light-text hover:bg-feed-bg"}`}>
-                <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center"><item.icon size={20} /></span>
+              <button key={item.label} onClick={() => go(item.href)} className={`flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-left text-[14px] font-bold ${pathname === item.href ? "font-extrabold text-text bg-feed-bg" : "text-text hover:bg-feed-bg"}`}>
+                <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center"><item.icon size={20} className="text-text" /></span>
                 {item.label}
               </button>
             ) : (
-              <a key={item.label} href={item.external} target="_blank" rel="noopener noreferrer" className="flex w-full items-center gap-3.5 rounded-lg px-4 py-2.5 text-left text-[14px] font-semibold text-light-text hover:bg-feed-bg">
-                <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center"><item.icon size={20} /></span>
+              <a key={item.label} href={item.external} target="_blank" rel="noopener noreferrer" className="flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-left text-[14px] font-bold text-text hover:bg-feed-bg">
+                <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center"><item.icon size={20} className="text-text" /></span>
                 {item.label}
               </a>
             )
@@ -281,23 +275,23 @@ export default function MobileNavDrawer() {
         </nav>
 
         {/* Bottom: Settings + Logout */}
-        <div className="flex-shrink-0 border-t border-border">
+        <div className="flex-shrink-0 border-t border-border py-1">
           <button
             onClick={() => go("/settings")}
-            className={`flex w-full items-center gap-3.5 px-4 py-3 text-left text-[14px] font-semibold ${pathname.startsWith("/settings") ? "text-text" : "text-light-text hover:bg-feed-bg"}`}
+            className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-[14px] font-bold ${pathname.startsWith("/settings") ? "font-extrabold text-text bg-feed-bg" : "text-text hover:bg-feed-bg"}`}
           >
             <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center">
-              {pathname.startsWith("/settings") ? <IoSettings size={20} /> : <IoSettingsOutline size={20} className="text-light-text" />}
+              {pathname.startsWith("/settings") ? <IoSettings size={20} className="text-text" /> : <IoSettingsOutline size={20} className="text-text" />}
             </span>
             Settings
           </button>
           <button
             ref={logoutRef}
             onClick={() => setShowLogout(true)}
-            className="flex w-full items-center gap-3.5 px-4 py-3 text-left text-[14px] font-semibold text-light-text hover:bg-feed-bg hover:text-red-500"
+            className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-[14px] font-bold text-text hover:bg-feed-bg hover:text-red-500"
           >
             <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center">
-              <IoLogOutOutline size={20} />
+              <IoLogOutOutline size={20} className="text-text" />
             </span>
             Logout
           </button>

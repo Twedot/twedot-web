@@ -166,7 +166,7 @@ export default function HelpPage() {
                   </div>
                   <p className="text-[13px] font-semibold text-text">Thanks for your feedback!</p>
                   <p className="text-[12px] text-light-text">We review all submissions and will be in touch if needed.</p>
-                  <button onClick={() => setSent(false)} className="mt-2 rounded-full bg-primary px-5 py-1.5 text-[12px] font-semibold text-white hover:bg-primary/90">
+                  <button onClick={() => setSent(false)} className="mt-2 rounded-full bg-primary px-5 py-1.5 text-[12px] font-semibold text-black hover:bg-primary/90">
                     Send More
                   </button>
                 </div>
@@ -188,7 +188,7 @@ export default function HelpPage() {
                       className="w-full resize-none rounded-xl border border-border bg-feed-bg px-3 py-2.5 text-[12px] text-text placeholder:text-light-text/50 focus:outline-none focus:ring-1 focus:ring-primary" />
                     <p className="mt-1 text-right text-[10px] text-light-text">{message.length}/1000</p>
                   </div>
-                  <button type="submit" disabled={!message.trim() || sending} className="flex items-center justify-center gap-2 rounded-xl bg-primary py-2.5 text-[12px] font-semibold text-white hover:bg-primary/90 disabled:opacity-50">
+                  <button type="submit" disabled={!message.trim() || sending} className="flex items-center justify-center gap-2 rounded-xl bg-primary py-2.5 text-[12px] font-semibold text-black hover:bg-primary/90 disabled:opacity-50">
                     {sending ? "Sending…" : "Send Feedback"}
                   </button>
                 </form>

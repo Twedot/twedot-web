@@ -185,7 +185,7 @@ export default function CreateChannelPage() {
                   type="button"
                   onClick={() => toggleCat(c.value)}
                   className={`flex items-center gap-1 rounded-full px-3 py-1.5 text-[12px] font-semibold transition-colors ${
-                    active ? "bg-primary text-white" : "bg-feed-bg text-text hover:bg-border/50"
+                    active ? "bg-primary text-black" : "bg-feed-bg text-text hover:bg-border/50"
                   }`}
                 >
                   {active && <IoCheckmark size={11} />}
@@ -272,7 +272,7 @@ export default function CreateChannelPage() {
           <button
             type="submit"
             disabled={loading || !name.trim()}
-            className="w-full rounded-full bg-primary py-3 text-[14px] font-bold text-white transition-opacity disabled:opacity-50 hover:bg-primary/90"
+            className="w-full rounded-full bg-primary py-3 text-[14px] font-bold text-black transition-opacity disabled:opacity-50 hover:bg-primary/90"
           >
             {loading ? "Creating…" : "Create Channel"}
           </button>

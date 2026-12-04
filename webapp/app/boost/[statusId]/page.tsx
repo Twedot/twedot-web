@@ -375,7 +375,7 @@ export default function BoostPage() {
         <button
           onClick={handleBoost}
           disabled={boosting || !quote}
-          className="flex-1 rounded-lg bg-primary py-2.5 text-[12px] font-bold text-white hover:bg-primary/90 disabled:opacity-50 transition-colors"
+          className="flex-1 rounded-lg bg-primary py-2.5 text-[12px] font-bold text-black hover:bg-primary/90 disabled:opacity-50 transition-colors"
         >
           {boosting ? "Boosting…" : canAfford ? "Boost Post" : "Buy Credits"}
         </button>

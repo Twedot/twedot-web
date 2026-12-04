@@ -175,7 +175,7 @@ function RoomRow({ room, onClick }: { room: RoomListItem; onClick: () => void })
           <span className="text-[11px] text-light-text">{timeAgo(room.last_message_time)}</span>
         )}
         {(room.unread_count ?? 0) > 0 && (
-          <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold text-white">
+          <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold text-black">
             {(room.unread_count ?? 0) > 99 ? "99+" : room.unread_count}
           </span>
         )}
@@ -278,7 +278,7 @@ export default function ChannelsPage() {
         {isAuthenticated && (
           <button
             onClick={() => router.push("/channels/create")}
-            className="flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-[13px] font-semibold text-white hover:bg-primary/90 transition-colors"
+            className="flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-[13px] font-semibold text-black hover:bg-primary/90 transition-colors"
           >
             <IoAddOutline size={15} />
             Create
@@ -363,7 +363,7 @@ export default function ChannelsPage() {
               <div className="flex gap-3">
                 <button
                   onClick={() => router.push("/channels/create")}
-                  className="rounded-full bg-primary px-4 py-2 text-[13px] font-semibold text-white hover:bg-primary/90 transition-colors"
+                  className="rounded-full bg-primary px-4 py-2 text-[13px] font-semibold text-black hover:bg-primary/90 transition-colors"
                 >
                   Create Channel
                 </button>
@@ -411,7 +411,7 @@ export default function ChannelsPage() {
                   {isAuthenticated && (
                     <button
                       onClick={() => router.push("/channels/create")}
-                      className="mt-2 rounded-full bg-primary px-4 py-1.5 text-[13px] font-semibold text-white"
+                      className="mt-2 rounded-full bg-primary px-4 py-1.5 text-[13px] font-semibold text-black"
                     >
                       Create one
                     </button>

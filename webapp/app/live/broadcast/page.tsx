@@ -457,7 +457,7 @@ export default function BroadcastPage() {
         </div>
         <button
           onClick={() => router.push("/stories")}
-          className="mt-2 rounded-full bg-primary px-8 py-2.5 text-[14px] font-bold text-white hover:opacity-90"
+          className="mt-2 rounded-full bg-primary px-8 py-2.5 text-[14px] font-bold text-black hover:opacity-90"
         >
           Back to Feed
         </button>
@@ -532,7 +532,7 @@ export default function BroadcastPage() {
             </button>
             <button
               onClick={toggleScreen}
-              className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors ${screenSharing ? "bg-primary text-white" : "bg-white/15 text-white"}`}
+              className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors ${screenSharing ? "bg-primary text-black" : "bg-white/15 text-black"}`}
             >
               <IoDesktopOutline size={20} />
             </button>
@@ -580,7 +580,7 @@ export default function BroadcastPage() {
             <button
               onClick={sendChat}
               disabled={!chatInput.trim()}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white disabled:opacity-30"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-black disabled:opacity-30"
             >
               <IoSend size={14} />
             </button>

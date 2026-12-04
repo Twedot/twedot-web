@@ -120,7 +120,7 @@ export default function BuyCreditsPage() {
               <p className="text-[12px] text-light-text">Your new balance is shown above.</p>
               <button
                 onClick={() => { setSuccess(false); setAmountText("1000"); }}
-                className="mt-1 rounded-full bg-primary px-5 py-1.5 text-[12px] font-semibold text-white hover:bg-primary/90"
+                className="mt-1 rounded-full bg-primary px-5 py-1.5 text-[12px] font-semibold text-black hover:bg-primary/90"
               >
                 Buy More
               </button>
@@ -135,7 +135,7 @@ export default function BuyCreditsPage() {
               <button
                 onClick={handleVerify}
                 disabled={verifying}
-                className="rounded-lg bg-primary py-2.5 text-[12px] font-bold text-white hover:bg-primary/90 disabled:opacity-50"
+                className="rounded-lg bg-primary py-2.5 text-[12px] font-bold text-black hover:bg-primary/90 disabled:opacity-50"
               >
                 {verifying ? "Checking…" : "I've completed payment"}
               </button>
@@ -187,7 +187,7 @@ export default function BuyCreditsPage() {
             <button
               onClick={handleBuy}
               disabled={buying || !isValid}
-              className="w-full rounded-lg bg-primary py-3 text-[13px] font-bold text-white hover:bg-primary/90 disabled:opacity-50 transition-colors"
+              className="w-full rounded-lg bg-primary py-3 text-[13px] font-bold text-black hover:bg-primary/90 disabled:opacity-50 transition-colors"
             >
               {buying ? "Opening checkout…" : `Buy ₦${nairaPrice.toLocaleString()}`}
             </button>

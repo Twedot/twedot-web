@@ -110,21 +110,21 @@ export default function SideNav() {
           const isExternal = 'external' in item && item.external;
           const active = !isExternal && Boolean(item.href && pathname === item.href);
           const Icon = active ? item.activeIcon : item.icon;
-          const cls = `flex items-center gap-3.5 rounded-lg px-3 py-2 text-left text-sm font-medium text-light-text ${
-            active ? "font-semibold text-text" : "hover:bg-feed-bg"
+          const cls = `flex items-center gap-3 rounded-xl px-2.5 py-2 text-left text-[13px] font-bold text-text ${
+            active ? "font-extrabold bg-feed-bg" : "hover:bg-feed-bg"
           } ${sidebarCollapsed ? "justify-center px-0" : ""}`;
           const inner = (
             <>
-              <span className="icon-bold relative flex h-5 w-5 flex-shrink-0 items-center justify-center">
-                <Icon size={20} className={active ? "text-text" : "text-light-text"} />
+              <span className={`icon-bold relative flex h-5 w-5 flex-shrink-0 items-center justify-center`}>
+                <Icon size={20} className="text-text" />
                 {item.label === "Stories" && hasUnseenStories && !active && (
-                  <span className="absolute -right-0.5 -top-0.5 h-[10px] w-[10px] rounded-full border-2 border-white bg-[#FF3B30]" />
+                  <span className="absolute -right-0.5 -top-0.5 h-[10px] w-[10px] rounded-full border-2 border-background bg-[#FF3B30]" />
                 )}
                 {item.label === "Job Request" && jobBadge === 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 h-[11px] w-[11px] rounded-full border-2 border-white bg-[#FF3B30]" />
+                  <span className="absolute -right-0.5 -top-0.5 h-[11px] w-[11px] rounded-full border-2 border-background bg-[#FF3B30]" />
                 )}
                 {item.label === "Job Request" && jobBadge > 0 && (
-                  <span className="absolute -right-1.5 -top-1.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full border-2 border-white bg-[#FF3B30] px-[3px] text-[9px] font-bold leading-none text-white">
+                  <span className="absolute -right-1.5 -top-1.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full border-2 border-background bg-[#FF3B30] px-[3px] text-[9px] font-bold leading-none text-white">
                     {jobBadge > 99 ? "99+" : jobBadge}
                   </span>
                 )}
@@ -177,12 +177,12 @@ export default function SideNav() {
         <Link
           href="/channels/create"
           title="Create Channel"
-          className={`flex items-center gap-3.5 rounded-lg px-3 py-2 text-left text-sm font-medium text-light-text hover:bg-feed-bg ${
+          className={`flex items-center gap-3 rounded-xl px-2.5 py-2 text-left text-[13px] font-bold text-text hover:bg-feed-bg ${
             sidebarCollapsed ? "justify-center px-0" : ""
           }`}
         >
           <span className="icon-bold flex h-5 w-5 flex-shrink-0 items-center justify-center">
-            <IoAddOutline size={20} className="text-light-text" />
+            <IoAddOutline size={20} className="text-text" />
           </span>
           {!sidebarCollapsed && "Create Channel"}
         </Link>
@@ -208,15 +208,15 @@ export default function SideNav() {
           </>
         ) : (
           <>
-            <div className="flex items-center justify-between rounded-lg px-2 py-1.5">
+            <div className="flex items-center justify-between rounded-lg px-2.5 py-1.5">
               <button
                 onClick={() => setFeedsOpen((v) => !v)}
-                className="flex flex-1 items-center justify-between text-left text-[10px] font-bold uppercase tracking-wide text-light-text hover:text-text"
+                className="flex flex-1 items-center justify-between text-left text-[11px] font-extrabold uppercase tracking-wide text-light-text hover:text-text"
               >
                 My Channels
                 {feedsOpen ? <IoChevronUpOutline size={12} /> : <IoChevronDownOutline size={12} />}
               </button>
-              <Link href="/channels" className="ml-2 text-[10px] font-medium text-primary hover:underline">
+              <Link href="/channels" className="ml-2 text-[11px] font-semibold text-primary hover:underline">
                 See all
               </Link>
             </div>
@@ -224,7 +224,7 @@ export default function SideNav() {
             {feedsOpen && myRooms.length === 0 && (
               <Link
                 href="/channels"
-                className="flex items-center gap-2 rounded-lg px-3 py-2 text-[12px] text-light-text hover:bg-feed-bg"
+                className="flex items-center gap-3 rounded-xl px-2.5 py-2 text-[13px] text-light-text hover:bg-feed-bg"
               >
                 <span className="icon-bold flex-shrink-0"><IoCompassOutline size={14} className="flex-shrink-0 text-light-text" /></span>
                 Discover channels
@@ -238,7 +238,7 @@ export default function SideNav() {
               <Link
                 key={rid}
                 href={cUrl}
-                className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-left text-sm font-medium hover:bg-feed-bg ${pathname === cUrl ? "text-primary font-semibold" : "text-text"}`}
+                className={`flex items-center gap-3 rounded-xl px-2.5 py-1.5 text-left text-[13px] font-bold hover:bg-feed-bg ${pathname === cUrl ? "text-primary font-extrabold" : "text-text"}`}
               >
                 {room.photo_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -250,7 +250,7 @@ export default function SideNav() {
                 )}
                 <span className="min-w-0 flex-1 truncate text-[13px]">{room.name}</span>
                 {(room.unread_count ?? 0) > 0 && (
-                  <span className="flex-shrink-0 rounded-full bg-primary px-1.5 py-0.5 text-[10px] font-bold text-white">
+                  <span className="flex-shrink-0 rounded-full bg-primary px-1.5 py-0.5 text-[10px] font-bold text-black">
                     {(room.unread_count ?? 0) > 99 ? "99+" : room.unread_count}
                   </span>
                 )}
@@ -262,7 +262,7 @@ export default function SideNav() {
 
             <button
               onClick={() => setGamesOpen((v) => !v)}
-              className="flex items-center justify-between rounded-lg px-2 py-2 text-left text-xs font-bold uppercase tracking-wide text-light-text hover:bg-feed-bg"
+              className="flex items-center justify-between rounded-lg px-2.5 py-2 text-left text-[11px] font-extrabold uppercase tracking-wide text-light-text hover:bg-feed-bg"
             >
               Twedot Plugins
               {gamesOpen ? <IoChevronUpOutline size={14} /> : <IoChevronDownOutline size={14} />}
@@ -280,14 +280,14 @@ export default function SideNav() {
                         href="/connect"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium text-light-text hover:bg-feed-bg"
+                        className="flex items-center gap-3 rounded-xl px-2.5 py-2 text-left text-[13px] font-bold text-text hover:bg-feed-bg"
                       >
                         <span className={`icon-bold flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full ${p.color}`}>
                           <PluginIcon size={14} className="text-white" />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <div className="truncate text-[13px] font-medium">{p.label}</div>
-                          <div className="truncate text-[11px] text-light-text">{p.desc}</div>
+                          <div className="truncate text-[13px] font-bold">{p.label}</div>
+                          <div className="truncate text-[11px] font-medium text-light-text">{p.desc}</div>
                         </span>
                       </a>
                     );
@@ -296,28 +296,19 @@ export default function SideNav() {
                     <Link
                       key={p.type}
                       href={`/plugins?type=${p.type}`}
-                      className="flex items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium text-light-text hover:bg-feed-bg"
+                      className="flex items-center gap-3 rounded-xl px-2.5 py-2 text-left text-[13px] font-bold text-text hover:bg-feed-bg"
                     >
                       <span className={`icon-bold flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full ${p.color}`}>
                         <PluginIcon size={14} className="text-white" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <div className="truncate text-[13px] font-medium">{p.label}</div>
-                        <div className="truncate text-[11px] text-light-text">{p.desc}</div>
+                        <div className="truncate text-[13px] font-bold">{p.label}</div>
+                        <div className="truncate text-[11px] font-medium text-light-text">{p.desc}</div>
                       </span>
                     </Link>
                   );
                 })}
 
-                <Link
-                  href="/plugins"
-                  className="flex items-center gap-3.5 rounded-lg px-3 py-2 text-left text-sm font-medium text-light-text hover:bg-feed-bg"
-                >
-                  <span className="icon-bold flex h-5 w-5 flex-shrink-0 items-center justify-center">
-                    <IoGameControllerOutline size={20} className="text-light-text" />
-                  </span>
-                  Manage Plugins
-                </Link>
               </>
             )}
           </>
@@ -329,7 +320,7 @@ export default function SideNav() {
 
             <button
               onClick={() => setSettingsOpen((v) => !v)}
-              className="flex items-center justify-between rounded-lg px-2 py-1.5 text-left text-[10px] font-bold uppercase tracking-wide text-light-text hover:bg-feed-bg"
+              className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[11px] font-extrabold uppercase tracking-wide text-light-text hover:bg-feed-bg"
             >
               More
               {settingsOpen ? <IoChevronUpOutline size={12} /> : <IoChevronDownOutline size={12} />}
@@ -351,12 +342,12 @@ export default function SideNav() {
                     <Link
                       key={label}
                       href={href}
-                      className={`flex items-center gap-3.5 rounded-lg px-3 py-2 text-left text-sm font-medium ${
-                        pathname === href ? "font-semibold text-text" : "text-light-text hover:bg-feed-bg"
+                      className={`flex items-center gap-3 rounded-xl px-2.5 py-2 text-left text-[13px] font-bold ${
+                        pathname === href ? "font-extrabold text-text bg-feed-bg" : "text-text hover:bg-feed-bg"
                       }`}
                     >
                       <span className="icon-bold flex h-5 w-5 flex-shrink-0 items-center justify-center">
-                        <Icon size={20} className="text-light-text" />
+                        <Icon size={20} className="text-text" />
                       </span>
                       {label}
                     </Link>
@@ -366,10 +357,10 @@ export default function SideNav() {
                       href={external}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-3.5 rounded-lg px-3 py-2 text-left text-sm font-medium text-light-text hover:bg-feed-bg"
+                      className="flex items-center gap-3 rounded-xl px-2.5 py-2 text-left text-[13px] font-bold text-text hover:bg-feed-bg"
                     >
                       <span className="icon-bold flex h-5 w-5 flex-shrink-0 items-center justify-center">
-                        <Icon size={20} className="text-light-text" />
+                        <Icon size={20} className="text-text" />
                       </span>
                       {label}
                     </a>
@@ -377,10 +368,10 @@ export default function SideNav() {
                     <button
                       key={label}
                       onClick={() => notify(`${label} is coming soon`)}
-                      className="flex items-center gap-3.5 rounded-lg px-3 py-2 text-left text-sm font-medium text-light-text hover:bg-feed-bg"
+                      className="flex items-center gap-3 rounded-xl px-2.5 py-2 text-left text-[13px] font-bold text-text hover:bg-feed-bg"
                     >
                       <span className="icon-bold flex h-5 w-5 flex-shrink-0 items-center justify-center">
-                        <Icon size={20} className="text-light-text" />
+                        <Icon size={20} className="text-text" />
                       </span>
                       {label}
                     </button>
@@ -396,7 +387,7 @@ export default function SideNav() {
             <Link
               href="/login"
               title="Login"
-              className={`flex items-center justify-center rounded-lg border border-border px-3 py-2 text-center text-sm font-medium text-light-text hover:bg-feed-bg hover:text-text ${sidebarCollapsed ? "px-1.5" : "mx-1"}`}
+              className={`flex items-center justify-center rounded-lg border border-border px-3 py-2 text-center text-[13px] font-bold text-text hover:bg-feed-bg ${sidebarCollapsed ? "px-1.5" : "mx-1"}`}
             >
               {sidebarCollapsed ? <IoLogOutOutline size={18} className="text-light-text" style={{ transform: 'scaleX(-1)' }} /> : "Login"}
             </Link>
@@ -404,15 +395,15 @@ export default function SideNav() {
           <Link
             href="/settings"
             title="Settings"
-            className={`flex items-center gap-3.5 rounded-lg px-3 py-2.5 text-left text-sm font-medium ${
-              pathname.startsWith("/settings") ? "font-semibold text-text" : "text-light-text hover:bg-feed-bg hover:text-text"
+            className={`flex items-center gap-3 rounded-xl px-2.5 py-2.5 text-left text-[13px] font-bold ${
+              pathname.startsWith("/settings") ? "font-extrabold text-text bg-feed-bg" : "text-text hover:bg-feed-bg"
             } ${sidebarCollapsed ? "justify-center px-0" : ""}`}
           >
             <span className="icon-bold flex h-5 w-5 flex-shrink-0 items-center justify-center">
               {pathname.startsWith("/settings") ? (
-                <IoSettings size={20} />
+                <IoSettings size={20} className="text-text" />
               ) : (
-                <IoSettingsOutline size={20} className="text-light-text" />
+                <IoSettingsOutline size={20} className="text-text" />
               )}
             </span>
             {!sidebarCollapsed && "Settings"}
@@ -421,12 +412,12 @@ export default function SideNav() {
             ref={logoutBtnRef}
             onClick={() => setShowLogoutModal(true)}
             title="Logout"
-            className={`flex items-center gap-3.5 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-light-text hover:bg-feed-bg hover:text-red-500 ${
+            className={`flex items-center gap-3 rounded-xl px-2.5 py-2.5 text-left text-[13px] font-bold text-text hover:bg-feed-bg hover:text-red-500 ${
               sidebarCollapsed ? "justify-center px-0" : ""
             }`}
           >
             <span className="icon-bold flex h-5 w-5 flex-shrink-0 items-center justify-center">
-              <IoLogOutOutline size={20} />
+              <IoLogOutOutline size={20} className="text-text" />
             </span>
             {!sidebarCollapsed && "Logout"}
           </button>

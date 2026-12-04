@@ -250,7 +250,7 @@ function ShortsCard({ items, onComment, onPrev, onNext, hasPrev, hasNext }: {
             {authorIsLive && <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded bg-red-500 px-1 text-[7px] font-black uppercase text-white">LIVE</span>}
           </button>
           <button onClick={() => router.push(profileUrl(head.userName, head.userId))} className="min-w-0 text-left">
-            <span className="text-[13px] font-bold text-text">{head.userName}</span>
+            <span className="text-[15px] font-bold text-text">{head.userName}</span>
             <RankBadge activityScore={head.userGlobalActivityScore ?? 0} rankVisible={head.userRankVisible !== false} plain className="" />
           </button>
           {!isOwnPost && (
@@ -277,16 +277,16 @@ function ShortsCard({ items, onComment, onPrev, onNext, hasPrev, hasNext }: {
           </button>
         )}
         {head.product && (
-          <p className="text-[14px] leading-[20px] font-medium">
+          <p className="text-[15px] leading-[22px] font-bold">
             <span className="text-text">{head.product.name} · </span>
             <span className="text-green-500">₦{head.product.price.toLocaleString()}</span>
           </p>
         )}
         {active.caption && active.type !== "text" && (
-          <p onClick={() => setCaptionExpanded(e => !e)} className="text-[14px] leading-[20px] text-text font-normal cursor-pointer">
+          <p onClick={() => setCaptionExpanded(e => !e)} className="text-[15px] leading-[22px] text-text font-bold cursor-pointer">
             {captionExpanded ? active.caption : active.caption.slice(0, 150)}
             {!captionExpanded && active.caption.length > 150 && (
-              <span className="text-light-text font-normal">... <span className="text-primary">more</span></span>
+              <span className="text-light-text font-bold">... <span className="text-primary">more</span></span>
             )}
           </p>
         )}
@@ -337,20 +337,20 @@ function ShortsCard({ items, onComment, onPrev, onNext, hasPrev, hasNext }: {
       {/* ── Action rail + nav arrows (z-50 to stay above comment drawer backdrop) ── */}
       <div className="relative z-50 flex flex-col items-center gap-3 flex-shrink-0 self-end pb-2">
         <div className="flex flex-col items-center gap-1">
-          <button onClick={handleLike} className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-foreground/10 ${isLiked ? "text-red-500" : "text-light-text"}`}>
-            {isLiked ? <IoHeart size={24} /> : <IoHeartOutline size={24} />}
+          <button onClick={handleLike} className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${isLiked ? "bg-red-500/15 text-red-500" : "bg-red-500/10 text-red-500"}`}>
+            {isLiked ? <IoHeart size={20} /> : <IoHeartOutline size={20} />}
           </button>
-          <span className="text-[11px] font-bold text-light-text">{fmt(likeCount)}</span>
+          <span className="text-[10px] font-bold text-light-text">{fmt(likeCount)}</span>
         </div>
         <div className="flex flex-col items-center gap-1">
-          <button onClick={onComment} className="flex h-11 w-11 items-center justify-center rounded-full text-light-text transition-colors hover:bg-foreground/10">
-            <IoChatbubbleEllipsesOutline size={24} />
+          <button onClick={onComment} className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-500/10 text-blue-400 transition-colors">
+            <IoChatbubbleEllipsesOutline size={20} />
           </button>
-          <span className="text-[11px] font-bold text-light-text">{fmt(active.commentCount ?? 0)}</span>
+          <span className="text-[10px] font-bold text-light-text">{fmt(active.commentCount ?? 0)}</span>
         </div>
         <div className="flex flex-col items-center gap-1">
-          <button onClick={() => { if (requireLogin()) toggleBookmark(); }} className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-foreground/10 ${isBookmarked ? "text-[#D4A400]" : "text-light-text"}`}>
-            {isBookmarked ? <IoBookmark size={24} /> : <IoBookmarkOutline size={24} />}
+          <button onClick={() => { if (requireLogin()) toggleBookmark(); }} className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${isBookmarked ? "bg-amber-500/15 text-[#D4A400]" : "bg-amber-500/10 text-amber-400"}`}>
+            {isBookmarked ? <IoBookmark size={20} /> : <IoBookmarkOutline size={20} />}
           </button>
         </div>
         <div className="flex flex-col items-center gap-1">
@@ -359,11 +359,11 @@ function ShortsCard({ items, onComment, onPrev, onNext, hasPrev, hasNext }: {
               const url = window.location.origin + postUrl(head.id);
               try { if (navigator.share) await navigator.share({ url }); else { await navigator.clipboard.writeText(url); notify("Link copied"); } } catch {}
             }}
-            className="flex h-11 w-11 items-center justify-center rounded-full text-light-text transition-colors hover:bg-foreground/10"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-feed-bg text-text transition-colors"
           >
-            <IoShareOutline size={24} />
+            <IoShareOutline size={20} />
           </button>
-          <span className="text-[11px] font-bold text-light-text">Share</span>
+          <span className="text-[10px] font-bold text-light-text">Share</span>
         </div>
         <div className="relative">
           <button onClick={() => setMenuOpen(o => !o)} className="flex h-11 w-11 items-center justify-center rounded-full text-light-text transition-colors hover:bg-foreground/10">
@@ -375,17 +375,17 @@ function ShortsCard({ items, onComment, onPrev, onNext, hasPrev, hasNext }: {
               <div className="fixed right-auto bottom-auto z-20 w-[240px] max-h-[60vh] overflow-y-auto rounded-2xl border border-border bg-feed-bg shadow-2xl" style={{ bottom: 80, right: 60 }}>
                 {isOwnPost ? (
                   <>
-                    <button onClick={() => { setMenuOpen(false); router.push(`/boost/${head.id}`); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[13px] font-semibold text-text hover:bg-foreground/10">
+                    <button onClick={() => { setMenuOpen(false); router.push(`/boost/${head.id}`); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
                       <IoRocketOutline size={16} className="text-primary flex-shrink-0" /><span className="truncate">Boost Post</span>
                     </button>
-                    <button onClick={handlePin} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-semibold text-text hover:bg-foreground/10">
+                    <button onClick={handlePin} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
                       <IoPinOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">Pin to your profile</span>
                     </button>
-                    <button onClick={handleViewActivity} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-semibold text-text hover:bg-foreground/10">
+                    <button onClick={handleViewActivity} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
                       <IoStatsChartOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">View post activity</span>
                     </button>
                     {!confirmDelete ? (
-                      <button onClick={() => setConfirmDelete(true)} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-semibold text-red-400 hover:bg-foreground/10">
+                      <button onClick={() => setConfirmDelete(true)} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-red-400 hover:bg-foreground/10">
                         <IoTrashOutline size={16} className="flex-shrink-0" />Delete post
                       </button>
                     ) : (
@@ -393,41 +393,41 @@ function ShortsCard({ items, onComment, onPrev, onNext, hasPrev, hasNext }: {
                         <p className="mb-2.5 text-[12px] text-light-text">Delete this post?</p>
                         <div className="flex gap-2">
                           <button onClick={handleDelete} className="flex-1 rounded-lg bg-red-500 py-1.5 text-[12px] font-bold text-white hover:opacity-90">Delete</button>
-                          <button onClick={() => setConfirmDelete(false)} className="flex-1 rounded-lg bg-foreground/10 py-1.5 text-[12px] font-semibold text-text hover:bg-foreground/20">Cancel</button>
+                          <button onClick={() => setConfirmDelete(false)} className="flex-1 rounded-lg bg-foreground/10 py-1.5 text-[12px] font-bold text-text hover:bg-foreground/20">Cancel</button>
                         </div>
                       </div>
                     )}
                   </>
                 ) : (
                   <>
-                    <button onClick={handleNotInterested} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[13px] font-semibold text-text hover:bg-foreground/10">
+                    <button onClick={handleNotInterested} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
                       <IoThumbsDownOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">Not interested</span>
                     </button>
-                    <button onClick={handleMoreLikeThis} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-semibold text-text hover:bg-foreground/10">
+                    <button onClick={handleMoreLikeThis} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
                       <IoThumbsUpOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">More like this</span>
                     </button>
-                    <button onClick={(e) => { handleToggleFollow(e); setMenuOpen(false); }} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-semibold text-text hover:bg-foreground/10">
+                    <button onClick={(e) => { handleToggleFollow(e); setMenuOpen(false); }} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
                       {isFollowing ? <IoPersonRemoveOutline size={16} className="text-light-text flex-shrink-0" /> : <IoPersonAddOutline size={16} className="text-light-text flex-shrink-0" />}
                       <span className="truncate">{isFollowing ? `Unfollow @${head.userName}` : `Follow @${head.userName}`}</span>
                     </button>
-                    <button onClick={() => { setMenuOpen(false); useChatStore.getState().openChat({ userId: head.userId, name: head.userName, photo: head.userPhoto ?? null, occupation: head.userOccupation ?? null }); }} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-semibold text-text hover:bg-foreground/10">
+                    <button onClick={() => { setMenuOpen(false); useChatStore.getState().openChat({ userId: head.userId, name: head.userName, photo: head.userPhoto ?? null, occupation: head.userOccupation ?? null }); }} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
                       <IoChatbubbleEllipsesOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">Message @{head.userName}</span>
                     </button>
-                    <button onClick={handleMute} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-semibold text-text hover:bg-foreground/10">
+                    <button onClick={handleMute} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
                       <IoVolumeMuteOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">Mute @{head.userName}</span>
                     </button>
-                    <button onClick={handleBlock} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-semibold text-text hover:bg-foreground/10">
+                    <button onClick={handleBlock} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
                       <IoBanOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">Block @{head.userName}</span>
                     </button>
-                    <button onClick={handleEmbedPost} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-semibold text-text hover:bg-foreground/10">
+                    <button onClick={handleEmbedPost} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
                       <IoCodeSlashOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">Embed post</span>
                     </button>
-                    <button onClick={handleReport} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-semibold text-red-400 hover:bg-foreground/10">
+                    <button onClick={handleReport} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-red-400 hover:bg-foreground/10">
                       <IoFlagOutline size={16} className="flex-shrink-0" /><span className="truncate">Report post</span>
                     </button>
                   </>
                 )}
-                <button onClick={handleCopyLink} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-semibold text-text hover:bg-foreground/10">
+                <button onClick={handleCopyLink} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
                   <IoShareOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">Copy link</span>
                 </button>
               </div>
@@ -587,7 +587,7 @@ function MobileShortsCard({ items, onComment, onPrev, onNext, hasPrev, hasNext }
             {authorIsLive && <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded bg-red-500 px-1 text-[7px] font-black uppercase text-white">LIVE</span>}
           </button>
           <button onClick={() => router.push(profileUrl(head.userName, head.userId))} className="text-left">
-            <span className="text-[13px] font-bold text-text">{head.userName}</span>
+            <span className="text-[15px] font-bold text-text">{head.userName}</span>
             <RankBadge activityScore={head.userGlobalActivityScore ?? 0} rankVisible={head.userRankVisible !== false} plain className="" />
           </button>
           {!isOwnPost && (
@@ -617,16 +617,16 @@ function MobileShortsCard({ items, onComment, onPrev, onNext, hasPrev, hasNext }
           </button>
         )}
         {head.product && (
-          <p className="text-[13px] leading-[18px] font-medium">
+          <p className="text-[15px] leading-[22px] font-bold">
             <span className="text-text">{head.product.name} · </span>
             <span className="text-green-500">₦{head.product.price.toLocaleString()}</span>
           </p>
         )}
         {active.caption && !isText && (
-          <p onClick={() => setCaptionExpanded(e => !e)} className="text-[13px] leading-[18px] text-text font-normal cursor-pointer">
+          <p onClick={() => setCaptionExpanded(e => !e)} className="text-[15px] leading-[22px] text-text font-bold cursor-pointer">
             {captionExpanded ? active.caption : active.caption.slice(0, 150)}
             {!captionExpanded && active.caption.length > 150 && (
-              <span className="text-light-text font-normal">... <span className="text-primary">more</span></span>
+              <span className="text-light-text font-bold">... <span className="text-primary">more</span></span>
             )}
           </p>
         )}
@@ -635,28 +635,28 @@ function MobileShortsCard({ items, onComment, onPrev, onNext, hasPrev, hasNext }
       {/* Action buttons — right side, overlaid */}
       <div className="absolute right-3 bottom-20 z-10 flex flex-col items-center gap-4">
         <div className="flex flex-col items-center gap-0.5">
-          <button onClick={handleLike} className={`flex h-10 w-10 items-center justify-center rounded-full bg-foreground/10 backdrop-blur-sm ${isLiked ? "text-red-500" : "text-light-text"}`}>
-            {isLiked ? <IoHeart size={22} /> : <IoHeartOutline size={22} />}
+          <button onClick={handleLike} className={`flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-sm ${isLiked ? "bg-red-500/15 text-red-500" : "bg-red-500/10 text-red-500"}`}>
+            {isLiked ? <IoHeart size={18} /> : <IoHeartOutline size={18} />}
           </button>
-          <span className="text-[11px] font-bold text-light-text">{fmt(likeCount)}</span>
+          <span className="text-[10px] font-bold text-light-text">{fmt(likeCount)}</span>
         </div>
         <div className="flex flex-col items-center gap-0.5">
-          <button onClick={onComment} className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground/10 backdrop-blur-sm text-light-text">
-            <IoChatbubbleEllipsesOutline size={22} />
+          <button onClick={onComment} className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-500/10 backdrop-blur-sm text-blue-400">
+            <IoChatbubbleEllipsesOutline size={18} />
           </button>
-          <span className="text-[11px] font-bold text-light-text">{fmt(active.commentCount ?? 0)}</span>
+          <span className="text-[10px] font-bold text-light-text">{fmt(active.commentCount ?? 0)}</span>
         </div>
-        <button onClick={() => { if (isAuthenticated) toggleBookmark(); else router.push("/login"); }} className={`flex h-10 w-10 items-center justify-center rounded-full bg-foreground/10 backdrop-blur-sm ${isBookmarked ? "text-[#D4A400]" : "text-light-text"}`}>
-          {isBookmarked ? <IoBookmark size={22} /> : <IoBookmarkOutline size={22} />}
+        <button onClick={() => { if (isAuthenticated) toggleBookmark(); else router.push("/login"); }} className={`flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-sm ${isBookmarked ? "bg-amber-500/15 text-[#D4A400]" : "bg-amber-500/10 text-amber-400"}`}>
+          {isBookmarked ? <IoBookmark size={18} /> : <IoBookmarkOutline size={18} />}
         </button>
         <button
           onClick={async () => {
             const url = window.location.origin + postUrl(head.id);
             try { if (navigator.share) await navigator.share({ url }); else { await navigator.clipboard.writeText(url); notify("Link copied"); } } catch {}
           }}
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground/10 backdrop-blur-sm text-light-text"
+          className="flex h-8 w-8 items-center justify-center rounded-full bg-feed-bg backdrop-blur-sm text-text"
         >
-          <IoShareOutline size={22} />
+          <IoShareOutline size={18} />
         </button>
         {/* Nav arrows */}
         <div className="flex flex-col items-center gap-1.5 mt-2">
@@ -726,7 +726,7 @@ function LiveFeedCard({
         </div>
 
         {stream.title && (
-          <p className="text-[14px] leading-[20px] font-semibold text-text">#{stream.title}</p>
+          <p className="text-[14px] leading-[20px] font-bold text-text">#{stream.title}</p>
         )}
 
         <p className="text-[11px] text-light-text">
@@ -748,7 +748,7 @@ function LiveFeedCard({
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
             LIVE
           </span>
-          <span className="flex items-center gap-1 rounded-full bg-black/50 px-2.5 py-1 text-[11px] font-semibold text-white">
+          <span className="flex items-center gap-1 rounded-full bg-black/50 px-2.5 py-1 text-[11px] font-bold text-white">
             {stream.viewers.toLocaleString()}
           </span>
         </div>
@@ -1113,7 +1113,7 @@ function FeedContent() {
       <div ref={desktopRef} className={`relative h-[calc(100vh-56px)] overflow-hidden transition-[padding] duration-300 max-sm:hidden ${drawerOpen ? "pr-[400px]" : ""}`}>
         {query && (
           <div className="absolute top-0 left-0 right-0 z-20 border-b border-border bg-background/80 backdrop-blur px-4 py-3 text-sm text-light-text">
-            Results for <span className="font-semibold text-text">{query}</span>
+            Results for <span className="font-bold text-text">{query}</span>
           </div>
         )}
 
@@ -1174,10 +1174,10 @@ function FeedContent() {
         {hasNewPosts && (
           <button
             onClick={goToLatest}
-            className="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-white shadow-lg hover:opacity-90 transition-opacity"
+            className="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-black shadow-lg hover:opacity-90 transition-opacity"
           >
             <IoArrowUpOutline size={16} />
-            <span className="text-[13px] font-semibold">Latest</span>
+            <span className="text-[13px] font-bold">Latest</span>
           </button>
         )}
 
@@ -1263,10 +1263,10 @@ function FeedContent() {
         {hasNewPosts && (
           <button
             onClick={goToLatest}
-            className="absolute top-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-white shadow-lg active:opacity-80 transition-opacity"
+            className="absolute top-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-black shadow-lg active:opacity-80 transition-opacity"
           >
             <IoArrowUpOutline size={16} />
-            <span className="text-[13px] font-semibold">Latest</span>
+            <span className="text-[13px] font-bold">Latest</span>
           </button>
         )}
 

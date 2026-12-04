@@ -322,7 +322,7 @@ export default function InventoryPage() {
           <h1 className="text-[20px] font-bold text-text">Inventory</h1>
           <button
             onClick={openCreate}
-            className="flex items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-[12px] font-semibold text-white hover:bg-primary/90 transition-colors"
+            className="flex items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-[12px] font-semibold text-black hover:bg-primary/90 transition-colors"
           >
             <IoAddOutline size={15} />
             Add Item
@@ -359,7 +359,7 @@ export default function InventoryPage() {
               </p>
               <button
                 onClick={openCreate}
-                className="rounded-full bg-primary px-5 py-2 text-[12px] font-semibold text-white hover:bg-primary/90"
+                className="rounded-full bg-primary px-5 py-2 text-[12px] font-semibold text-black hover:bg-primary/90"
               >
                 Add Item
               </button>
@@ -505,7 +505,7 @@ export default function InventoryPage() {
                 <button
                   onClick={view === "create" ? handleCreate : handleUpdate}
                   disabled={!canSave}
-                  className="rounded-full bg-primary px-4 py-1.5 text-[12px] font-semibold text-white hover:bg-primary/90 disabled:opacity-50 transition-colors"
+                  className="rounded-full bg-primary px-4 py-1.5 text-[12px] font-semibold text-black hover:bg-primary/90 disabled:opacity-50 transition-colors"
                 >
                   {saving ? "Saving…" : "Save"}
                 </button>

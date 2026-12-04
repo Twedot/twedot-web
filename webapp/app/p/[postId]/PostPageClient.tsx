@@ -201,7 +201,7 @@ function CommentItem({
       </button>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
-          <span className="text-[12px] font-bold text-text">{comment.userName}</span>
+          <span className="tw-bold text-[14px] text-text">{comment.userName}</span>
           <RankBadge activityScore={comment.userGlobalActivityScore ?? 0} rankVisible={comment.userRankVisible !== false} plain className="" />
           <span className="text-[11px] text-light-text">{timeAgo(comment.createdAt)}</span>
         </div>
@@ -212,15 +212,15 @@ function CommentItem({
           <p className="mt-0.5 text-[13px] leading-[18px] text-text">{comment.content}</p>
         )}
         <div className="mt-1.5 flex items-center gap-3">
-          <button onClick={() => handleReact("agree")} className={`flex items-center gap-1 text-[11px] font-semibold ${myReaction === "agree" ? "text-primary" : "text-light-text"}`}>
+          <button onClick={() => handleReact("agree")} className={`flex items-center gap-1 text-[11px] font-bold ${myReaction === "agree" ? "text-primary" : "text-light-text"}`}>
             {myReaction === "agree" ? <IoThumbsUp size={13} /> : <IoThumbsUpOutline size={13} />}
             {localAgree > 0 && localAgree}
           </button>
-          <button onClick={() => handleReact("disagree")} className={`flex items-center gap-1 text-[11px] font-semibold ${myReaction === "disagree" ? "text-red-400" : "text-light-text"}`}>
+          <button onClick={() => handleReact("disagree")} className={`flex items-center gap-1 text-[11px] font-bold ${myReaction === "disagree" ? "text-red-400" : "text-light-text"}`}>
             {myReaction === "disagree" ? <IoThumbsDown size={13} /> : <IoThumbsDownOutline size={13} />}
             {localDisagree > 0 && localDisagree}
           </button>
-          <button onClick={() => onReply(comment.userName, comment.id)} className="text-[11px] font-semibold text-light-text hover:text-text">
+          <button onClick={() => onReply(comment.userName, comment.id)} className="text-[11px] font-bold text-light-text hover:text-text">
             Reply{replyCount > 0 ? ` (${replyCount})` : ""}
           </button>
         </div>
@@ -655,7 +655,7 @@ export default function PostPageClient() {
             )}
           </button>
           <button onClick={() => router.push(profileUrl(post.userName, post.userId))} className="text-left">
-            <span className="text-[13px] font-bold text-white">{post.userName}</span>
+            <span className="tw-bold text-[15px] text-white">{post.userName}</span>
             <RankBadge activityScore={post.userGlobalActivityScore ?? 0} rankVisible={post.userRankVisible !== false} plain className="" />
           </button>
           {user?.id !== post.userId && (
@@ -674,7 +674,7 @@ export default function PostPageClient() {
         {!isText && post.caption && (
           <p
             onClick={() => setCaptionExpanded(e => !e)}
-            className={`text-[13px] leading-[18px] text-white font-semibold cursor-pointer ${captionExpanded ? "" : "line-clamp-2"}`}
+            className={`tw-bold text-[15px] leading-[22px] text-white cursor-pointer ${captionExpanded ? "" : "line-clamp-2"}`}
           >
             {post.caption}
           </p>
@@ -689,18 +689,18 @@ export default function PostPageClient() {
               <div className="flex-1 min-w-0">
                 <p className="text-[14px] font-bold text-white truncate">{post.product.name}</p>
                 <div className="mt-1.5 flex items-center gap-2 flex-wrap">
-                  <span className="rounded-full bg-primary px-3 py-1 text-[13px] font-bold text-white">
+                  <span className="rounded-full bg-primary px-3 py-1 text-[13px] font-bold text-black">
                     ₦{Number(post.product.price).toLocaleString()}
                   </span>
                   {post.product.condition === "used" && (
-                    <span className="rounded-full bg-orange-500/20 border border-orange-500/40 px-2 py-0.5 text-[10px] font-semibold text-orange-300">Used</span>
+                    <span className="rounded-full bg-orange-500/20 border border-orange-500/40 px-2 py-0.5 text-[10px] font-bold text-orange-300">Used</span>
                   )}
                 </div>
               </div>
               {post.product.availableQuantity > 0 && user?.id !== post.userId && (
                 <button
                   onClick={() => handlePostBuyClick(post)}
-                  className="flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-[12px] font-bold text-white hover:opacity-90 flex-shrink-0"
+                  className="flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-[12px] font-bold text-black hover:opacity-90 flex-shrink-0"
                 >
                   <IoCartOutline size={14} />
                   Buy
@@ -714,28 +714,28 @@ export default function PostPageClient() {
       {/* Action buttons — right side */}
       <div className="absolute right-3 bottom-20 z-10 flex flex-col items-center gap-4">
         <div className="flex flex-col items-center gap-0.5">
-          <button onClick={handleLike} className={`flex h-10 w-10 items-center justify-center rounded-full bg-black/30 backdrop-blur-sm ${isLiked ? "text-red-500" : "text-white"}`}>
-            {isLiked ? <IoHeart size={22} /> : <IoHeartOutline size={22} />}
+          <button onClick={handleLike} className={`flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-sm ${isLiked ? "bg-red-500/15 text-red-500" : "bg-red-500/10 text-red-500"}`}>
+            {isLiked ? <IoHeart size={18} /> : <IoHeartOutline size={18} />}
           </button>
-          <span className="text-[11px] font-bold text-white">{fmt(likeCount)}</span>
+          <span className="text-[10px] font-bold text-light-text">{fmt(likeCount)}</span>
         </div>
         <div className="flex flex-col items-center gap-0.5">
-          <button onClick={() => setMobileCommentOpen(true)} className="flex h-10 w-10 items-center justify-center rounded-full bg-black/30 backdrop-blur-sm text-white">
-            <IoChatbubbleEllipsesOutline size={22} />
+          <button onClick={() => setMobileCommentOpen(true)} className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-500/10 backdrop-blur-sm text-blue-400">
+            <IoChatbubbleEllipsesOutline size={18} />
           </button>
-          <span className="text-[11px] font-bold text-white">{fmt(commentCount)}</span>
+          <span className="text-[10px] font-bold text-light-text">{fmt(commentCount)}</span>
         </div>
-        <button onClick={toggleBookmark} className={`flex h-10 w-10 items-center justify-center rounded-full bg-black/30 backdrop-blur-sm ${isBookmarked ? "text-[#D4A400]" : "text-white"}`}>
-          {isBookmarked ? <IoBookmark size={22} /> : <IoBookmarkOutline size={22} />}
+        <button onClick={toggleBookmark} className={`flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-sm ${isBookmarked ? "bg-amber-500/15 text-[#D4A400]" : "bg-amber-500/10 text-amber-400"}`}>
+          {isBookmarked ? <IoBookmark size={18} /> : <IoBookmarkOutline size={18} />}
         </button>
         <button
           onClick={async () => {
             const url = window.location.href;
             try { if (navigator.share) await navigator.share({ url }); else { await navigator.clipboard.writeText(url); notify("Link copied"); } } catch {}
           }}
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-black/30 backdrop-blur-sm text-white"
+          className="flex h-8 w-8 items-center justify-center rounded-full bg-feed-bg backdrop-blur-sm text-text"
         >
-          <IoShareOutline size={22} />
+          <IoShareOutline size={18} />
         </button>
       </div>
 
@@ -790,7 +790,7 @@ export default function PostPageClient() {
                 </div>
               )}
               <div className="min-w-0 flex-1">
-                <p className="mb-0.5 text-[12px] font-semibold text-text">{user?.name ?? "You"}</p>
+                <p className="mb-0.5 text-[13px] font-bold text-text">{user?.name ?? "You"}</p>
                 {replyTo && (
                   <div className="mb-1 flex items-center gap-1 text-[11px] text-light-text">
                     <IoArrowUndoOutline size={11} />
@@ -856,7 +856,7 @@ export default function PostPageClient() {
                   )}
                 </button>
                 <button onClick={() => router.push(profileUrl(post.userName, post.userId))} className="min-w-0 text-left">
-                  <span className="text-[13px] font-bold text-text">{post.userName}</span>
+                  <span className="tw-bold text-[15px] text-text">{post.userName}</span>
                   <RankBadge activityScore={post.userGlobalActivityScore ?? 0} rankVisible={post.userRankVisible !== false} plain className="" />
                 </button>
                 {user?.id !== post.userId && (
@@ -865,7 +865,7 @@ export default function PostPageClient() {
                     className={`flex-shrink-0 rounded-full px-4 py-1.5 text-[12px] font-bold transition-colors ${
                       isFollowingAuthor
                         ? "border border-border text-text hover:bg-feed-bg"
-                        : "bg-primary text-white hover:opacity-90"
+                        : "bg-primary text-black hover:opacity-90"
                     }`}
                   >
                     {isFollowingAuthor ? "Following" : "Follow"}
@@ -873,7 +873,7 @@ export default function PostPageClient() {
                 )}
               </div>
               {!isText && post.caption && (
-                <p className="text-[14px] leading-[20px] text-text font-semibold line-clamp-2">
+                <p className="tw-bold text-[15px] leading-[22px] text-text line-clamp-2">
                   <LinkText text={post.caption} />
                 </p>
               )}
@@ -887,23 +887,23 @@ export default function PostPageClient() {
                         <p className="mt-0.5 text-[12px] text-light-text line-clamp-2">{post.product.description}</p>
                       )}
                       <div className="mt-2 flex items-center gap-2 flex-wrap">
-                        <span className="rounded-full bg-primary px-3 py-1 text-[13px] font-bold text-white">
+                        <span className="rounded-full bg-primary px-3 py-1 text-[13px] font-bold text-black">
                           ₦{Number(post.product.price).toLocaleString()}
                         </span>
                         {post.product.condition === "used" && (
-                          <span className="rounded-full bg-orange-500/20 border border-orange-500/40 px-2 py-0.5 text-[10px] font-semibold text-orange-300">Used</span>
+                          <span className="rounded-full bg-orange-500/20 border border-orange-500/40 px-2 py-0.5 text-[10px] font-bold text-orange-300">Used</span>
                         )}
                         {post.product.availableQuantity > 0 ? (
                           <span className="text-[11px] text-light-text">{post.product.availableQuantity} available</span>
                         ) : (
-                          <span className="text-[11px] font-semibold text-red-400">Sold out</span>
+                          <span className="text-[11px] font-bold text-red-400">Sold out</span>
                         )}
                       </div>
                     </div>
                     {post.product.availableQuantity > 0 && user?.id !== post.userId && (
                       <button
                         onClick={() => handlePostBuyClick(post)}
-                        className="flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-[12px] font-bold text-white hover:opacity-90 flex-shrink-0"
+                        className="flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-[12px] font-bold text-black hover:opacity-90 flex-shrink-0"
                       >
                         <IoCartOutline size={14} />
                         Buy
@@ -974,20 +974,20 @@ export default function PostPageClient() {
             {/* ── Action rail ── */}
             <div className="flex flex-col items-center gap-3 flex-shrink-0 self-end pb-2">
               <div className="flex flex-col items-center gap-1">
-                <button onClick={handleLike} className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-feed-bg ${isLiked ? "text-red-500" : "text-light-text"}`}>
-                  {isLiked ? <IoHeart size={24} /> : <IoHeartOutline size={24} />}
+                <button onClick={handleLike} className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${isLiked ? "bg-red-500/15 text-red-500" : "bg-red-500/10 text-red-500"}`}>
+                  {isLiked ? <IoHeart size={20} /> : <IoHeartOutline size={20} />}
                 </button>
-                <span className="text-[11px] font-bold text-light-text">{fmt(likeCount)}</span>
+                <span className="text-[10px] font-bold text-light-text">{fmt(likeCount)}</span>
               </div>
               <div className="flex flex-col items-center gap-1">
-                <button onClick={() => inputRef.current?.focus()} className="flex h-11 w-11 items-center justify-center rounded-full text-light-text transition-colors hover:bg-feed-bg">
-                  <IoChatbubbleEllipsesOutline size={24} />
+                <button onClick={() => inputRef.current?.focus()} className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-500/10 text-blue-400 transition-colors">
+                  <IoChatbubbleEllipsesOutline size={20} />
                 </button>
-                <span className="text-[11px] font-bold text-light-text">{fmt(commentCount)}</span>
+                <span className="text-[10px] font-bold text-light-text">{fmt(commentCount)}</span>
               </div>
               <div className="flex flex-col items-center gap-1">
-                <button onClick={toggleBookmark} className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-feed-bg ${isBookmarked ? "text-[#D4A400]" : "text-light-text"}`}>
-                  {isBookmarked ? <IoBookmark size={24} /> : <IoBookmarkOutline size={24} />}
+                <button onClick={toggleBookmark} className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${isBookmarked ? "bg-amber-500/15 text-[#D4A400]" : "bg-amber-500/10 text-amber-400"}`}>
+                  {isBookmarked ? <IoBookmark size={20} /> : <IoBookmarkOutline size={20} />}
                 </button>
               </div>
               <div className="flex flex-col items-center gap-1">
@@ -996,11 +996,11 @@ export default function PostPageClient() {
                     const url = window.location.href;
                     try { if (navigator.share) await navigator.share({ url }); else { await navigator.clipboard.writeText(url); notify("Link copied"); } } catch {}
                   }}
-                  className="flex h-11 w-11 items-center justify-center rounded-full text-light-text transition-colors hover:bg-feed-bg"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-feed-bg text-text transition-colors"
                 >
-                  <IoShareOutline size={24} />
+                  <IoShareOutline size={20} />
                 </button>
-                <span className="text-[11px] font-bold text-light-text">Share</span>
+                <span className="text-[10px] font-bold text-light-text">Share</span>
               </div>
               <div className="relative" onClick={(e) => e.stopPropagation()}>
                 <button onClick={() => setMenuOpen(o => !o)} className="flex h-11 w-11 items-center justify-center rounded-full text-light-text transition-colors hover:bg-feed-bg">
@@ -1012,17 +1012,17 @@ export default function PostPageClient() {
                     <div className="fixed z-20 w-[240px] max-h-[60vh] overflow-y-auto rounded-2xl border border-border bg-background shadow-2xl" style={{ bottom: 80, right: 60 }}>
                       {user?.id === post.userId ? (
                         <>
-                          <button onClick={() => { setMenuOpen(false); router.push(`/boost/${statusId}`); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[13px] font-semibold text-text hover:bg-feed-bg">
+                          <button onClick={() => { setMenuOpen(false); router.push(`/boost/${statusId}`); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-feed-bg">
                             <IoRocketOutline size={16} className="text-primary flex-shrink-0" /><span className="truncate">Boost Post</span>
                           </button>
-                          <button onClick={handlePin} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-semibold text-text hover:bg-feed-bg">
+                          <button onClick={handlePin} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-feed-bg">
                             <IoPinOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">Pin to your profile</span>
                           </button>
-                          <button onClick={() => setMenuOpen(false)} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-semibold text-text hover:bg-feed-bg">
+                          <button onClick={() => setMenuOpen(false)} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-feed-bg">
                             <IoStatsChartOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">View post activity</span>
                           </button>
                           {!confirmDelete ? (
-                            <button onClick={() => setConfirmDelete(true)} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-semibold text-red-400 hover:bg-feed-bg">
+                            <button onClick={() => setConfirmDelete(true)} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-red-400 hover:bg-feed-bg">
                               <IoTrashOutline size={16} className="flex-shrink-0" />Delete post
                             </button>
                           ) : (
@@ -1030,38 +1030,38 @@ export default function PostPageClient() {
                               <p className="mb-2.5 text-[12px] text-light-text">Delete this post?</p>
                               <div className="flex gap-2">
                                 <button onClick={handleDelete} className="flex-1 rounded-lg bg-red-500 py-1.5 text-[12px] font-bold text-white hover:opacity-90">Delete</button>
-                                <button onClick={() => setConfirmDelete(false)} className="flex-1 rounded-lg bg-feed-bg py-1.5 text-[12px] font-semibold text-text hover:bg-border">Cancel</button>
+                                <button onClick={() => setConfirmDelete(false)} className="flex-1 rounded-lg bg-feed-bg py-1.5 text-[12px] font-bold text-text hover:bg-border">Cancel</button>
                               </div>
                             </div>
                           )}
                         </>
                       ) : (
                         <>
-                          <button onClick={handleNotInterested} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[13px] font-semibold text-text hover:bg-feed-bg">
+                          <button onClick={handleNotInterested} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-feed-bg">
                             <IoThumbsDownOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">Not interested</span>
                           </button>
-                          <button onClick={handleMoreLikeThis} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-semibold text-text hover:bg-feed-bg">
+                          <button onClick={handleMoreLikeThis} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-feed-bg">
                             <IoThumbsUpOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">More like this</span>
                           </button>
-                          <button onClick={async () => { await handleToggleFollow(); setMenuOpen(false); }} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-semibold text-text hover:bg-feed-bg">
+                          <button onClick={async () => { await handleToggleFollow(); setMenuOpen(false); }} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-feed-bg">
                             {isFollowingAuthor ? <IoPersonRemoveOutline size={16} className="text-light-text flex-shrink-0" /> : <IoPersonAddOutline size={16} className="text-light-text flex-shrink-0" />}
                             <span className="truncate">{isFollowingAuthor ? `Unfollow @${post.userName}` : `Follow @${post.userName}`}</span>
                           </button>
-                          <button onClick={handleMute} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-semibold text-text hover:bg-feed-bg">
+                          <button onClick={handleMute} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-feed-bg">
                             <IoVolumeMuteOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">Mute @{post.userName}</span>
                           </button>
-                          <button onClick={handleBlock} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-semibold text-text hover:bg-feed-bg">
+                          <button onClick={handleBlock} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-feed-bg">
                             <IoBanOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">Block @{post.userName}</span>
                           </button>
-                          <button onClick={handleEmbedPost} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-semibold text-text hover:bg-feed-bg">
+                          <button onClick={handleEmbedPost} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-feed-bg">
                             <IoCodeSlashOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">Embed post</span>
                           </button>
-                          <button onClick={handleReport} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-semibold text-red-400 hover:bg-feed-bg">
+                          <button onClick={handleReport} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-red-400 hover:bg-feed-bg">
                             <IoFlagOutline size={16} className="flex-shrink-0" /><span className="truncate">Report post</span>
                           </button>
                         </>
                       )}
-                      <button onClick={handleCopyLink} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-semibold text-text hover:bg-feed-bg">
+                      <button onClick={handleCopyLink} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-feed-bg">
                         <IoShareOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">Copy link</span>
                       </button>
                     </div>
@@ -1141,7 +1141,7 @@ export default function PostPageClient() {
             <button
               onClick={handleSubmit}
               disabled={!replyText.trim() || submitting}
-              className="flex-shrink-0 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white disabled:opacity-40"
+              className="flex-shrink-0 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-black disabled:opacity-40"
             >
               <IoSend size={14} />
             </button>

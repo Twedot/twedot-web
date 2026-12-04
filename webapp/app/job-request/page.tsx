@@ -489,7 +489,7 @@ export default function JobRequestPage() {
           </div>
           <p className="text-sm font-medium text-text">Couldn't load job requests</p>
           <p className="px-8 text-xs text-red-400">{error}</p>
-          <button onClick={load} className="mt-1 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-white">
+          <button onClick={load} className="mt-1 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-black">
             Retry
           </button>
         </div>

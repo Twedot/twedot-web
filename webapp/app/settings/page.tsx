@@ -289,7 +289,7 @@ function EditProfilePanel() {
           <button
             onClick={() => fileInputRef.current?.click()}
             disabled={photoUploading}
-            className="absolute bottom-0 right-0 flex h-7 w-7 items-center justify-center rounded-full bg-primary text-white shadow-sm hover:bg-primary/90 disabled:opacity-60"
+            className="absolute bottom-0 right-0 flex h-7 w-7 items-center justify-center rounded-full bg-primary text-black shadow-sm hover:bg-primary/90 disabled:opacity-60"
           >
             {photoUploading
               ? <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -376,7 +376,7 @@ function EditProfilePanel() {
               return (
                 <button key={day} onClick={() => toggleDay(day)}
                   className={`rounded-full px-3 py-1.5 text-[12px] font-semibold transition-colors ${
-                    active ? "bg-primary text-white" : "border border-border text-light-text hover:border-primary hover:text-primary"
+                    active ? "bg-primary text-black" : "border border-border text-light-text hover:border-primary hover:text-primary"
                   }`}>
                   {day}
                 </button>
@@ -399,7 +399,7 @@ function EditProfilePanel() {
 
         <div className="flex justify-end pt-1">
           <button onClick={save} disabled={saving}
-            className="flex items-center gap-2 rounded-full bg-primary px-5 py-2 text-[13px] font-semibold text-white hover:bg-primary/90 disabled:opacity-60 transition-all">
+            className="flex items-center gap-2 rounded-full bg-primary px-5 py-2 text-[13px] font-semibold text-black hover:bg-primary/90 disabled:opacity-60 transition-all">
             {saved ? <><IoCheckmark size={14} /> Saved</> : saving ? "Saving…" : "Save changes"}
           </button>
         </div>
@@ -442,7 +442,7 @@ function PushNotificationsPanel() {
       {status === "default" && (
         <div className="flex flex-col gap-3">
           <p className="text-[13px] text-light-text">Allow Twedot to send you push notifications for new messages, job requests, and activity.</p>
-          <button onClick={request} className="w-fit rounded-full bg-primary px-5 py-2 text-[13px] font-semibold text-white hover:bg-primary/90">
+          <button onClick={request} className="w-fit rounded-full bg-primary px-5 py-2 text-[13px] font-semibold text-black hover:bg-primary/90">
             Enable Notifications
           </button>
         </div>
@@ -479,7 +479,7 @@ function InviteFriendPanel() {
       {url ? (
         <div className="flex items-center gap-2 rounded-lg border border-border bg-feed-bg px-3 py-2.5">
           <span className="min-w-0 flex-1 truncate text-[12px] text-text">{url}</span>
-          <button onClick={copyLink} className="flex-shrink-0 rounded-full bg-primary px-3 py-1.5 text-[12px] font-semibold text-white hover:bg-primary/90">
+          <button onClick={copyLink} className="flex-shrink-0 rounded-full bg-primary px-3 py-1.5 text-[12px] font-semibold text-black hover:bg-primary/90">
             {copied ? "Copied!" : "Copy"}
           </button>
         </div>
@@ -617,7 +617,7 @@ function SendFeedbackPanel() {
           <button
             onClick={handleSend}
             disabled={!issueType || !description.trim() || sending}
-            className="rounded-full bg-primary px-5 py-2 text-[13px] font-semibold text-white hover:bg-primary/90 disabled:opacity-50 transition-all"
+            className="rounded-full bg-primary px-5 py-2 text-[13px] font-semibold text-black hover:bg-primary/90 disabled:opacity-50 transition-all"
           >
             {sending ? "Sending…" : "Send feedback"}
           </button>
@@ -640,7 +640,7 @@ function ContactSupportPanel() {
       </p>
       <div className="flex items-center gap-2 rounded-lg border border-border bg-feed-bg px-3 py-2.5">
         <span className="flex-1 text-[13px] text-text">hi@twedot.com</span>
-        <button onClick={copy} className="flex-shrink-0 rounded-full bg-primary px-3 py-1.5 text-[12px] font-semibold text-white hover:bg-primary/90">
+        <button onClick={copy} className="flex-shrink-0 rounded-full bg-primary px-3 py-1.5 text-[12px] font-semibold text-black hover:bg-primary/90">
           {copied ? "Copied!" : "Copy"}
         </button>
       </div>
@@ -766,7 +766,7 @@ function RateTwedotPanel() {
         href="https://play.google.com/store/apps/details?id=com.twedot"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex w-fit items-center gap-2 rounded-full bg-primary px-5 py-2 text-[13px] font-semibold text-white hover:bg-primary/90"
+        className="flex w-fit items-center gap-2 rounded-full bg-primary px-5 py-2 text-[13px] font-semibold text-black hover:bg-primary/90"
       >
         <IoStarOutline size={15} />
         Rate on Play Store
@@ -783,7 +783,7 @@ function ServiceHistoryPanel() {
       <p className="mb-5 text-[13px] leading-[20px] text-light-text">View and manage all your past service bookings and job requests.</p>
       <button
         onClick={() => router.push("/job-request")}
-        className="flex w-fit items-center gap-2 rounded-full bg-primary px-5 py-2 text-[13px] font-semibold text-white hover:bg-primary/90"
+        className="flex w-fit items-center gap-2 rounded-full bg-primary px-5 py-2 text-[13px] font-semibold text-black hover:bg-primary/90"
       >
         <IoTimeOutline size={15} />
         Open Service History

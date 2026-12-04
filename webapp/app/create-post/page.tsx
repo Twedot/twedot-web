@@ -437,7 +437,7 @@ export default function CreatePostPage() {
             key={m}
             onClick={() => { setMode(m); if (m === "text") setIsSelling(false); }}
             className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-semibold transition-colors ${
-              mode === m ? "bg-primary text-white" : "bg-feed-bg text-light-text hover:text-text"
+              mode === m ? "bg-primary text-black" : "bg-feed-bg text-light-text hover:text-text"
             }`}
           >
             {m === "text" ? <IoTextOutline size={14} /> : m === "image" ? <IoImageOutline size={14} /> : <IoVideocamOutline size={14} />}
@@ -675,7 +675,7 @@ export default function CreatePostPage() {
                       key={c}
                       onClick={() => setProductCondition(c)}
                       className={`flex-1 rounded-lg py-2 text-[12px] font-semibold transition-colors ${
-                        productCondition === c ? "bg-primary text-white" : "bg-feed-bg text-light-text hover:text-text"
+                        productCondition === c ? "bg-primary text-black" : "bg-feed-bg text-light-text hover:text-text"
                       }`}
                     >
                       {c === "new" ? "New" : "Used"}
@@ -787,7 +787,7 @@ export default function CreatePostPage() {
         <button
           onClick={handlePost}
           disabled={!canPost}
-          className="flex items-center gap-1.5 rounded-full bg-primary px-6 py-2 text-[13px] font-bold text-white disabled:opacity-40 hover:bg-primary/90 transition-all"
+          className="flex items-center gap-1.5 rounded-full bg-primary px-6 py-2 text-[13px] font-bold text-black disabled:opacity-40 hover:bg-primary/90 transition-all"
         >
           {posting ? "…" : "Post"}
         </button>

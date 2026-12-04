@@ -270,7 +270,7 @@ export default function ProfilePage() {
       <div className="mx-4 sm:mx-6 mt-4 flex flex-wrap gap-2">
         <button
           onClick={() => router.push("/settings?section=edit-profile")}
-          className="flex-1 min-w-0 flex items-center justify-center gap-1 rounded-full bg-primary px-3 py-1.5 text-[12px] font-semibold text-white hover:bg-primary/90"
+          className="flex-1 min-w-0 flex items-center justify-center gap-1 rounded-full bg-primary px-3 py-1.5 text-[12px] font-semibold text-black hover:bg-primary/90"
         >
           <IoCreateOutline size={13} />
           Edit profile

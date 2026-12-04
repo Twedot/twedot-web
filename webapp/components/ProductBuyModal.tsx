@@ -197,7 +197,7 @@ export default function ProductBuyModal({ visible, productId, sellerId, onClose 
                           <button
                             key={value}
                             className={`px-4 py-2 rounded-lg border-2 text-sm font-semibold transition-all
-                              ${selected ? "border-primary bg-primary text-white" : available ? "border-border text-text hover:border-primary/50" : "border-border/50 text-light-text/40 cursor-not-allowed"}`}
+                              ${selected ? "border-primary bg-primary text-black" : available ? "border-border text-text hover:border-primary/50" : "border-border/50 text-light-text/40 cursor-not-allowed"}`}
                             onClick={() => available && setVariantSelections(prev => ({ ...prev, [variant.id]: value }))}
                             disabled={!available}
                           >
@@ -267,7 +267,7 @@ export default function ProductBuyModal({ visible, productId, sellerId, onClose 
                 </p>
               </div>
               <button
-                className="px-8 py-3 rounded-xl bg-primary text-white font-bold text-base disabled:opacity-40 hover:opacity-90 transition-opacity"
+                className="px-8 py-3 rounded-xl bg-primary text-black font-bold text-base disabled:opacity-40 hover:opacity-90 transition-opacity"
                 onClick={handleBuy}
                 disabled={!canBuy || buying}
               >

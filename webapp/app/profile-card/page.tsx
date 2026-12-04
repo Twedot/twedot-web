@@ -34,7 +34,7 @@ import {
 } from "@/lib/globalRank";
 
 const COLOR_THEMES = [
-  { name: "Purple",  hex: "#6b4eff", r: 107, g: 78,  b: 255, bg1: "#1a1050", bg2: "#0f0a2a", bg3: "#0a0618", bg4: "#110d30", header1: "rgba(50,35,120,0.5)", header2: "rgba(35,25,85,0.3)", card1: "rgba(28,20,65,0.97)", card2: "rgba(18,13,48,0.98)", card3: "rgba(14,10,38,1)", inner: "#16103a" },
+  { name: "Purple",  hex: "#6B4EFF", r: 107, g: 78,  b: 255, bg1: "#1a1050", bg2: "#0f0a2a", bg3: "#0a0618", bg4: "#110d30", header1: "rgba(50,35,120,0.5)", header2: "rgba(35,25,85,0.3)", card1: "rgba(28,20,65,0.97)", card2: "rgba(18,13,48,0.98)", card3: "rgba(14,10,38,1)", inner: "#16103a" },
   { name: "Blue",    hex: "#3b82f6", r: 59,  g: 130, b: 246, bg1: "#0c1a3d", bg2: "#070e24", bg3: "#050a18", bg4: "#0a1530", header1: "rgba(20,50,120,0.5)", header2: "rgba(15,35,85,0.3)", card1: "rgba(12,25,60,0.97)", card2: "rgba(8,18,48,0.98)", card3: "rgba(6,12,38,1)", inner: "#0c1830" },
   { name: "Emerald", hex: "#10b981", r: 16,  g: 185, b: 129, bg1: "#081f18", bg2: "#040f0c", bg3: "#030a08", bg4: "#061510", header1: "rgba(15,70,50,0.5)", header2: "rgba(10,50,35,0.3)", card1: "rgba(10,35,28,0.97)", card2: "rgba(6,22,18,0.98)", card3: "rgba(4,16,13,1)", inner: "#08201a" },
   { name: "Rose",    hex: "#f43f5e", r: 244, g: 63,  b: 94,  bg1: "#2a0a12", bg2: "#1a050a", bg3: "#120408", bg4: "#200810", header1: "rgba(100,20,35,0.5)", header2: "rgba(70,15,25,0.3)", card1: "rgba(50,12,22,0.97)", card2: "rgba(35,8,16,0.98)", card3: "rgba(28,6,12,1)", inner: "#2a0a14" },
@@ -547,7 +547,7 @@ export default function ProfileCardPage() {
         <button
           onClick={() => handleDownload(true)}
           disabled={downloading}
-          className="flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-primary/90 disabled:opacity-50 transition-colors"
+          className="flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-[13px] font-semibold text-black hover:bg-primary/90 disabled:opacity-50 transition-colors"
         >
           <IoDownloadOutline size={16} />
           {downloading ? "Generating…" : "Download Card"}

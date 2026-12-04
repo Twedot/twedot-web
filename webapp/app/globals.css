@@ -19,19 +19,40 @@
 :root {
   --background: #0f1117;
   --foreground: #e7e9ea;
-  --primary: #6b4eff;
+  --primary: #dfcfff;
   --primary-off: #3d2a99;
   --text: #e7e9ea;
+  --text-secondary: #777777;
+  --text-muted: #999999;
   --light-text: #71767b;
   --border: #2f3336;
   --feed-bg: #16181c;
+
+  /* Typography */
+  --font-xs: 11px;
+  --font-sm: 12px;
+  --font-base: 14px;
+  --font-feed: 15px;
+  --font-lg: 17px;
+  --font-xl: 22px;
+  --font-2xl: 28px;
+
+  /* Spacing */
+  --screen-padding: 16px;
+  --card-padding: 16px;
+  --section-gap: 24px;
+
+  /* Radius */
+  --radius-sm: 10px;
+  --radius-card: 16px;
+  --radius-modal: 20px;
 }
 
 /* ── Light — via explicit user choice ── */
 [data-theme="light"] {
   --background: #ffffff;
   --foreground: #1e1e1e;
-  --primary: #6b4eff;
+  --primary: #dfcfff;
   --primary-off: #c8bfff;
   --text: #1e1e1e;
   --light-text: #5c6c74;
@@ -44,7 +65,7 @@
   :root:not([data-theme="dark"]) {
     --background: #ffffff;
     --foreground: #1e1e1e;
-    --primary: #6b4eff;
+    --primary: #dfcfff;
     --primary-off: #c8bfff;
     --text: #1e1e1e;
     --light-text: #5c6c74;
@@ -123,6 +144,11 @@ body {
   0% { opacity: 1; transform: translateY(0) scale(0.5); }
   20% { opacity: 1; transform: translateY(-40px) scale(1.2); }
   100% { opacity: 0; transform: translateY(-250px) scale(0.8); }
+}
+
+/* Playful bold text — applied to usernames, captions, product names */
+.tw-bold {
+  font-weight: 700 !important;
 }
 
 /* Bold all outline SVG icons app-wide — overrides the stroke-width="32"

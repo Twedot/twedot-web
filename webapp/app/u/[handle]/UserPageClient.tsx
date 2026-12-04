@@ -297,7 +297,7 @@ export default function UserPageClient() {
               className={`flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
                 isFollowing
                   ? "bg-primary/10 text-primary hover:bg-primary/20"
-                  : "bg-primary text-white hover:bg-primary/90"
+                  : "bg-primary text-black hover:bg-primary/90"
               }`}
             >
               <IoPersonAddOutline size={13} />

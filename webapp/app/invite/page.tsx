@@ -101,7 +101,7 @@ export default function InviteFriendPage() {
           <div className="flex flex-col gap-3">
             <button
               onClick={handleSMS}
-              className="flex items-center justify-center gap-2 rounded-2xl bg-primary py-[13px] text-[12px] font-semibold text-white hover:bg-primary/90 transition-colors"
+              className="flex items-center justify-center gap-2 rounded-2xl bg-primary py-[13px] text-[12px] font-semibold text-black hover:bg-primary/90 transition-colors"
             >
               <IoChatbubbleOutline size={16} />
               Send via SMS

@@ -185,7 +185,7 @@ export default function TopBar() {
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter") go(query); if (e.key === "Escape") clear(); }}
           placeholder={filterTag ? `Search in ${filterTag}…` : "Search Twedot"}
-          className={`flex-1 bg-transparent text-sm text-text outline-none placeholder:text-light-text ${!filterTag ? "text-center placeholder:text-center" : ""}`}
+          className={`flex-1 bg-transparent text-sm font-bold text-text outline-none placeholder:text-light-text placeholder:font-bold ${!filterTag ? "text-center placeholder:text-center" : ""}`}
         />
         <button type="button" onMouseDown={(e) => { e.preventDefault(); clear(); }} className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-border/60 text-light-text hover:bg-border">
           <IoCloseOutline size={14} />
@@ -196,12 +196,12 @@ export default function TopBar() {
       <div className="max-h-[72vh] overflow-y-auto sm:max-h-[65vh]">
         {!query.trim() && recentSearches.length > 0 && (
           <div className="py-1.5">
-            <div className="px-4 pb-1 pt-0.5 text-[10px] font-semibold uppercase tracking-widest text-light-text">Recent</div>
+            <div className="px-4 pb-1 pt-0.5 text-[10px] font-bold uppercase tracking-widest text-light-text">Recent</div>
             {recentSearches.map((s) => (
               <div key={s} className="flex items-center hover:bg-feed-bg">
                 <button onMouseDown={(e) => { e.preventDefault(); go(s); }} className="flex flex-1 items-center gap-3 px-4 py-2 text-left">
                   <IoSearchOutline size={13} className="flex-shrink-0 text-light-text" />
-                  <span className="text-sm text-text">{s}</span>
+                  <span className="text-sm font-bold text-text">{s}</span>
                 </button>
                 <button onMouseDown={(e) => { e.preventDefault(); deleteRecent(s); }} className="pr-4 text-light-text hover:text-text">
                   <IoCloseOutline size={14} />
@@ -215,7 +215,7 @@ export default function TopBar() {
             {[query, `${query} trending`, `${query} nearby`].map((s) => (
               <button key={s} onMouseDown={(e) => { e.preventDefault(); go(s); }} className="flex w-full items-center gap-3 px-4 py-2 text-left hover:bg-feed-bg">
                 <IoSearchOutline size={13} className="flex-shrink-0 text-light-text" />
-                <span className="text-sm text-text">{s.startsWith(query) ? <><strong>{query}</strong>{s.slice(query.length)}</> : s}</span>
+                <span className="text-sm font-bold text-text">{s.startsWith(query) ? <><strong>{query}</strong>{s.slice(query.length)}</> : s}</span>
               </button>
             ))}
           </div>
@@ -225,7 +225,7 @@ export default function TopBar() {
             {["trending posts", "people nearby", "local products", "top services"].map((s) => (
               <button key={s} onMouseDown={(e) => { e.preventDefault(); go(s); }} className="flex w-full items-center gap-3 px-4 py-2 text-left hover:bg-feed-bg">
                 <IoSearchOutline size={13} className="flex-shrink-0 text-light-text" />
-                <span className="text-sm text-text">{s}</span>
+                <span className="text-sm font-bold text-text">{s}</span>
               </button>
             ))}
           </div>
@@ -241,7 +241,7 @@ export default function TopBar() {
                   : <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-feed-bg"><IoPersonOutline size={15} className="text-light-text" /></div>
                 }
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[12px] font-medium text-text">{u.name}</p>
+                  <p className="truncate text-[12px] font-bold text-text">{u.name}</p>
                   {u.occupation && <p className="truncate text-[11px] text-light-text">{u.occupation}</p>}
                 </div>
               </button>
@@ -260,7 +260,7 @@ export default function TopBar() {
                   : <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-feed-bg"><IoDocumentTextOutline size={14} className="text-light-text" /></div>
                 }
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[12px] text-text">{post.caption || (post.type === "video" ? "Video post" : "Photo post")}</p>
+                  <p className="truncate text-[12px] font-bold text-text">{post.caption || (post.type === "video" ? "Video post" : "Photo post")}</p>
                   <p className="text-[11px] text-light-text">by {post.userName}</p>
                 </div>
               </button>
@@ -271,15 +271,15 @@ export default function TopBar() {
         <SectionHeader label="Search by category" />
         <button onMouseDown={(e) => { e.preventDefault(); selectFilter("Profiles", "users"); }} className={`flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-feed-bg ${filterType === "users" ? "bg-primary/5" : ""}`}>
           <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-feed-bg"><IoPersonOutline size={14} className="text-text" /></div>
-          <p className="text-[13px] text-light-text">{query ? `Search "${query}" in Profiles` : "Browse user profiles"}</p>
+          <p className="text-[13px] font-bold text-light-text">{query ? `Search "${query}" in Profiles` : "Browse user profiles"}</p>
         </button>
         <button onMouseDown={(e) => { e.preventDefault(); selectFilter("Products", "products"); }} className={`flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-feed-bg ${filterType === "products" ? "bg-primary/5" : ""}`}>
           <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-feed-bg"><IoBagOutline size={14} className="text-text" /></div>
-          <p className="text-[13px] text-light-text">{query ? `Search "${query}" in Products` : "Browse products on Twedot"}</p>
+          <p className="text-[13px] font-bold text-light-text">{query ? `Search "${query}" in Products` : "Browse products on Twedot"}</p>
         </button>
         <button onMouseDown={(e) => { e.preventDefault(); selectFilter("Services", "services"); }} className={`flex w-full items-center gap-3 px-4 pb-3 pt-2.5 text-left hover:bg-feed-bg ${filterType === "services" ? "bg-primary/5" : ""}`}>
           <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-feed-bg"><IoConstructOutline size={14} className="text-text" /></div>
-          <p className="text-[13px] text-light-text">{query ? `Search "${query}" in Services` : "Find services near you"}</p>
+          <p className="text-[13px] font-bold text-light-text">{query ? `Search "${query}" in Services` : "Find services near you"}</p>
         </button>
       </div>
     </div>
@@ -312,7 +312,7 @@ export default function TopBar() {
         {/* Logo */}
         <button
           onClick={() => { if (pathname === "/stories") feedStateStore.reset(); router.push("/stories"); }}
-          className="flex-shrink-0 text-xl font-extrabold tracking-tight text-primary"
+          className="flex-shrink-0 text-xl font-extrabold tracking-tight text-[#6B4EFF]"
         >
           Twedot
         </button>
@@ -324,10 +324,10 @@ export default function TopBar() {
             className={`flex w-full items-center gap-2 rounded-full bg-feed-bg px-4 py-2.5 transition-colors hover:bg-border/30 ${open ? "invisible" : ""}`}
           >
             <Image src="/auth/mini-logo.svg" alt="" width={18} height={16} className="flex-shrink-0" />
-            {activeType && <span className="flex-shrink-0 text-sm text-light-text">[{activeType}]</span>}
+            {activeType && <span className="flex-shrink-0 text-sm font-bold text-light-text">[{activeType}]</span>}
             {activeQuery
-              ? <span className="flex-1 text-center text-sm text-text">{activeQuery}</span>
-              : <span className="flex-1 text-center text-sm text-light-text">Search Twedot</span>}
+              ? <span className="flex-1 text-center text-sm font-bold text-text">{activeQuery}</span>
+              : <span className="flex-1 text-center text-sm font-bold text-light-text">Search Twedot</span>}
           </button>
           {open && (
             <div className="absolute left-0 right-0 top-0 z-50 overflow-hidden rounded-2xl border border-border/50 bg-background shadow-[0_8px_32px_rgba(0,0,0,0.13)]">
@@ -338,7 +338,7 @@ export default function TopBar() {
 
         {/* Right actions */}
         <div className="ml-auto flex flex-shrink-0 items-center gap-1">
-          <button onClick={() => router.push("/create-post")} className="hidden sm:flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-light-text hover:bg-feed-bg">
+          <button onClick={() => router.push("/create-post")} className="hidden sm:flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-bold text-text hover:bg-feed-bg">
             <IoAddCircleOutline size={18} />
             New Story
           </button>
@@ -369,7 +369,7 @@ export default function TopBar() {
           ) : (
             <button
               onClick={() => router.push("/login")}
-              className="rounded-full bg-primary px-4 py-1.5 text-[13px] font-semibold text-white hover:bg-primary/90 transition-colors"
+              className="rounded-full bg-primary px-4 py-1.5 text-[13px] font-bold text-black hover:bg-primary/90 transition-colors"
             >
               Sign in
             </button>
@@ -384,10 +384,10 @@ export default function TopBar() {
           className="flex w-full items-center gap-2 rounded-full bg-feed-bg px-4 py-2.5 transition-colors hover:bg-border/30"
         >
           <Image src="/auth/mini-logo.svg" alt="" width={18} height={16} className="flex-shrink-0" />
-          {activeType && <span className="flex-shrink-0 text-sm text-light-text">[{activeType}]</span>}
+          {activeType && <span className="flex-shrink-0 text-sm font-bold text-light-text">[{activeType}]</span>}
           {activeQuery
-            ? <span className="flex-1 text-center text-sm text-text">{activeQuery}</span>
-            : <span className="flex-1 text-center text-sm text-light-text">Search Twedot</span>}
+            ? <span className="flex-1 text-center text-sm font-bold text-text">{activeQuery}</span>
+            : <span className="flex-1 text-center text-sm font-bold text-light-text">Search Twedot</span>}
         </button>
       </div>
     </header>
@@ -405,7 +405,7 @@ function SearchSync({ onSync }: { onSync: (q: string, type: string | null) => vo
 
 function SectionHeader({ label }: { label: string }) {
   return (
-    <div className="border-t border-border/50 px-4 py-2 text-[10px] font-semibold uppercase tracking-widest text-light-text">
+    <div className="border-t border-border/50 px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-light-text">
       {label}
     </div>
   );
@@ -415,7 +415,7 @@ function SeeMore({ label, onPress }: { label: string; onPress: () => void }) {
   return (
     <button
       onMouseDown={(e) => { e.preventDefault(); onPress(); }}
-      className="flex w-full items-center gap-1.5 px-4 py-2 text-left text-xs font-medium text-primary hover:underline"
+      className="flex w-full items-center gap-1.5 px-4 py-2 text-left text-xs font-bold text-primary hover:underline"
     >
       See more {label}
       <IoChevronForwardOutline size={12} />

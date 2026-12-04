@@ -33,7 +33,7 @@ export function LoginBanner() {
       </p>
       <button
         onClick={() => router.push("/login")}
-        className="flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-[12px] font-semibold text-white hover:bg-primary/90 transition-colors"
+        className="flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-[12px] font-semibold text-black hover:bg-primary/90 transition-colors"
       >
         <IoLogInOutline size={14} />
         Sign in

@@ -262,7 +262,7 @@ export default function TrendingPanel() {
                     className={`flex-shrink-0 rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors ${
                       followingIds.has(u.id)
                         ? "border border-border bg-feed-bg text-text hover:bg-border/40"
-                        : "bg-primary text-white hover:opacity-90"
+                        : "bg-primary text-black hover:opacity-90"
                     }`}
                   >
                     {followingIds.has(u.id) ? "Following" : "Follow"}

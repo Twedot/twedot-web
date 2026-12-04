@@ -521,7 +521,7 @@ function MessagesPageInner() {
                     Request
                   </span>
                 ) : unreadCount > 0 ? (
-                  <span className="flex-shrink-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white px-1">
+                  <span className="flex-shrink-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-black px-1">
                     {unreadCount > 99 ? "99+" : unreadCount}
                   </span>
                 ) : null}

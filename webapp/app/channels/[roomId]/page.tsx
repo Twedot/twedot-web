@@ -1041,7 +1041,7 @@ export default function ChannelDetailPage({ roomId: propRoomId }: { roomId?: str
               <button
                 onClick={join}
                 disabled={joining}
-                className="rounded-full bg-primary px-4 py-1.5 text-[12px] font-semibold text-white transition-opacity disabled:opacity-50 hover:bg-primary/90"
+                className="rounded-full bg-primary px-4 py-1.5 text-[12px] font-semibold text-black transition-opacity disabled:opacity-50 hover:bg-primary/90"
               >
                 {joining ? "…" : joinTypeLabel ?? "Join"}
               </button>
@@ -1162,7 +1162,7 @@ export default function ChannelDetailPage({ roomId: propRoomId }: { roomId?: str
                   <button
                     onClick={sendFiles}
                     disabled={uploadingMedia}
-                    className="rounded-full bg-primary px-3 py-1 text-[11px] font-semibold text-white disabled:opacity-50"
+                    className="rounded-full bg-primary px-3 py-1 text-[11px] font-semibold text-black disabled:opacity-50"
                   >
                     {uploadingMedia ? "Uploading…" : `Send ${pendingFiles.length > 1 ? `(${pendingFiles.length})` : ""}`}
                   </button>
@@ -1240,7 +1240,7 @@ export default function ChannelDetailPage({ roomId: propRoomId }: { roomId?: str
               <button
                 onClick={sendMessage}
                 disabled={!text.trim() || sending}
-                className="mb-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary text-white transition-opacity disabled:opacity-40 hover:bg-primary/90"
+                className="mb-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary text-black transition-opacity disabled:opacity-40 hover:bg-primary/90"
               >
                 <IoSendOutline size={15} />
               </button>
@@ -1253,19 +1253,19 @@ export default function ChannelDetailPage({ roomId: propRoomId }: { roomId?: str
                 ? "Request to join to participate in this channel"
                 : "Answer the question to join this channel"}
             </p>
-            <button onClick={join} disabled={joining} className="rounded-full bg-primary px-6 py-2 text-[13px] font-semibold text-white transition-opacity disabled:opacity-50 hover:bg-primary/90">
+            <button onClick={join} disabled={joining} className="rounded-full bg-primary px-6 py-2 text-[13px] font-semibold text-black transition-opacity disabled:opacity-50 hover:bg-primary/90">
               {joining ? "…" : joinTypeLabel}
             </button>
           </div>
         ) : !isAuthenticated ? (
           <div className="flex-shrink-0 border-t border-border bg-background px-4 py-3 text-center">
-            <button onClick={() => router.push("/login")} className="rounded-full bg-primary px-6 py-2 text-[13px] font-semibold text-white hover:bg-primary/90">
+            <button onClick={() => router.push("/login")} className="rounded-full bg-primary px-6 py-2 text-[13px] font-semibold text-black hover:bg-primary/90">
               Sign in to join and chat
             </button>
           </div>
         ) : (
           <div className="flex-shrink-0 border-t border-border bg-background px-4 py-3 text-center">
-            <button onClick={join} disabled={joining} className="rounded-full bg-primary px-6 py-2 text-[13px] font-semibold text-white transition-opacity disabled:opacity-50 hover:bg-primary/90">
+            <button onClick={join} disabled={joining} className="rounded-full bg-primary px-6 py-2 text-[13px] font-semibold text-black transition-opacity disabled:opacity-50 hover:bg-primary/90">
               {joining ? "Joining…" : "Join Channel to Chat"}
             </button>
           </div>
@@ -1490,7 +1490,7 @@ export default function ChannelDetailPage({ roomId: propRoomId }: { roomId?: str
                 <button
                   onClick={sendReply}
                   disabled={!replyPanel.replyText.trim() || replyPanel.sending}
-                  className="mb-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-primary text-white transition-opacity disabled:opacity-40 hover:bg-primary/90"
+                  className="mb-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-primary text-black transition-opacity disabled:opacity-40 hover:bg-primary/90"
                 >
                   <IoSendOutline size={13} />
                 </button>
@@ -1618,7 +1618,7 @@ export default function ChannelDetailPage({ roomId: propRoomId }: { roomId?: str
                   <button
                     onClick={saveEditRoom}
                     disabled={!editName.trim() || editSaving}
-                    className="rounded-xl bg-primary py-2 text-[13px] font-semibold text-white disabled:opacity-50 hover:bg-primary/90 transition-colors"
+                    className="rounded-xl bg-primary py-2 text-[13px] font-semibold text-black disabled:opacity-50 hover:bg-primary/90 transition-colors"
                   >
                     {editSaving ? "Saving…" : "Save Changes"}
                   </button>

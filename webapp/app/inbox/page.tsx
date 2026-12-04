@@ -306,7 +306,7 @@ export default function InboxPage() {
               onClick={() => setFilter(key)}
               className={`flex flex-shrink-0 items-center gap-1.5 rounded-md px-3.5 py-1.5 text-[13px] font-semibold transition-colors ${
                 filter === key
-                  ? "bg-primary text-white"
+                  ? "bg-primary text-black"
                   : "bg-feed-bg text-light-text hover:text-text"
               }`}
             >
@@ -325,7 +325,7 @@ export default function InboxPage() {
           </div>
           <p className="text-sm font-medium text-text">Couldn't load notifications</p>
           <p className="px-8 text-xs text-red-400">{error}</p>
-          <button onClick={load} className="mt-1 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-white">
+          <button onClick={load} className="mt-1 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-black">
             Retry
           </button>
         </div>

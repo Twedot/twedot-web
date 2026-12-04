@@ -312,7 +312,7 @@ export default function CommentsDrawer({
             <button
               onClick={handleSubmit}
               disabled={!text.trim() || submitting || !isAuthenticated}
-              className="flex-shrink-0 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white disabled:opacity-40 transition-opacity"
+              className="flex-shrink-0 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-black disabled:opacity-40 transition-opacity"
             >
               <IoSend size={14} />
             </button>
