@@ -153,7 +153,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const isLoginOrVerify = pathname === "/login" || pathname === "/verify";
   const isCompleteProfile = pathname === "/complete-profile";
   const isAuthBridge = pathname === "/auth-bridge";
-  const isFullscreen = pathname.startsWith("/live/watch") || pathname.startsWith("/connect");
+  const isFullscreen = pathname.startsWith("/live/watch") || (pathname.startsWith("/connect") && !pathname.startsWith("/connections"));
   const profileComplete = !!user?.profileComplete;
   const isPublic = isPublicRoute(pathname);
 

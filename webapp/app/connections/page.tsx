@@ -153,7 +153,6 @@ function ConnectionsContent() {
 
   return (
     <div className="min-h-full bg-background">
-      <div className="mx-auto max-w-[600px]">
         {/* Header */}
         <div className="sticky top-0 z-10 flex items-center gap-2 border-b border-border bg-background px-4 py-3">
           <button
@@ -202,7 +201,6 @@ function ConnectionsContent() {
             ))}
           </div>
         )}
-      </div>
     </div>
   );
 }
