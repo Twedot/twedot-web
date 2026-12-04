@@ -282,14 +282,23 @@ export default function ConnectPage() {
                 Bring your online store to Twedot and let more people discover your products.
               </p>
 
-              <button
-                onClick={() => router.push("/connect/new")}
-                className="mt-6 inline-flex items-center gap-2 rounded-full"
-                style={{ background: "#1a1a2e", color: "#ffffff", padding: "12px 28px", fontSize: 14, fontWeight: 600, boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}
-              >
-                Get Started
-                <IoChevronForward size={15} />
-              </button>
+              <div className="mt-6 flex items-center gap-3">
+                <button
+                  onClick={() => router.push("/connect/new")}
+                  className="inline-flex items-center gap-2 rounded-full"
+                  style={{ background: "#1a1a2e", color: "#ffffff", padding: "12px 28px", fontSize: 14, fontWeight: 600, boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}
+                >
+                  Get Started
+                  <IoChevronForward size={15} />
+                </button>
+                <button
+                  onClick={() => router.push("/connect/docs")}
+                  className="inline-flex items-center gap-2 rounded-full border"
+                  style={{ borderColor: "#1a1a2e30", color: "#1a1a2e", padding: "12px 24px", fontSize: 14, fontWeight: 600 }}
+                >
+                  API Docs
+                </button>
+              </div>
             </div>
 
             {/* Right illustration */}
