@@ -228,10 +228,14 @@ function ConnectNewStoreContent() {
 
   const [error, setError] = useState("");
   const [verifyError, setVerifyError] = useState("");
+  const [createdStoreId, setCreatedStoreId] = useState<string | null>(() => {
+    if (typeof window === "undefined") return null;
+    try { const s = sessionStorage.getItem(STORAGE_KEY); if (s) { const p = JSON.parse(s); return p.createdStoreId || null; } } catch {} return null;
+  });
 
   useEffect(() => {
-    try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ step, form })); } catch {}
-  }, [step, form]);
+    try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ step, form, createdStoreId })); } catch {}
+  }, [step, form, createdStoreId]);
 
   useEffect(() => {
     return () => { if (step === "done") try { sessionStorage.removeItem(STORAGE_KEY); } catch {} };
@@ -250,7 +254,7 @@ function ConnectNewStoreContent() {
     setStep("verifying");
     setVerifyError("");
     try {
-      await apiPost("/integrations/connect", {
+      const res = await apiPost<{ id: string }>("/integrations/connect", {
         platform: form.platform,
         storeName: form.storeName.trim() || undefined,
         storeUrl: form.storeUrl.trim(),
@@ -260,6 +264,7 @@ function ConnectNewStoreContent() {
           defaultCheckout: form.defaultCheckout,
         },
       });
+      setCreatedStoreId(res?.id || null);
       setStep("done");
     } catch (err: unknown) {
       setVerifyError(err instanceof Error ? err.message : "Connection failed. Make sure your site implements the Twedot Connect API contract.");
@@ -641,12 +646,12 @@ function ConnectNewStoreContent() {
 
             <div className="flex gap-3">
               <button
-                onClick={() => { sessionStorage.removeItem(STORAGE_KEY); router.push("/connect"); }}
+                onClick={() => { sessionStorage.removeItem(STORAGE_KEY); router.push(createdStoreId ? `/connect/${createdStoreId}` : "/connect"); }}
                 className="flex items-center gap-2 rounded-xl px-5 py-2.5 text-white text-sm font-bold"
                 style={{ background: C.blue }}
               >
                 <IoStorefrontOutline size={15} />
-                View Stores
+                View Store
               </button>
               <button
                 onClick={() => { sessionStorage.removeItem(STORAGE_KEY); setForm(INITIAL); setStep("platform"); }}
