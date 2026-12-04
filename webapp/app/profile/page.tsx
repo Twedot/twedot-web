@@ -201,14 +201,14 @@ export default function ProfilePage() {
               {user.name ?? "No name set"}
             </h2>
             {/* eye + views */}
-            <span className="ml-auto flex items-center gap-1 text-[12px] font-semibold text-light-text">
+            <span className="ml-auto flex items-center gap-1 text-[12px] font-bold text-light-text">
               <IoEyeOutline size={14} />
               {fmt(user.profile_view_count ?? 0)}
             </span>
           </div>
 
           {user.occupation && (
-            <p className="text-[12px] text-light-text">{user.occupation}</p>
+            <p className="text-[12px] font-bold text-text">{user.occupation}</p>
           )}
 
           <RankBadge
@@ -222,7 +222,7 @@ export default function ProfilePage() {
           {/* Inline info chips */}
           <div className="mt-1.5 flex w-full flex-wrap items-center gap-x-3 gap-y-1">
             {(user.city || user.country) && (
-              <span className="flex items-center gap-1 text-[12px] text-light-text">
+              <span className="flex items-center gap-1 text-[12px] font-bold text-text">
                 <IoLocationOutline size={13} className="flex-shrink-0 text-[#6B4EFF]" />
                 {[user.city, user.country].filter(Boolean).join(", ")}
               </span>
@@ -239,7 +239,7 @@ export default function ProfilePage() {
               </a>
             )}
             {hasBusinessHours && (
-              <span className="flex items-center gap-1 text-[12px] text-light-text">
+              <span className="flex items-center gap-1 text-[12px] font-bold text-text">
                 <IoTimeOutline size={13} className="flex-shrink-0 text-[#6B4EFF]" />
                 {formatBusinessHours(user.working_days as string | null, opening!, closing!)}
               </span>
@@ -252,11 +252,11 @@ export default function ProfilePage() {
       <div className="mx-6 flex">
         <button onClick={() => router.push("/connections?tab=followers")} className="flex flex-1 flex-col items-center gap-0.5 py-1 hover:opacity-70 transition-opacity">
           <span className="text-[16px] font-bold leading-tight text-text">{fmt((user as any)?.follower_count ?? 0)}</span>
-          <span className="text-[10px] text-light-text">Followers</span>
+          <span className="text-[10px] font-bold text-text">Followers</span>
         </button>
         <button onClick={() => router.push("/connections?tab=following")} className="flex flex-1 flex-col items-center gap-0.5 py-1 hover:opacity-70 transition-opacity">
           <span className="text-[16px] font-bold leading-tight text-text">{fmt((user as any)?.following_count ?? 0)}</span>
-          <span className="text-[10px] text-light-text">Following</span>
+          <span className="text-[10px] font-bold text-text">Following</span>
         </button>
         <StatCell value={fmt(likesCount)} label="Likes" />
       </div>
@@ -270,21 +270,21 @@ export default function ProfilePage() {
       <div className="mx-4 sm:mx-6 mt-4 flex flex-wrap gap-2">
         <button
           onClick={() => router.push("/settings?section=edit-profile")}
-          className="flex-1 min-w-0 flex items-center justify-center gap-1 rounded-full bg-primary px-3 py-1.5 text-[12px] font-semibold text-black hover:bg-primary/90"
+          className="flex-1 min-w-0 flex items-center justify-center gap-1 rounded-full bg-primary px-3 py-1.5 text-[12px] font-bold text-black hover:bg-primary/90"
         >
           <IoCreateOutline size={13} />
           Edit profile
         </button>
         <button
           onClick={handleShareProfile}
-          className="flex-1 min-w-0 flex items-center justify-center gap-1 rounded-full border border-border px-3 py-1.5 text-[12px] font-semibold text-text hover:bg-feed-bg"
+          className="flex-1 min-w-0 flex items-center justify-center gap-1 rounded-full border border-border px-3 py-1.5 text-[12px] font-bold text-text hover:bg-feed-bg"
         >
           <IoShareSocialOutline size={13} />
           Share
         </button>
         <button
           onClick={() => router.push("/profile-card")}
-          className="flex-1 min-w-0 flex items-center justify-center gap-1 rounded-full border border-border px-3 py-1.5 text-[12px] font-semibold text-text hover:bg-feed-bg"
+          className="flex-1 min-w-0 flex items-center justify-center gap-1 rounded-full border border-border px-3 py-1.5 text-[12px] font-bold text-text hover:bg-feed-bg"
         >
           <IoCardOutline size={13} />
           Card
@@ -300,7 +300,7 @@ export default function ProfilePage() {
       {/* ── Profile link + Balance ── */}
       <div className="mx-4 sm:mx-6 mt-4 flex items-center gap-2">
         <IoLinkOutline size={13} className="flex-shrink-0 text-[#6B4EFF]" />
-        <span className="flex-1 truncate text-[12px] text-light-text">
+        <span className="flex-1 truncate text-[12px] font-bold text-text">
           twedot.com/u/{inviteToken ?? "…"}
         </span>
         <button
@@ -314,7 +314,7 @@ export default function ProfilePage() {
         </button>
         <button
           onClick={() => router.push("/wallet")}
-          className="flex items-center gap-1.5 rounded-full bg-feed-bg px-3 py-1.5 text-[12px] font-semibold text-text hover:bg-border/50"
+          className="flex items-center gap-1.5 rounded-full bg-feed-bg px-3 py-1.5 text-[12px] font-bold text-text hover:bg-border/50"
         >
           <IoWalletOutline size={13} />
           Balance
@@ -324,7 +324,7 @@ export default function ProfilePage() {
       {/* ── My Channels ── */}
       {rooms.length > 0 && (
         <div className="mx-6 mt-5">
-          <p className="mb-3 text-[11px] font-bold uppercase tracking-widest text-light-text">
+          <p className="mb-3 text-[11px] font-bold uppercase tracking-widest text-text">
             My Channels
           </p>
           <div className="no-scrollbar flex gap-5 overflow-x-auto pb-1">
@@ -353,7 +353,7 @@ export default function ProfilePage() {
                     </div>
                   )}
                 </div>
-                <span className="w-[68px] truncate text-center text-[11px] font-semibold text-text">
+                <span className="w-[68px] truncate text-center text-[11px] font-bold text-text">
                   {room.name}
                 </span>
               </button>
@@ -433,7 +433,7 @@ function StatCell({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-1 flex-col items-center gap-0.5 py-1">
       <span className="text-[16px] font-bold leading-tight text-text">{value}</span>
-      <span className="text-[10px] text-light-text">{label}</span>
+      <span className="text-[10px] font-bold text-text">{label}</span>
     </div>
   );
 }
@@ -488,7 +488,7 @@ function TabBtn({
   return (
     <button
       onClick={onClick}
-      className={`relative flex flex-1 items-center justify-center gap-2 py-3 text-[13px] font-semibold transition-colors ${
+      className={`relative flex flex-1 items-center justify-center gap-2 py-3 text-[13px] font-bold transition-colors ${
         active ? "text-text" : "text-light-text hover:text-text"
       }`}
     >
@@ -513,7 +513,7 @@ function EmptyTabState({
   return (
     <div className="flex flex-col items-center justify-center gap-3 px-6 py-16 text-center">
       {icon}
-      <p className="text-[15px] font-semibold text-text">{title}</p>
+      <p className="text-[15px] font-bold text-text">{title}</p>
       <p className="text-[13px] leading-[19px] text-light-text">{body}</p>
     </div>
   );

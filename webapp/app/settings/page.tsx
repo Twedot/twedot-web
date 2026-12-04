@@ -99,7 +99,7 @@ function AppearancePanel() {
           >
             <Icon size={20} className={active ? "text-[#6B4EFF]" : "text-light-text"} />
             <div className="flex-1">
-              <p className="text-[14px] font-semibold text-text">{label}</p>
+              <p className="text-[14px] font-bold text-text">{label}</p>
               <p className="mt-0.5 text-[12px] text-light-text">{description}</p>
             </div>
             <div className={`flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border-2 ${active ? "border-primary bg-primary" : "border-border"}`}>
@@ -126,7 +126,7 @@ function AccountInfoPanel() {
         { label: "Website", value: user.website },
       ].filter((r) => r.value).map(({ label, value }) => (
         <div key={label} className="flex items-start gap-3 border-b border-border py-3 last:border-0">
-          <span className="min-w-[100px] text-[12px] text-light-text">{label}</span>
+          <span className="min-w-[100px] text-[12px] font-bold text-text">{label}</span>
           <span className="flex-1 text-[13px] font-medium text-text break-all">{value}</span>
         </div>
       ))}
@@ -309,13 +309,13 @@ function EditProfilePanel() {
       <div className="flex flex-col gap-4">
         {/* Name */}
         <div className="flex flex-col gap-1">
-          <label className="text-[11px] font-semibold uppercase tracking-wide text-light-text">Name</label>
+          <label className="text-[11px] font-bold uppercase tracking-wide text-text">Name</label>
           <input className={inputCls} placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} />
         </div>
 
         {/* Category / Occupation */}
         <div className="flex flex-col gap-1">
-          <label className="text-[11px] font-semibold uppercase tracking-wide text-light-text">Category</label>
+          <label className="text-[11px] font-bold uppercase tracking-wide text-text">Category</label>
           <div className="relative">
             <IoBriefcaseOutline size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-light-text" />
             <input className={`${inputCls} pl-8`} placeholder="e.g. Plumber, Hair Stylist" value={occupation} onChange={(e) => setOccupation(e.target.value)} />
@@ -324,7 +324,7 @@ function EditProfilePanel() {
 
         {/* Bio */}
         <div className="flex flex-col gap-1">
-          <label className="text-[11px] font-semibold uppercase tracking-wide text-light-text">Bio</label>
+          <label className="text-[11px] font-bold uppercase tracking-wide text-text">Bio</label>
           <textarea className={`${inputCls} min-h-[72px] resize-none`} placeholder="Tell people about yourself or your service…" value={bio}
             onChange={(e) => setBio(e.target.value.slice(0, 150))} maxLength={150} />
           <span className="text-right text-[10px] text-light-text">{bio.length}/150</span>
@@ -332,7 +332,7 @@ function EditProfilePanel() {
 
         {/* Website / Links */}
         <div className="flex flex-col gap-1">
-          <label className="text-[11px] font-semibold uppercase tracking-wide text-light-text">Links</label>
+          <label className="text-[11px] font-bold uppercase tracking-wide text-text">Links</label>
           <div className="relative">
             <IoGlobeOutline size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-light-text" />
             <input type="url" className={`${inputCls} pl-8`} placeholder="e.g. mywebsite.com" value={website} onChange={(e) => setWebsite(e.target.value)} />
@@ -341,7 +341,7 @@ function EditProfilePanel() {
 
         {/* School */}
         <div className="relative flex flex-col gap-1">
-          <label className="text-[11px] font-semibold uppercase tracking-wide text-light-text">School</label>
+          <label className="text-[11px] font-bold uppercase tracking-wide text-text">School</label>
           <div className="relative">
             <IoSchoolOutline size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-light-text" />
             <input
@@ -369,13 +369,13 @@ function EditProfilePanel() {
 
         {/* Working days */}
         <div className="flex flex-col gap-2">
-          <label className="text-[11px] font-semibold uppercase tracking-wide text-light-text">Open on</label>
+          <label className="text-[11px] font-bold uppercase tracking-wide text-text">Open on</label>
           <div className="flex flex-wrap gap-2">
             {DAYS.map((day) => {
               const active = workingDays.includes(day);
               return (
                 <button key={day} onClick={() => toggleDay(day)}
-                  className={`rounded-full px-3 py-1.5 text-[12px] font-semibold transition-colors ${
+                  className={`rounded-full px-3 py-1.5 text-[12px] font-bold transition-colors ${
                     active ? "bg-primary text-black" : "border border-border text-light-text hover:border-primary hover:text-[#6B4EFF]"
                   }`}>
                   {day}
@@ -388,18 +388,18 @@ function EditProfilePanel() {
         {/* Opening / Closing time */}
         <div className="grid grid-cols-2 gap-3">
           <div className="flex flex-col gap-1">
-            <label className="text-[11px] font-semibold uppercase tracking-wide text-light-text">Opens</label>
+            <label className="text-[11px] font-bold uppercase tracking-wide text-text">Opens</label>
             <input type="time" className={inputCls} value={openingTime} onChange={(e) => setOpeningTime(e.target.value)} />
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-[11px] font-semibold uppercase tracking-wide text-light-text">Closes</label>
+            <label className="text-[11px] font-bold uppercase tracking-wide text-text">Closes</label>
             <input type="time" className={inputCls} value={closingTime} onChange={(e) => setClosingTime(e.target.value)} />
           </div>
         </div>
 
         <div className="flex justify-end pt-1">
           <button onClick={save} disabled={saving}
-            className="flex items-center gap-2 rounded-full bg-primary px-5 py-2 text-[13px] font-semibold text-black hover:bg-primary/90 disabled:opacity-60 transition-all">
+            className="flex items-center gap-2 rounded-full bg-primary px-5 py-2 text-[13px] font-bold text-black hover:bg-primary/90 disabled:opacity-60 transition-all">
             {saved ? <><IoCheckmark size={14} /> Saved</> : saving ? "Saving…" : "Save changes"}
           </button>
         </div>
@@ -442,7 +442,7 @@ function PushNotificationsPanel() {
       {status === "default" && (
         <div className="flex flex-col gap-3">
           <p className="text-[13px] text-light-text">Allow Twedot to send you push notifications for new messages, job requests, and activity.</p>
-          <button onClick={request} className="w-fit rounded-full bg-primary px-5 py-2 text-[13px] font-semibold text-black hover:bg-primary/90">
+          <button onClick={request} className="w-fit rounded-full bg-primary px-5 py-2 text-[13px] font-bold text-black hover:bg-primary/90">
             Enable Notifications
           </button>
         </div>
@@ -479,7 +479,7 @@ function InviteFriendPanel() {
       {url ? (
         <div className="flex items-center gap-2 rounded-lg border border-border bg-feed-bg px-3 py-2.5">
           <span className="min-w-0 flex-1 truncate text-[12px] text-text">{url}</span>
-          <button onClick={copyLink} className="flex-shrink-0 rounded-full bg-primary px-3 py-1.5 text-[12px] font-semibold text-black hover:bg-primary/90">
+          <button onClick={copyLink} className="flex-shrink-0 rounded-full bg-primary px-3 py-1.5 text-[12px] font-bold text-black hover:bg-primary/90">
             {copied ? "Copied!" : "Copy"}
           </button>
         </div>
@@ -528,7 +528,7 @@ function HelpCenterPanel() {
         })}
       </div>
       <div className="mt-8 text-center">
-        <p className="text-[14px] font-semibold text-text">More questions?</p>
+        <p className="text-[14px] font-bold text-text">More questions?</p>
         <p className="mt-1 text-[13px] text-light-text">
           Email us at{" "}
           <span className="font-medium text-[#6B4EFF]">hi@twedot.com</span>
@@ -591,7 +591,7 @@ function SendFeedbackPanel() {
       <p className="mb-5 text-[13px] leading-[20px] text-light-text">Describe the issue you're experiencing. Our team usually replies within 24 hours.</p>
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
-          <label className="text-[11px] font-semibold uppercase tracking-wide text-light-text">Issue type *</label>
+          <label className="text-[11px] font-bold uppercase tracking-wide text-text">Issue type *</label>
           <div className="relative">
             <select
               value={issueType}
@@ -605,7 +605,7 @@ function SendFeedbackPanel() {
           </div>
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-[11px] font-semibold uppercase tracking-wide text-light-text">Describe the issue *</label>
+          <label className="text-[11px] font-bold uppercase tracking-wide text-text">Describe the issue *</label>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
@@ -617,7 +617,7 @@ function SendFeedbackPanel() {
           <button
             onClick={handleSend}
             disabled={!issueType || !description.trim() || sending}
-            className="rounded-full bg-primary px-5 py-2 text-[13px] font-semibold text-black hover:bg-primary/90 disabled:opacity-50 transition-all"
+            className="rounded-full bg-primary px-5 py-2 text-[13px] font-bold text-black hover:bg-primary/90 disabled:opacity-50 transition-all"
           >
             {sending ? "Sending…" : "Send feedback"}
           </button>
@@ -640,7 +640,7 @@ function ContactSupportPanel() {
       </p>
       <div className="flex items-center gap-2 rounded-lg border border-border bg-feed-bg px-3 py-2.5">
         <span className="flex-1 text-[13px] text-text">hi@twedot.com</span>
-        <button onClick={copy} className="flex-shrink-0 rounded-full bg-primary px-3 py-1.5 text-[12px] font-semibold text-black hover:bg-primary/90">
+        <button onClick={copy} className="flex-shrink-0 rounded-full bg-primary px-3 py-1.5 text-[12px] font-bold text-black hover:bg-primary/90">
           {copied ? "Copied!" : "Copy"}
         </button>
       </div>
@@ -657,7 +657,7 @@ function AppUpdatesPanel() {
           <span className="text-[20px] font-black text-[#6B4EFF]">T</span>
         </div>
         <div className="flex-1">
-          <p className="text-[14px] font-semibold text-text">Twedot Web</p>
+          <p className="text-[14px] font-bold text-text">Twedot Web</p>
           <p className="text-[12px] text-light-text">Always up to date</p>
         </div>
         <div className="flex items-center gap-1.5">
@@ -718,7 +718,7 @@ function BlockedAccountsPanel() {
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-feed-bg">
             <IoShieldOutline size={28} className="text-light-text" />
           </div>
-          <p className="text-[14px] font-semibold text-text">No blocked accounts</p>
+          <p className="text-[14px] font-bold text-text">No blocked accounts</p>
           <p className="max-w-xs text-[12px] leading-[18px] text-light-text">
             Accounts you block won't be able to message you or see your stories.
           </p>
@@ -738,13 +738,13 @@ function BlockedAccountsPanel() {
                   </div>
                 )}
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[13px] font-semibold text-text">{person.name ?? person.phone_number}</p>
+                  <p className="truncate text-[13px] font-bold text-text">{person.name ?? person.phone_number}</p>
                   {person.occupation && <p className="truncate text-[11px] text-light-text">{person.occupation}</p>}
                 </div>
                 <button
                   onClick={() => unblock(person)}
                   disabled={unblocking === person.id}
-                  className="flex-shrink-0 rounded-full border border-border px-3 py-1.5 text-[12px] font-semibold text-light-text hover:border-primary hover:text-[#6B4EFF] disabled:opacity-50 transition-colors"
+                  className="flex-shrink-0 rounded-full border border-border px-3 py-1.5 text-[12px] font-bold text-light-text hover:border-primary hover:text-[#6B4EFF] disabled:opacity-50 transition-colors"
                 >
                   {unblocking === person.id ? "…" : "Unblock"}
                 </button>
@@ -766,7 +766,7 @@ function RateTwedotPanel() {
         href="https://play.google.com/store/apps/details?id=com.twedot"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex w-fit items-center gap-2 rounded-full bg-primary px-5 py-2 text-[13px] font-semibold text-black hover:bg-primary/90"
+        className="flex w-fit items-center gap-2 rounded-full bg-primary px-5 py-2 text-[13px] font-bold text-black hover:bg-primary/90"
       >
         <IoStarOutline size={15} />
         Rate on Play Store
@@ -783,7 +783,7 @@ function ServiceHistoryPanel() {
       <p className="mb-5 text-[13px] leading-[20px] text-light-text">View and manage all your past service bookings and job requests.</p>
       <button
         onClick={() => router.push("/job-request")}
-        className="flex w-fit items-center gap-2 rounded-full bg-primary px-5 py-2 text-[13px] font-semibold text-black hover:bg-primary/90"
+        className="flex w-fit items-center gap-2 rounded-full bg-primary px-5 py-2 text-[13px] font-bold text-black hover:bg-primary/90"
       >
         <IoTimeOutline size={15} />
         Open Service History
@@ -810,7 +810,7 @@ function LogoutPanel() {
       <button
         onClick={handleLogout}
         disabled={loggingOut}
-        className="flex w-fit items-center gap-2 rounded-full border border-red-300 px-5 py-2 text-[13px] font-semibold text-red-500 hover:bg-red-50 disabled:opacity-60 transition-colors"
+        className="flex w-fit items-center gap-2 rounded-full border border-red-300 px-5 py-2 text-[13px] font-bold text-red-500 hover:bg-red-50 disabled:opacity-60 transition-colors"
       >
         <IoLogOutOutline size={15} />
         {loggingOut ? "Signing out…" : "Sign out"}
@@ -998,7 +998,7 @@ function SettingsContent() {
                 <Icon size={18} className="text-light-text" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[13px] font-semibold text-text">{item.label}</p>
+                <p className="text-[13px] font-bold text-text">{item.label}</p>
                 <p className="mt-0.5 truncate text-[11px] text-light-text">{item.description}</p>
               </div>
               <IoChevronForward size={14} className="flex-shrink-0 text-light-text" />

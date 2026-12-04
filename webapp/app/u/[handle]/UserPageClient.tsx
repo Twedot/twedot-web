@@ -238,7 +238,7 @@ export default function UserPageClient() {
           </div>
 
           {profile.occupation && (
-            <p className="text-[12px] text-light-text">{profile.occupation}</p>
+            <p className="text-[12px] font-bold text-text">{profile.occupation}</p>
           )}
 
           <RankBadge
@@ -250,7 +250,7 @@ export default function UserPageClient() {
 
           <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
             {(profile.city || profile.country) && (
-              <span className="flex items-center gap-1 text-[12px] text-light-text">
+              <span className="flex items-center gap-1 text-[12px] font-bold text-text">
                 <IoLocationOutline size={13} className="flex-shrink-0 text-[#6B4EFF]" />
                 {[profile.city, profile.country].filter(Boolean).join(", ")}
               </span>
@@ -267,7 +267,7 @@ export default function UserPageClient() {
               </a>
             )}
             {hasBusinessHours && (
-              <span className="flex items-center gap-1 text-[12px] text-light-text">
+              <span className="flex items-center gap-1 text-[12px] font-bold text-text">
                 <IoTimeOutline size={13} className="flex-shrink-0 text-[#6B4EFF]" />
                 {formatBusinessHours(profile.working_days as string | null, opening!, closing!)}
               </span>
@@ -312,7 +312,7 @@ export default function UserPageClient() {
                   useChatStore.getState().openChat(contact);
                 }
               })}
-              className="flex items-center gap-1 rounded-full border border-border px-3.5 py-1.5 text-[12px] font-semibold text-text hover:bg-feed-bg"
+              className="flex items-center gap-1 rounded-full border border-border px-3.5 py-1.5 text-[12px] font-bold text-text hover:bg-feed-bg"
             >
               Message
             </button>
@@ -330,7 +330,7 @@ export default function UserPageClient() {
       <div className="mt-6 flex border-b border-t border-border">
         <button
           onClick={() => setActiveTab("posts")}
-          className={`relative flex flex-1 items-center justify-center gap-2 py-3 text-[13px] font-semibold transition-colors ${
+          className={`relative flex flex-1 items-center justify-center gap-2 py-3 text-[13px] font-bold transition-colors ${
             activeTab === "posts" ? "text-text" : "text-light-text"
           }`}
         >
@@ -340,7 +340,7 @@ export default function UserPageClient() {
         </button>
         <button
           onClick={handleOpenInventory}
-          className={`relative flex flex-1 items-center justify-center gap-2 py-3 text-[13px] font-semibold transition-colors ${
+          className={`relative flex flex-1 items-center justify-center gap-2 py-3 text-[13px] font-bold transition-colors ${
             activeTab === "inventory" ? "text-text" : "text-light-text"
           }`}
         >
@@ -354,7 +354,7 @@ export default function UserPageClient() {
       {activeTab === "posts" && (dedupedPosts.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-3 px-6 py-16 text-center">
           <IoGridOutline size={36} className="text-light-text" />
-          <p className="text-[15px] font-semibold text-text">No posts yet</p>
+          <p className="text-[15px] font-bold text-text">No posts yet</p>
           <p className="text-[13px] leading-[19px] text-light-text">This user hasn't shared any posts</p>
         </div>
       ) : (
@@ -385,7 +385,7 @@ export default function UserPageClient() {
         ) : inventory.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-3 px-6 py-16 text-center">
             <IoCubeOutline size={36} className="text-light-text" />
-            <p className="text-[15px] font-semibold text-text">No inventory</p>
+            <p className="text-[15px] font-bold text-text">No inventory</p>
             <p className="text-[13px] leading-[19px] text-light-text">This user hasn't added any items</p>
           </div>
         ) : (
@@ -406,9 +406,9 @@ export default function UserPageClient() {
                     )}
                   </div>
                   <div className="p-2">
-                    <p className="truncate text-[11px] font-semibold text-text">{item.title}</p>
+                    <p className="truncate text-[11px] font-bold text-text">{item.title}</p>
                     {price != null && price > 0 && (
-                      <p className="mt-0.5 text-[11px] font-semibold text-[#6B4EFF]">₦{price.toLocaleString()}</p>
+                      <p className="mt-0.5 text-[11px] font-bold text-[#6B4EFF]">₦{price.toLocaleString()}</p>
                     )}
                   </div>
                 </div>
@@ -425,7 +425,7 @@ function StatCell({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-1 flex-col items-center gap-0.5 py-1">
       <span className="text-[16px] font-bold leading-tight text-text">{value}</span>
-      <span className="text-[10px] text-light-text">{label}</span>
+      <span className="text-[10px] font-bold text-text">{label}</span>
     </div>
   );
 }

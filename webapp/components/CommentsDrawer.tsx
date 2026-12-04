@@ -72,7 +72,7 @@ function CommentRow({
           <RankBadge activityScore={comment.userGlobalActivityScore ?? 0} rankVisible={comment.userRankVisible !== false} plain className="" />
           <span className="text-[10px] text-light-text">{timeAgo(comment.createdAt)}</span>
         </div>
-        <p className="text-[13px] font-bold leading-[18px] text-text/80 break-words">{comment.content}</p>
+        <p className="text-[13px] font-bold leading-[18px] text-text break-words">{comment.content}</p>
         <button
           onClick={() => onReply(comment.userName, comment.id)}
           className="mt-1 flex items-center gap-1 text-[11px] font-bold text-light-text hover:text-text transition-colors"

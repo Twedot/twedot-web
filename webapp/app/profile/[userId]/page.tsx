@@ -206,7 +206,7 @@ export default function OtherUserProfilePage() {
           </div>
 
           {profile.occupation && (
-            <p className="text-[12px] text-light-text">{profile.occupation}</p>
+            <p className="text-[12px] font-bold text-text">{profile.occupation}</p>
           )}
 
           <RankBadge
@@ -218,7 +218,7 @@ export default function OtherUserProfilePage() {
 
           <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
             {(profile.city || profile.country) && (
-              <span className="flex items-center gap-1 text-[12px] text-light-text">
+              <span className="flex items-center gap-1 text-[12px] font-bold text-text">
                 <IoLocationOutline size={13} className="flex-shrink-0 text-[#6B4EFF]" />
                 {[profile.city, profile.country].filter(Boolean).join(", ")}
               </span>
@@ -235,7 +235,7 @@ export default function OtherUserProfilePage() {
               </a>
             )}
             {hasBusinessHours && (
-              <span className="flex items-center gap-1 text-[12px] text-light-text">
+              <span className="flex items-center gap-1 text-[12px] font-bold text-text">
                 <IoTimeOutline size={13} className="flex-shrink-0 text-[#6B4EFF]" />
                 {formatBusinessHours(profile.working_days as string | null, opening!, closing!)}
               </span>
@@ -283,7 +283,7 @@ export default function OtherUserProfilePage() {
               if (window.innerWidth < 640) router.push("/messages");
             }
           }}
-          className="flex items-center gap-1 rounded-full border border-border px-3.5 py-1.5 text-[12px] font-semibold text-text hover:bg-feed-bg"
+          className="flex items-center gap-1 rounded-full border border-border px-3.5 py-1.5 text-[12px] font-bold text-text hover:bg-feed-bg"
         >
           Message
         </button>
@@ -297,7 +297,7 @@ export default function OtherUserProfilePage() {
 
       {/* ── Posts tab header ── */}
       <div className="mt-6 flex border-b border-t border-border">
-        <div className="relative flex flex-1 items-center justify-center gap-2 py-3 text-[13px] font-semibold text-text">
+        <div className="relative flex flex-1 items-center justify-center gap-2 py-3 text-[13px] font-bold text-text">
           <IoGridOutline size={20} />
           <span>Posts{dedupedPosts.length > 0 ? ` ${dedupedPosts.length}` : ""}</span>
           <span className="absolute bottom-0 left-1/2 h-[2px] w-8 -translate-x-1/2 rounded-full bg-text" />
@@ -308,7 +308,7 @@ export default function OtherUserProfilePage() {
       {dedupedPosts.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-3 px-6 py-16 text-center">
           <IoGridOutline size={36} className="text-light-text" />
-          <p className="text-[15px] font-semibold text-text">No posts yet</p>
+          <p className="text-[15px] font-bold text-text">No posts yet</p>
           <p className="text-[13px] leading-[19px] text-light-text">This user hasn't shared any posts</p>
         </div>
       ) : (
@@ -339,7 +339,7 @@ function StatCell({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-1 flex-col items-center gap-0.5 py-1">
       <span className="text-[16px] font-bold leading-tight text-text">{value}</span>
-      <span className="text-[10px] text-light-text">{label}</span>
+      <span className="text-[10px] font-bold text-text">{label}</span>
     </div>
   );
 }
