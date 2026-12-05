@@ -14,6 +14,7 @@ import { useHasUnseenStories } from "@/lib/unseenStories";
 import { useJobSocket } from "@/lib/jobSocket";
 import { feedStateStore } from "@/lib/feedStateStore";
 import { useAuth } from "@/lib/AuthContext";
+import { useChatStore } from "@/lib/chatStore";
 
 const NAV_ITEMS = [
   { href: "/stories",                 label: "Stories",  icon: IoPlayOutline,          activeIcon: IoPlay,          external: false, liveDot: false },
@@ -29,6 +30,8 @@ export default function MobileBottomNav() {
   const { badgeCount: jobBadge } = useJobSocket();
   const { user } = useAuth();
   const profilePhoto = user?.profile_photo_url;
+  const chatThreads = useChatStore((s) => s.threads);
+  const chatUnread = Array.from(chatThreads.values()).reduce((sum, t) => sum + t.unreadCount, 0);
   const [navHidden, setNavHidden] = useState(false);
   const lastScrollY = useRef(0);
 
@@ -89,6 +92,11 @@ export default function MobileBottomNav() {
               )}
               {item.href === "/stories" && hasUnseenStories && !active && (
                 <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[#FF3B30]" />
+              )}
+              {item.href === "/channels" && chatUnread > 0 && (
+                <span className="absolute -right-1.5 -top-1.5 flex h-[14px] min-w-[14px] items-center justify-center rounded-full bg-[#FF3B30] px-[2px] text-[8px] font-bold leading-none text-white">
+                  {chatUnread > 99 ? "99+" : chatUnread}
+                </span>
               )}
               {item.href === "/job-request" && jobBadge > 0 && (
                 <span className="absolute -right-1.5 -top-1.5 flex h-[14px] min-w-[14px] items-center justify-center rounded-full bg-[#FF3B30] px-[2px] text-[8px] font-bold leading-none text-white">

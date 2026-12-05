@@ -6,7 +6,7 @@ import { useChatStore, type ChatContact } from "@/lib/chatStore";
 import { chatSocket, type ChatMessage } from "@/lib/chatSocket";
 import { AuthStorage } from "@/lib/authStorage";
 import { apiUploadFile } from "@/lib/api";
-import { IoArrowBack, IoSend, IoHappyOutline, IoImageOutline, IoCloseCircle, IoShieldCheckmarkOutline, IoCheckmarkCircle, IoAlertCircleOutline, IoVideocamOutline, IoDocumentOutline, IoMicOutline, IoStopCircleOutline, IoPlay, IoPause, IoPlayOutline, IoPauseOutline, IoVolumeMute, IoVolumeHigh, IoExpand, IoCloseOutline, IoArrowUndoOutline, IoArrowRedoOutline, IoHappySharp, IoClose } from "react-icons/io5";
+import { IoArrowBack, IoSend, IoHappyOutline, IoImageOutline, IoCloseCircle, IoShieldCheckmarkOutline, IoCheckmarkCircle, IoAlertCircleOutline, IoVideocamOutline, IoDocumentOutline, IoMicOutline, IoStopCircleOutline, IoPlay, IoPause, IoPlayOutline, IoPauseOutline, IoVolumeMute, IoVolumeHigh, IoExpand, IoCloseOutline, IoArrowUndoOutline, IoArrowRedoOutline, IoHappySharp, IoClose, IoCopyOutline, IoTrashOutline } from "react-icons/io5";
 import RankBadge from "@/components/RankBadge";
 import { apiGet, apiPost } from "@/lib/api";
 import { useJobSocket } from "@/lib/jobSocket";
@@ -538,6 +538,7 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
   const router = useRouter();
   const thread = useChatStore((s) => s.threads.get(userId));
   const markRead = useChatStore((s) => s.markRead);
+  const removeMessage = useChatStore((s) => s.removeMessage);
   const [text, setText] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -559,9 +560,8 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
   const audioChunksRef = useRef<Blob[]>([]);
   const recordTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const [reactingMsgId, setReactingMsgId] = useState<string | null>(null);
-  const [activeMenuMsgId, setActiveMenuMsgId] = useState<string | null>(null);
-  const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const longPressJustFired = useRef(false);
+  const [ctxMenu, setCtxMenu] = useState<{ x: number; y: number; msg: ChatMessage } | null>(null);
+  const ctxRef = useRef<HTMLDivElement>(null);
   const [viewingImages, setViewingImages] = useState<{ urls: string[]; index: number } | null>(null);
   const [viewingVideo, setViewingVideo] = useState<string | null>(null);
   const reactPickerRef = useRef<HTMLDivElement>(null);
@@ -658,11 +658,12 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
   }, [showEmoji]);
 
   useEffect(() => {
-    if (!reactingMsgId && !activeMenuMsgId) return;
+    if (!reactingMsgId && !ctxMenu) return;
     function handleClick(e: MouseEvent | TouchEvent) {
-      if (longPressJustFired.current) { longPressJustFired.current = false; return; }
-      if (reactPickerRef.current && !reactPickerRef.current.contains(e.target as Node)) setReactingMsgId(null);
-      setActiveMenuMsgId(null);
+      if (ctxRef.current && ctxRef.current.contains(e.target as Node)) return;
+      if (reactPickerRef.current && reactPickerRef.current.contains(e.target as Node)) return;
+      setReactingMsgId(null);
+      setCtxMenu(null);
     }
     document.addEventListener("mousedown", handleClick);
     document.addEventListener("touchstart", handleClick, { passive: true });
@@ -670,7 +671,7 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
       document.removeEventListener("mousedown", handleClick);
       document.removeEventListener("touchstart", handleClick);
     };
-  }, [reactingMsgId, activeMenuMsgId]);
+  }, [reactingMsgId, ctxMenu]);
 
   const handleSend = useCallback(() => {
     const trimmed = text.trim();
@@ -945,31 +946,8 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
                         )}
                         <div
                           className="group relative inline-flex flex-col max-w-[80%] min-w-0"
-                          onTouchStart={() => { longPressTimer.current = setTimeout(() => { longPressJustFired.current = true; setActiveMenuMsgId(activeMenuMsgId === msg.id ? null : msg.id); setReactingMsgId(null); }, 400); }}
-                          onTouchEnd={() => { if (longPressTimer.current) { clearTimeout(longPressTimer.current); longPressTimer.current = null; } }}
-                          onTouchMove={() => { if (longPressTimer.current) { clearTimeout(longPressTimer.current); longPressTimer.current = null; } }}
+                          onClick={(e) => { e.stopPropagation(); setCtxMenu(ctxMenu?.msg.id === msg.id ? null : { x: e.clientX, y: e.clientY, msg }); setReactingMsgId(null); }}
                         >
-                        {/* Reply + React overlay — desktop: hover, mobile: long-press */}
-                        <div className={`absolute top-0.5 ${isMine ? "left-0.5" : "right-0.5"} flex items-center gap-0.5 transition-opacity z-10 ${activeMenuMsgId === msg.id ? "opacity-100" : "opacity-0 max-md:pointer-events-none"} group-hover:opacity-100`}>
-                          <div className="relative">
-                            <button className="p-0.5 rounded-full bg-black/40 text-white/80 hover:text-white hover:bg-black/60" onClick={() => setReactingMsgId(reactingMsgId === msg.id ? null : msg.id)}>
-                              <IoHappySharp size={12} />
-                            </button>
-                            {reactingMsgId === msg.id && (
-                              <div ref={reactPickerRef} className={`absolute top-full mt-1 ${isMine ? "left-0" : "right-0"} flex gap-1 bg-background border border-border rounded-full px-2 py-1 shadow-lg z-20 whitespace-nowrap`}>
-                                {QUICK_REACTIONS.map((e) => (
-                                  <button key={e} className="text-[16px] hover:scale-125 transition-transform" onClick={() => handleReact(msg.id, e)}>{e}</button>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                          <button className="p-0.5 rounded-full bg-black/40 text-white/80 hover:text-white hover:bg-black/60" onClick={() => { setReplyTo(msg); setActiveMenuMsgId(null); }}>
-                            <IoArrowUndoOutline size={12} />
-                          </button>
-                          <button className="p-0.5 rounded-full bg-black/40 text-white/80 hover:text-white hover:bg-black/60" onClick={() => { setForwardMsg(msg); setActiveMenuMsgId(null); }}>
-                            <IoArrowRedoOutline size={12} />
-                          </button>
-                        </div>
                         {isMedia ? (
                           (() => {
                             let mediaUrls: string[] = [];
@@ -1184,6 +1162,32 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
           <div ref={bottomRef} />
         </div>
       </div>
+
+      {/* Context menu (tap on message) */}
+      {ctxMenu && (
+        <div ref={ctxRef} className="fixed z-[200] whitespace-nowrap rounded-lg bg-background border border-border shadow-2xl py-1 text-[12px]"
+          style={{ left: Math.min(ctxMenu.x, window.innerWidth - 170), top: Math.min(ctxMenu.y, window.innerHeight - 200) }}>
+          <div className="flex gap-1 px-2 py-1.5 border-b border-border">
+            {QUICK_REACTIONS.map((e) => (
+              <button key={e} className="text-[18px] hover:scale-125 transition-transform" onClick={() => { handleReact(ctxMenu.msg.id, e); setCtxMenu(null); }}>{e}</button>
+            ))}
+          </div>
+          {(ctxMenu.msg.messageType === "text" || !ctxMenu.msg.content.startsWith("http")) && (
+            <button onClick={() => { navigator.clipboard.writeText(ctxMenu.msg.content).catch(() => {}); setCtxMenu(null); }} className="flex w-full items-center gap-2 px-3 py-1.5 text-text hover:bg-feed-bg">
+              <IoCopyOutline size={14} className="shrink-0" /> Copy
+            </button>
+          )}
+          <button onClick={() => { setReplyTo(ctxMenu.msg); setCtxMenu(null); }} className="flex w-full items-center gap-2 px-3 py-1.5 text-text hover:bg-feed-bg">
+            <IoArrowUndoOutline size={14} className="shrink-0" /> Reply
+          </button>
+          <button onClick={() => { setForwardMsg(ctxMenu.msg); setCtxMenu(null); }} className="flex w-full items-center gap-2 px-3 py-1.5 text-text hover:bg-feed-bg">
+            <IoArrowRedoOutline size={14} className="shrink-0" /> Forward
+          </button>
+          <button onClick={() => { removeMessage(userId, ctxMenu.msg.id); setCtxMenu(null); }} className="flex w-full items-center gap-2 px-3 py-1.5 text-red-400 hover:bg-feed-bg">
+            <IoTrashOutline size={14} className="shrink-0" /> Delete
+          </button>
+        </div>
+      )}
 
       {/* Reply bar */}
       {replyTo && (
