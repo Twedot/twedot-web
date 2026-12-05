@@ -561,6 +561,7 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
   const [reactingMsgId, setReactingMsgId] = useState<string | null>(null);
   const [activeMenuMsgId, setActiveMenuMsgId] = useState<string | null>(null);
   const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const longPressJustFired = useRef(false);
   const [viewingImages, setViewingImages] = useState<{ urls: string[]; index: number } | null>(null);
   const [viewingVideo, setViewingVideo] = useState<string | null>(null);
   const reactPickerRef = useRef<HTMLDivElement>(null);
@@ -660,6 +661,7 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
   useEffect(() => {
     if (!reactingMsgId && !activeMenuMsgId) return;
     function handleClick(e: MouseEvent | TouchEvent) {
+      if (longPressJustFired.current) { longPressJustFired.current = false; return; }
       if (reactPickerRef.current && !reactPickerRef.current.contains(e.target as Node)) setReactingMsgId(null);
       setActiveMenuMsgId(null);
     }
@@ -944,7 +946,7 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
                         )}
                         <div
                           className="group relative inline-flex flex-col max-w-[80%] min-w-0"
-                          onTouchStart={() => { longPressTimer.current = setTimeout(() => { setActiveMenuMsgId(activeMenuMsgId === msg.id ? null : msg.id); setReactingMsgId(null); }, 500); }}
+                          onTouchStart={() => { longPressTimer.current = setTimeout(() => { longPressJustFired.current = true; setActiveMenuMsgId(activeMenuMsgId === msg.id ? null : msg.id); setReactingMsgId(null); }, 400); }}
                           onTouchEnd={() => { if (longPressTimer.current) { clearTimeout(longPressTimer.current); longPressTimer.current = null; } }}
                           onTouchMove={() => { if (longPressTimer.current) { clearTimeout(longPressTimer.current); longPressTimer.current = null; } }}
                         >

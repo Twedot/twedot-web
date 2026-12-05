@@ -236,9 +236,26 @@ export const useChatStore = create<ChatState>((set, get) => ({
     const threads = new Map(state.threads);
     const existing = threads.get(userId);
     const existingMsgs = existing?.messages ?? [];
-    const existingIds = new Set(existingMsgs.map((m) => m.id));
-    const existingClientIds = new Set(existingMsgs.filter((m) => m.clientMessageId).map((m) => m.clientMessageId));
-    const newMsgs = messages.filter((m) => !existingIds.has(m.id) && !(m.clientMessageId && existingClientIds.has(m.clientMessageId)));
+    const existingById = new Map(existingMsgs.map((m) => [m.id, m]));
+    const existingByClient = new Map(existingMsgs.filter((m) => m.clientMessageId).map((m) => [m.clientMessageId!, m]));
+    const statusRank: Record<string, number> = { sent: 0, sending: 0, delivered: 1, read: 2 };
+    const newMsgs: ChatMessage[] = [];
+    for (const m of messages) {
+      const local = existingById.get(m.id) ?? (m.clientMessageId ? existingByClient.get(m.clientMessageId) : undefined);
+      if (local) {
+        if ((statusRank[m.status ?? ""] ?? -1) > (statusRank[local.status ?? ""] ?? -1)) {
+          local.status = m.status;
+        }
+      } else {
+        newMsgs.push(m);
+      }
+    }
+    if (newMsgs.length === 0 && existingMsgs.length > 0) {
+      const thread: ChatThread = { ...existing!, messages: [...existingMsgs] };
+      threads.set(userId, thread);
+      saveMessages(threads);
+      return { threads };
+    }
     if (newMsgs.length === 0) return state;
     const rawMerged = [...newMsgs, ...existingMsgs].sort((a, b) => {
       const ta = typeof a.timestamp === "number" ? a.timestamp : new Date(a.timestamp).getTime();
