@@ -187,7 +187,7 @@ export default function ProfilePage() {
             </div>
           )}
           <button
-            onClick={() => notify("Update your profile in the Twedot app")}
+            onClick={() => router.push("/settings?section=edit-profile")}
             className="absolute bottom-0 right-0 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-primary shadow"
           >
             <IoPencilOutline size={9} className="text-white" />

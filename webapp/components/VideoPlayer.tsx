@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { IoPlay, IoPause, IoVolumeMute, IoVolumeHigh, IoExpand } from "react-icons/io5";
 
 let globalMuted = true;
@@ -25,6 +26,13 @@ export default function VideoPlayer({
   const [flash, setFlash] = useState<"play" | "pause" | null>(null);
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pathname = usePathname();
+
+  // Pause when route changes
+  useEffect(() => {
+    const el = videoRef.current;
+    if (el && !el.paused) { el.pause(); setIsPlaying(false); }
+  }, [pathname]);
 
   // Pause when scrolled out of view
   useEffect(() => {

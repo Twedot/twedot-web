@@ -392,21 +392,60 @@ export default function TopBar() {
     <header className="sticky top-0 z-20 border-b border-border bg-background">
       {/* Nav row: logo left · search center (desktop only) · actions right */}
       <div className="flex h-12 items-center gap-2 px-4 sm:h-14 sm:px-6">
-        {/* Hamburger — mobile only */}
-        <button
-          onClick={openDrawer}
-          className="sm:hidden flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-text hover:bg-feed-bg"
-        >
-          <IoMenuOutline size={22} />
-        </button>
 
-        {/* Logo */}
-        <button
-          onClick={() => { if (pathname === "/stories") feedStateStore.reset(); router.push("/stories"); }}
-          className="flex-shrink-0 text-xl font-extrabold tracking-tight text-[#6B4EFF]"
-        >
-          Twedot
-        </button>
+        {/* Mobile: when search is open, replace entire header with search input + X */}
+        {mobileSearchOpen ? (
+          <div className="flex flex-1 items-center gap-2 sm:hidden">
+            <div className="flex flex-1 items-center gap-2 rounded-full bg-feed-bg px-3 py-2">
+              <IoSearchOutline size={17} className="flex-shrink-0 text-light-text" />
+              {filterTag && (
+                <span className="flex flex-shrink-0 items-center gap-0.5 text-sm text-light-text">
+                  [{filterTag}]
+                  <button type="button" onMouseDown={(e) => { e.preventDefault(); clearFilter(); }} className="ml-0.5 text-light-text hover:text-text">
+                    <IoCloseOutline size={12} />
+                  </button>
+                </span>
+              )}
+              <input
+                ref={mobileInputRef}
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") go(query); if (e.key === "Escape") clear(); }}
+                placeholder={filterTag ? `Search in ${filterTag}…` : "Search Twedot"}
+                className="flex-1 bg-transparent text-sm font-bold text-text outline-none placeholder:text-light-text placeholder:font-bold"
+              />
+              {query && (
+                <button type="button" onMouseDown={(e) => { e.preventDefault(); setQuery(""); setPosts([]); setUsers([]); }} className="flex-shrink-0 text-light-text hover:text-text">
+                  <IoCloseOutline size={16} />
+                </button>
+              )}
+            </div>
+            <button
+              onClick={clear}
+              className="flex-shrink-0 text-sm font-bold text-text"
+            >
+              Cancel
+            </button>
+          </div>
+        ) : (
+          <>
+            {/* Hamburger — mobile only */}
+            <button
+              onClick={openDrawer}
+              className="sm:hidden flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-text hover:bg-feed-bg"
+            >
+              <IoMenuOutline size={22} />
+            </button>
+
+            {/* Logo */}
+            <button
+              onClick={() => { if (pathname === "/stories") feedStateStore.reset(); router.push("/stories"); }}
+              className="flex-shrink-0 text-xl font-extrabold tracking-tight text-[#6B4EFF]"
+            >
+              Twedot
+            </button>
+          </>
+        )}
 
         {/* Desktop search — absolute centered, hidden on mobile */}
         <div ref={wrapperRef} className="hidden sm:block absolute left-1/2 w-full max-w-xl -translate-x-1/2 px-4">
@@ -427,8 +466,8 @@ export default function TopBar() {
           )}
         </div>
 
-        {/* Right actions */}
-        <div className="ml-auto flex flex-shrink-0 items-center gap-1">
+        {/* Right actions — hidden on mobile when search is open */}
+        <div className={`ml-auto flex flex-shrink-0 items-center gap-1 ${mobileSearchOpen ? "hidden sm:flex" : ""}`}>
           {/* Mobile: search icon */}
           <button onClick={openMobileSearch} className="sm:hidden flex h-9 w-9 items-center justify-center rounded-full text-light-text hover:bg-feed-bg">
             <IoSearchOutline size={20} />
@@ -471,34 +510,6 @@ export default function TopBar() {
           )}
         </div>
       </div>
-
-      {/* Mobile search bar — drops down below header when search icon tapped */}
-      {mobileSearchOpen && (
-        <div className="sm:hidden px-4 pb-2.5">
-          <div className="flex items-center gap-2 rounded-full bg-feed-bg px-3 py-2">
-            <IoSearchOutline size={17} className="flex-shrink-0 text-light-text" />
-            {filterTag && (
-              <span className="flex flex-shrink-0 items-center gap-0.5 text-sm text-light-text">
-                [{filterTag}]
-                <button type="button" onMouseDown={(e) => { e.preventDefault(); clearFilter(); }} className="ml-0.5 text-light-text hover:text-text">
-                  <IoCloseOutline size={12} />
-                </button>
-              </span>
-            )}
-            <input
-              ref={mobileInputRef}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              onKeyDown={(e) => { if (e.key === "Enter") go(query); if (e.key === "Escape") clear(); }}
-              placeholder={filterTag ? `Search in ${filterTag}…` : "Search Twedot"}
-              className="flex-1 bg-transparent text-sm font-bold text-text outline-none placeholder:text-light-text placeholder:font-bold"
-            />
-            <button type="button" onMouseDown={(e) => { e.preventDefault(); clear(); }} className="flex-shrink-0 text-light-text hover:text-text">
-              <IoCloseOutline size={16} />
-            </button>
-          </div>
-        </div>
-      )}
     </header>
     </>
   );
