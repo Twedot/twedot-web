@@ -559,6 +559,8 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
   const audioChunksRef = useRef<Blob[]>([]);
   const recordTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const [reactingMsgId, setReactingMsgId] = useState<string | null>(null);
+  const [activeMenuMsgId, setActiveMenuMsgId] = useState<string | null>(null);
+  const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [viewingImages, setViewingImages] = useState<{ urls: string[]; index: number } | null>(null);
   const [viewingVideo, setViewingVideo] = useState<string | null>(null);
   const reactPickerRef = useRef<HTMLDivElement>(null);
@@ -656,13 +658,18 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
   }, [showEmoji]);
 
   useEffect(() => {
-    if (!reactingMsgId) return;
-    function handleClick(e: MouseEvent) {
+    if (!reactingMsgId && !activeMenuMsgId) return;
+    function handleClick(e: MouseEvent | TouchEvent) {
       if (reactPickerRef.current && !reactPickerRef.current.contains(e.target as Node)) setReactingMsgId(null);
+      setActiveMenuMsgId(null);
     }
     document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
-  }, [reactingMsgId]);
+    document.addEventListener("touchstart", handleClick, { passive: true });
+    return () => {
+      document.removeEventListener("mousedown", handleClick);
+      document.removeEventListener("touchstart", handleClick);
+    };
+  }, [reactingMsgId, activeMenuMsgId]);
 
   const handleSend = useCallback(() => {
     const trimmed = text.trim();
@@ -862,7 +869,7 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
   const grouped = groupMessages(messages);
 
   return (
-    <div className="flex flex-col h-[calc(100vh-3rem)]">
+    <div className="max-md:fixed max-md:inset-0 max-md:z-40 flex flex-col bg-background md:h-[calc(100vh-3rem)]">
       {/* Header */}
       <div className="flex items-center gap-2 px-3 py-2 border-b border-border shrink-0" style={{ background: color }}>
         <button onClick={onBack} className="text-white p-1">
@@ -935,9 +942,14 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
                             )}
                           </div>
                         )}
-                        <div className="group relative inline-flex flex-col max-w-[80%] min-w-0">
-                        {/* Reply + React overlay — inside the bubble corner */}
-                        <div className={`absolute top-0.5 ${isMine ? "left-0.5" : "right-0.5"} flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity z-10`}>
+                        <div
+                          className="group relative inline-flex flex-col max-w-[80%] min-w-0"
+                          onTouchStart={() => { longPressTimer.current = setTimeout(() => { setActiveMenuMsgId(activeMenuMsgId === msg.id ? null : msg.id); setReactingMsgId(null); }, 500); }}
+                          onTouchEnd={() => { if (longPressTimer.current) { clearTimeout(longPressTimer.current); longPressTimer.current = null; } }}
+                          onTouchMove={() => { if (longPressTimer.current) { clearTimeout(longPressTimer.current); longPressTimer.current = null; } }}
+                        >
+                        {/* Reply + React overlay — desktop: hover, mobile: long-press */}
+                        <div className={`absolute top-0.5 ${isMine ? "left-0.5" : "right-0.5"} flex items-center gap-0.5 transition-opacity z-10 ${activeMenuMsgId === msg.id ? "opacity-100" : "opacity-0 max-md:pointer-events-none"} group-hover:opacity-100`}>
                           <div className="relative">
                             <button className="p-0.5 rounded-full bg-black/40 text-white/80 hover:text-white hover:bg-black/60" onClick={() => setReactingMsgId(reactingMsgId === msg.id ? null : msg.id)}>
                               <IoHappySharp size={12} />
@@ -950,10 +962,10 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
                               </div>
                             )}
                           </div>
-                          <button className="p-0.5 rounded-full bg-black/40 text-white/80 hover:text-white hover:bg-black/60" onClick={() => setReplyTo(msg)}>
+                          <button className="p-0.5 rounded-full bg-black/40 text-white/80 hover:text-white hover:bg-black/60" onClick={() => { setReplyTo(msg); setActiveMenuMsgId(null); }}>
                             <IoArrowUndoOutline size={12} />
                           </button>
-                          <button className="p-0.5 rounded-full bg-black/40 text-white/80 hover:text-white hover:bg-black/60" onClick={() => setForwardMsg(msg)}>
+                          <button className="p-0.5 rounded-full bg-black/40 text-white/80 hover:text-white hover:bg-black/60" onClick={() => { setForwardMsg(msg); setActiveMenuMsgId(null); }}>
                             <IoArrowRedoOutline size={12} />
                           </button>
                         </div>
@@ -1148,6 +1160,9 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
                     })}
                     <p className={`text-[9px] text-light-text mt-0.5 ${isMine ? "text-right pr-1" : "pl-1"}`}>
                       {cluster.time}
+                      {isMine && cluster.messages[cluster.messages.length - 1]?.status === "read" && (
+                        <span className="ml-1.5 text-[#6B4EFF] font-medium">Seen</span>
+                      )}
                     </p>
                   </div>
                 );

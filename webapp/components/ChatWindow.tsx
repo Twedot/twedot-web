@@ -938,6 +938,9 @@ export default function ChatWindow({ userId }: { userId: string }) {
                     })}
                     <p className={`text-[8px] text-light-text mt-0.5 ${isMine ? "text-right pr-1" : "pl-1"}`}>
                       {cluster.time}
+                      {isMine && cluster.messages[cluster.messages.length - 1]?.status === "read" && (
+                        <span className="ml-1 text-[#6B4EFF] font-medium">Seen</span>
+                      )}
                     </p>
                   </div>
                 );

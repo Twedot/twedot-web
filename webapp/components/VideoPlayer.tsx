@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { IoPlay, IoPause, IoVolumeMute, IoVolumeHigh, IoExpand } from "react-icons/io5";
 
-let globalMuted = true;
+let globalMuted = false;
 
 export default function VideoPlayer({
   src,
@@ -52,7 +52,14 @@ export default function VideoPlayer({
     document.querySelectorAll<HTMLVideoElement>("video").forEach((v) => {
       if (v !== videoRef.current && !v.paused) v.pause();
     });
-    videoRef.current?.play().then(() => setIsPlaying(true)).catch(() => {});
+    const el = videoRef.current;
+    if (!el) return;
+    el.play().then(() => setIsPlaying(true)).catch(() => {
+      el.muted = true;
+      globalMuted = true;
+      setIsMuted(true);
+      el.play().then(() => setIsPlaying(true)).catch(() => {});
+    });
   }, [autoPlay]);
 
   function revealControls() {

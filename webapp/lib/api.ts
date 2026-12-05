@@ -49,10 +49,19 @@ async function request<T>(
 
   if (!res.ok || !json || !json.success) {
     if (res.status === 401 && auth && typeof window !== "undefined") {
-      AuthStorage.clear();
-      window.location.href = "/login";
+      const msg = json?.message;
+      const isLogoutSignal =
+        (typeof msg === "object" && msg !== null && (msg as any).logout) ||
+        (typeof msg === "string" && /expired|not found|not recognized/i.test(msg));
+      if (isLogoutSignal) {
+        AuthStorage.clear();
+        window.location.href = "/login";
+      }
     }
-    throw new ApiError(json?.message ?? `Request failed (${res.status})`, res.status);
+    throw new ApiError(
+      typeof json?.message === "string" ? json.message : typeof json?.message === "object" ? (json.message as any).message ?? `Request failed (${res.status})` : `Request failed (${res.status})`,
+      res.status,
+    );
   }
 
   return json.data;
@@ -125,8 +134,14 @@ export async function apiUploadFile<T>(
 
   if (status < 200 || status >= 300 || !json || !json.success) {
     if (status === 401 && typeof window !== "undefined") {
-      AuthStorage.clear();
-      window.location.href = "/login";
+      const msg = json?.message;
+      const isLogoutSignal =
+        (typeof msg === "object" && msg !== null && (msg as any).logout) ||
+        (typeof msg === "string" && /expired|not found|not recognized/i.test(msg));
+      if (isLogoutSignal) {
+        AuthStorage.clear();
+        window.location.href = "/login";
+      }
     }
     throw new ApiError(json?.message ?? `Upload failed (${status})`, status);
   }

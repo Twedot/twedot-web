@@ -13,6 +13,7 @@ import {
 import { useHasUnseenStories } from "@/lib/unseenStories";
 import { useJobSocket } from "@/lib/jobSocket";
 import { feedStateStore } from "@/lib/feedStateStore";
+import { useAuth } from "@/lib/AuthContext";
 
 const NAV_ITEMS = [
   { href: "/stories",                 label: "Stories",  icon: IoPlayOutline,          activeIcon: IoPlay,          external: false, liveDot: false },
@@ -26,6 +27,8 @@ export default function MobileBottomNav() {
   const pathname = usePathname();
   const hasUnseenStories = useHasUnseenStories();
   const { badgeCount: jobBadge } = useJobSocket();
+  const { user } = useAuth();
+  const profilePhoto = user?.profile_photo_url;
   const [navHidden, setNavHidden] = useState(false);
   const lastScrollY = useRef(0);
 
@@ -67,11 +70,17 @@ export default function MobileBottomNav() {
             : pathname === item.href || pathname.startsWith(item.href + "/")
         );
         const Icon = active ? item.activeIcon : item.icon;
+        const isProfile = item.href === "/profile";
         const cls = `relative flex flex-1 flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-medium ${item.liveDot ? "text-[#FF3B30]" : active ? "text-[#6B4EFF]" : "text-light-text"}`;
         const inner = (
           <>
             <div className="relative">
-              <Icon size={22} />
+              {isProfile && profilePhoto ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={profilePhoto} alt="" className={`w-[22px] h-[22px] rounded-full object-cover ${active ? "ring-2 ring-[#6B4EFF]" : ""}`} />
+              ) : (
+                <Icon size={22} />
+              )}
               {item.liveDot && (
                 <span className="absolute -right-0.5 -top-0.5 flex h-[8px] w-[8px]">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF3B30] opacity-75" />

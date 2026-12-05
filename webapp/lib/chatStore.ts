@@ -106,6 +106,7 @@ interface ChatState {
   setTyping: (userId: string, isTyping: boolean) => void;
   setOnline: (userId: string, online: boolean) => void;
   markRead: (userId: string) => void;
+  markMessageRead: (peerId: string, messageId: string) => void;
   loadHistory: (userId: string, messages: ChatMessage[], hasMore: boolean) => void;
   setRequestThread: (contact: ChatContact) => void;
   acceptRequest: (userId: string) => void;
@@ -206,6 +207,28 @@ export const useChatStore = create<ChatState>((set, get) => ({
     const existing = threads.get(userId);
     if (!existing || existing.unreadCount === 0) return state;
     threads.set(userId, { ...existing, unreadCount: 0 });
+    return { threads };
+  }),
+
+  markMessageRead: (peerId, messageId) => set((state) => {
+    const threads = new Map(state.threads);
+    const existing = threads.get(peerId);
+    if (!existing) return state;
+    const targetIdx = existing.messages.findIndex((m) => m.id === messageId);
+    if (targetIdx === -1) {
+      // Message not found — mark ALL own messages as read (the peer read everything)
+      const messages = existing.messages.map((m) =>
+        m.senderId !== peerId && m.status !== "read" ? { ...m, status: "read" } : m,
+      );
+      threads.set(peerId, { ...existing, messages });
+      saveMessages(threads);
+      return { threads };
+    }
+    const messages = existing.messages.map((m, i) =>
+      i <= targetIdx && m.senderId !== peerId && m.status !== "read" ? { ...m, status: "read" } : m,
+    );
+    threads.set(peerId, { ...existing, messages });
+    saveMessages(threads);
     return { threads };
   }),
 

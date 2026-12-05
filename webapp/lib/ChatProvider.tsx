@@ -127,6 +127,12 @@ export default function ChatProvider() {
       }
     }));
 
+    unsubs.push(chatSocket.on("read", (data) => {
+      if (data.readBy) {
+        useChatStore.getState().markMessageRead(data.readBy, data.messageId);
+      }
+    }));
+
     unsubs.push(chatSocket.on("history", (data) => {
       useChatStore.getState().loadHistory(data.peerId, data.messages as any, data.hasMore);
     }));
