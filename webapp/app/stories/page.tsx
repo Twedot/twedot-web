@@ -1006,6 +1006,18 @@ function FeedContent() {
     }
   }, [currentIdx, feedItems.length, loadPage]);
 
+  // Record views for the current post group so the unseen-first feed works
+  const viewedIdsRef = useRef(new Set<string>());
+  useEffect(() => {
+    const item = feedItems[currentIdx];
+    if (!item || item.kind !== "post") return;
+    for (const p of item.posts) {
+      if (viewedIdsRef.current.has(p.id)) continue;
+      viewedIdsRef.current.add(p.id);
+      apiPost(`/status/${p.id}/view`, {}).catch(() => {});
+    }
+  }, [currentIdx, feedItems]);
+
   const desktopRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const mobileScrollRef = useRef<HTMLDivElement>(null);
