@@ -529,11 +529,21 @@ export default function PostCard({ items, compact = false }: { items: StatusPost
 
       {/* ── Caption — full width on mobile, indented on desktop ── */}
       {(active.caption || active.type === "text") && (
-        <button onClick={() => openDetail()} className="mb-2.5 block w-full text-left sm:pl-[46px]">
-          <p className="tw-bold whitespace-pre-wrap text-[15px] leading-[22px] text-text">
-            <LinkText text={active.caption ?? active.content} />
-          </p>
-        </button>
+        active.type === "text" && !hasMedia ? (
+          <button onClick={() => openDetail()} className="mb-2.5 block w-full text-left sm:pl-[46px]">
+            <div className="flex min-h-[280px] items-center justify-center rounded-2xl bg-black px-6 py-8 sm:min-h-[320px]">
+              <p className="tw-bold whitespace-pre-wrap text-center text-[20px] leading-[28px] text-white sm:text-[22px] sm:leading-[30px]">
+                <LinkText text={active.caption ?? active.content} />
+              </p>
+            </div>
+          </button>
+        ) : (
+          <button onClick={() => openDetail()} className="mb-2.5 block w-full text-left sm:pl-[46px]">
+            <p className="tw-bold whitespace-pre-wrap text-[15px] leading-[22px] text-text">
+              <LinkText text={active.caption ?? active.content} />
+            </p>
+          </button>
+        )
       )}
 
       {/* ── Media (mobile: full-width stack / desktop: with right action rail) ── */}

@@ -148,12 +148,9 @@ export default function MobileNavDrawer() {
             );
           })}
 
-          {/* Live — external */}
-          <a
-            href="https://world.twedot.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={closeDrawer}
+          {/* Live */}
+          <button
+            onClick={() => go("/live")}
             className="flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-left text-[14px] font-bold text-[#FF3B30] hover:bg-feed-bg"
           >
             <span className="relative flex h-5 w-5 flex-shrink-0 items-center justify-center">
@@ -164,7 +161,7 @@ export default function MobileNavDrawer() {
               </span>
             </span>
             Live
-          </a>
+          </button>
 
           {/* Create Channel */}
           <button

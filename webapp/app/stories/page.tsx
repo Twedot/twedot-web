@@ -551,8 +551,8 @@ function MobileShortsCard({ items, onComment, onPrev, onNext, hasPrev, hasNext }
         <img src={active.content || active.thumbnailUrl!} alt="" className="absolute inset-2 h-[calc(100%-16px)] w-[calc(100%-16px)] object-contain rounded-2xl" />
       )}
       {isText && (
-        <div className="absolute inset-2 flex items-center justify-center bg-feed-bg px-6 rounded-2xl">
-          <p className="max-w-sm text-center text-[18px] leading-[26px] text-text whitespace-pre-wrap">
+        <div className="absolute inset-2 flex items-center justify-center bg-black px-6 rounded-2xl">
+          <p className="max-w-sm text-center text-[18px] leading-[26px] text-white whitespace-pre-wrap">
             <LinkText text={active.content ?? active.caption ?? ""} />
           </p>
         </div>

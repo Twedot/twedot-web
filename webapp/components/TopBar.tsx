@@ -65,7 +65,6 @@ export default function TopBar() {
   const router = useRouter();
   const pathname = usePathname();
   const isChannelPage = /^\/channels\/[^/]+/.test(pathname) || /^\/c\/[^/]+/.test(pathname);
-  const isStoriesPage = pathname === "/stories" || pathname.startsWith("/stories/");
   const { notify, openDrawer } = useUi();
   const { unreadNotifCount } = useJobSocket();
   const [query, setQuery] = useState("");
@@ -77,6 +76,8 @@ export default function TopBar() {
   const [filterTag, setFilterTag] = useState<string | null>(null);
   const [filterType, setFilterType] = useState<string | null>(null);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const mobileInputRef = useRef<HTMLInputElement>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const mobileOverlayRef = useRef<HTMLDivElement>(null);
@@ -89,7 +90,10 @@ export default function TopBar() {
     function onMouseDown(e: MouseEvent) {
       const inDesktop = wrapperRef.current?.contains(e.target as Node);
       const inMobile = mobileOverlayRef.current?.contains(e.target as Node);
-      if (!inDesktop && !inMobile) setOpen(false);
+      if (!inDesktop && !inMobile) {
+        setOpen(false);
+        setMobileSearchOpen(false);
+      }
     }
     document.addEventListener("mousedown", onMouseDown);
     return () => document.removeEventListener("mousedown", onMouseDown);
@@ -132,6 +136,7 @@ export default function TopBar() {
     saveRecent(term.trim());
     router.push(url);
     setOpen(false);
+    setMobileSearchOpen(false);
     setQuery("");
     setPosts([]);
     setUsers([]);
@@ -158,6 +163,14 @@ export default function TopBar() {
     setFilterTag(null);
     setFilterType(null);
     setOpen(false);
+    setMobileSearchOpen(false);
+  }
+
+  function openMobileSearch() {
+    setMobileSearchOpen(true);
+    setRecentSearches(loadRecent());
+    setOpen(true);
+    setTimeout(() => mobileInputRef.current?.focus(), 0);
   }
 
   function deleteRecent(term: string) {
@@ -291,10 +304,88 @@ export default function TopBar() {
       <SearchSync onSync={(q, type) => { setActiveQuery(q); setActiveType(type ? (TYPE_LABELS[type] ?? null) : null); }} />
     </Suspense>
 
-    {/* Mobile full-screen search overlay */}
-    {open && (
-      <div ref={mobileOverlayRef} className="fixed inset-0 z-50 flex flex-col bg-background sm:hidden">
-        {searchResultsContent}
+    {/* Mobile search results overlay — below header */}
+    {open && mobileSearchOpen && (
+      <div ref={mobileOverlayRef} className="fixed inset-x-0 top-12 bottom-0 z-50 overflow-y-auto bg-background sm:hidden">
+        <div className="flex flex-col">
+          {/* Results */}
+          <div className="max-h-full overflow-y-auto">
+            {!query.trim() && recentSearches.length > 0 && (
+              <div className="py-1.5">
+                <div className="px-4 pb-1 pt-0.5 text-[10px] font-bold uppercase tracking-widest text-light-text">Recent</div>
+                {recentSearches.map((s) => (
+                  <div key={s} className="flex items-center hover:bg-feed-bg">
+                    <button onMouseDown={(e) => { e.preventDefault(); go(s); }} className="flex flex-1 items-center gap-3 px-4 py-2 text-left">
+                      <IoSearchOutline size={13} className="flex-shrink-0 text-light-text" />
+                      <span className="text-sm font-bold text-text">{s}</span>
+                    </button>
+                    <button onMouseDown={(e) => { e.preventDefault(); deleteRecent(s); }} className="pr-4 text-light-text hover:text-text">
+                      <IoCloseOutline size={14} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+            {query.trim() && (
+              <div className="py-1.5">
+                {[query, `${query} trending`, `${query} nearby`].map((s) => (
+                  <button key={s} onMouseDown={(e) => { e.preventDefault(); go(s); }} className="flex w-full items-center gap-3 px-4 py-2 text-left hover:bg-feed-bg">
+                    <IoSearchOutline size={13} className="flex-shrink-0 text-light-text" />
+                    <span className="text-sm font-bold text-text">{s.startsWith(query) ? <><strong>{query}</strong>{s.slice(query.length)}</> : s}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+            {!query.trim() && recentSearches.length === 0 && (
+              <div className="py-1.5">
+                {["trending posts", "people nearby", "local products", "top services"].map((s) => (
+                  <button key={s} onMouseDown={(e) => { e.preventDefault(); go(s); }} className="flex w-full items-center gap-3 px-4 py-2 text-left hover:bg-feed-bg">
+                    <IoSearchOutline size={13} className="flex-shrink-0 text-light-text" />
+                    <span className="text-sm font-bold text-text">{s}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+            {users.length > 0 && (
+              <>
+                <SectionHeader label="Profiles" />
+                {users.map((u) => (
+                  <button key={u.id} onMouseDown={(e) => { e.preventDefault(); router.push(`/profile?id=${u.id}`); clear(); }} className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-feed-bg">
+                    {u.profile_photo_url
+                      // eslint-disable-next-line @next/next/no-img-element
+                      ? <img src={u.profile_photo_url} alt="" className="h-8 w-8 flex-shrink-0 rounded-full object-cover" />
+                      : <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-feed-bg"><IoPersonOutline size={15} className="text-light-text" /></div>
+                    }
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-[12px] font-bold text-text">{u.name}</p>
+                      {u.occupation && <p className="truncate text-[11px] text-light-text">{u.occupation}</p>}
+                    </div>
+                  </button>
+                ))}
+                <SeeMore label="profiles" onPress={() => go(query, "users")} />
+              </>
+            )}
+            {posts.length > 0 && (
+              <>
+                <SectionHeader label="Posts" />
+                {posts.map((post) => (
+                  <button key={post.id} onMouseDown={(e) => { e.preventDefault(); go(query); }} className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-feed-bg">
+                    {post.thumbnailUrl
+                      // eslint-disable-next-line @next/next/no-img-element
+                      ? <img src={post.thumbnailUrl} alt="" className="h-9 w-9 flex-shrink-0 rounded-lg object-cover" />
+                      : <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-feed-bg"><IoDocumentTextOutline size={14} className="text-light-text" /></div>
+                    }
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-[12px] font-bold text-text">{post.caption || (post.type === "video" ? "Video post" : "Photo post")}</p>
+                      <p className="text-[11px] text-light-text">by {post.userName}</p>
+                    </div>
+                  </button>
+                ))}
+                <SeeMore label="posts" onPress={() => go(query, "posts")} />
+              </>
+            )}
+          </div>
+        </div>
       </div>
     )}
 
@@ -338,6 +429,10 @@ export default function TopBar() {
 
         {/* Right actions */}
         <div className="ml-auto flex flex-shrink-0 items-center gap-1">
+          {/* Mobile: search icon */}
+          <button onClick={openMobileSearch} className="sm:hidden flex h-9 w-9 items-center justify-center rounded-full text-light-text hover:bg-feed-bg">
+            <IoSearchOutline size={20} />
+          </button>
           <button onClick={() => router.push("/create-post")} className="hidden sm:flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-bold text-text hover:bg-feed-bg">
             <IoAddCircleOutline size={18} />
             New Story
@@ -377,19 +472,33 @@ export default function TopBar() {
         </div>
       </div>
 
-      {/* Mobile search row — stories page only */}
-      <div className={`${isStoriesPage ? "sm:hidden" : "hidden"} px-4 pb-2.5`}>
-        <button
-          onClick={openSearch}
-          className="flex w-full items-center gap-2 rounded-full bg-feed-bg px-4 py-2.5 transition-colors hover:bg-border/30"
-        >
-          <Image src="/auth/mini-logo.svg" alt="" width={18} height={16} className="flex-shrink-0" />
-          {activeType && <span className="flex-shrink-0 text-sm font-bold text-light-text">[{activeType}]</span>}
-          {activeQuery
-            ? <span className="flex-1 text-center text-sm font-bold text-text">{activeQuery}</span>
-            : <span className="flex-1 text-center text-sm font-bold text-light-text">Search Twedot</span>}
-        </button>
-      </div>
+      {/* Mobile search bar — drops down below header when search icon tapped */}
+      {mobileSearchOpen && (
+        <div className="sm:hidden px-4 pb-2.5">
+          <div className="flex items-center gap-2 rounded-full bg-feed-bg px-3 py-2">
+            <IoSearchOutline size={17} className="flex-shrink-0 text-light-text" />
+            {filterTag && (
+              <span className="flex flex-shrink-0 items-center gap-0.5 text-sm text-light-text">
+                [{filterTag}]
+                <button type="button" onMouseDown={(e) => { e.preventDefault(); clearFilter(); }} className="ml-0.5 text-light-text hover:text-text">
+                  <IoCloseOutline size={12} />
+                </button>
+              </span>
+            )}
+            <input
+              ref={mobileInputRef}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => { if (e.key === "Enter") go(query); if (e.key === "Escape") clear(); }}
+              placeholder={filterTag ? `Search in ${filterTag}…` : "Search Twedot"}
+              className="flex-1 bg-transparent text-sm font-bold text-text outline-none placeholder:text-light-text placeholder:font-bold"
+            />
+            <button type="button" onMouseDown={(e) => { e.preventDefault(); clear(); }} className="flex-shrink-0 text-light-text hover:text-text">
+              <IoCloseOutline size={16} />
+            </button>
+          </div>
+        </div>
+      )}
     </header>
     </>
   );
