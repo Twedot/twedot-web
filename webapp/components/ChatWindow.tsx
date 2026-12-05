@@ -453,12 +453,11 @@ export default function ChatWindow({ userId }: { userId: string }) {
   }, [thread?.messages.length]);
 
   useEffect(() => {
-    if (thread && thread.unreadCount > 0) {
-      markRead(userId);
-      const lastMsg = thread.messages[thread.messages.length - 1];
-      if (lastMsg && lastMsg.senderId !== myUserId) {
-        chatSocket.markRead(lastMsg.id, lastMsg.senderId);
-      }
+    if (!thread || !myUserId) return;
+    if (thread.unreadCount > 0) markRead(userId);
+    const lastMsg = thread.messages[thread.messages.length - 1];
+    if (lastMsg && lastMsg.senderId !== myUserId) {
+      chatSocket.markRead(lastMsg.id, lastMsg.senderId);
     }
   }, [userId, thread?.messages.length, thread?.unreadCount, markRead, myUserId]);
 
