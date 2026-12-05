@@ -287,16 +287,16 @@ export default function CommentsDrawer({
               <button onClick={() => { setReplyTo(null); if (threadCommentId) setThreadCommentId(null); }} className="ml-auto hover:text-text">✕</button>
             </div>
           )}
-          <div className="flex items-center gap-2">
+          <div className="flex items-end gap-2">
             {user?.profile_photo_url ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={user.profile_photo_url} alt="" className="h-7 w-7 flex-shrink-0 rounded-full object-cover" />
+              <img src={user.profile_photo_url} alt="" className="mb-1 h-7 w-7 flex-shrink-0 rounded-full object-cover" />
             ) : (
-              <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-border/40">
+              <div className="mb-1 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-border/40">
                 <IoPersonOutline size={13} className="text-light-text" />
               </div>
             )}
-            <div className="flex-1 min-w-0 rounded-full bg-feed-bg border border-border px-3 py-1.5">
+            <div className="flex-1 min-w-0 rounded-2xl bg-feed-bg border border-border px-3 py-2">
               <textarea
                 ref={inputRef}
                 value={text}
@@ -306,13 +306,13 @@ export default function CommentsDrawer({
                 disabled={!isAuthenticated}
                 rows={1}
                 className="w-full resize-none overflow-hidden bg-transparent text-[13px] font-bold text-text placeholder-light-text placeholder:font-bold outline-none"
-                style={{ minHeight: 20, maxHeight: 80 }}
+                style={{ minHeight: 20, maxHeight: 120 }}
               />
             </div>
             <button
               onClick={handleSubmit}
               disabled={!text.trim() || submitting || !isAuthenticated}
-              className="flex-shrink-0 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-black disabled:opacity-40 transition-opacity"
+              className="mb-1 flex-shrink-0 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-black disabled:opacity-40 transition-opacity"
             >
               <IoSend size={14} />
             </button>

@@ -848,7 +848,7 @@ function FeedSkeleton() {
 
 function MobileFeedSkeleton() {
   return (
-    <div className="hidden max-sm:block relative h-[calc(100dvh-152px)]">
+    <div className="hidden max-sm:block relative h-[calc(100dvh-104px)]">
       <div className="absolute inset-2 rounded-2xl bg-foreground/10 animate-pulse" />
       {/* Bottom author skeleton */}
       <div className="absolute left-4 right-16 bottom-4 z-10">
@@ -1189,7 +1189,7 @@ function FeedContent() {
       </div>
 
       {/* ── Mobile view (scroll-snap, smooth scroll between posts) ── */}
-      <div className="hidden max-sm:block relative h-[calc(100dvh-152px)]">
+      <div className="hidden max-sm:block relative h-[calc(100dvh-104px)]">
 
         {isFetching && posts.length === 0 && <MobileFeedSkeleton />}
         {!isFetching && posts.length === 0 && error && (
