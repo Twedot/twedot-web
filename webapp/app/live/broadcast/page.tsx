@@ -14,6 +14,8 @@ import {
   IoSend,
   IoRadioOutline,
   IoChevronDown,
+  IoHeart,
+  IoChatbubbleOutline,
 } from "react-icons/io5";
 import { useAuth } from "@/lib/AuthContext";
 import { LiveStreamService, ChatMessage } from "@/lib/LiveStreamService";
@@ -43,6 +45,8 @@ export default function BroadcastPage() {
   const [elapsed, setElapsed] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [cameraReady, setCameraReady] = useState(false);
+  const [likeCount, setLikeCount] = useState(0);
+  const [commentCount, setCommentCount] = useState(0);
 
   const serviceRef = useRef<LiveStreamService | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -139,7 +143,8 @@ export default function BroadcastPage() {
     svc.on({
       onResumed: (_streamId, token, livekitUrl) => { resumeRoom(token, livekitUrl); },
       onNoActiveStream: () => { if (!cancelled) setPhase("setup"); },
-      onChat: (msg) => setChatMessages((prev) => [...prev.slice(-200), msg]),
+      onChat: (msg) => { setChatMessages((prev) => [...prev.slice(-200), msg]); setCommentCount(c => c + 1); },
+      onLike: (count) => setLikeCount(count),
       onViewerCount: (c) => setViewerCount(c),
       onViewerJoined: (_uid, name) => {
         setChatMessages((prev) => [...prev.slice(-200), { userId: "", user: "", color: "#888", text: `${name} joined` }]);
@@ -207,7 +212,8 @@ export default function BroadcastPage() {
           setPhase("setup");
         }
       },
-      onChat: (msg) => setChatMessages((prev) => [...prev.slice(-200), msg]),
+      onChat: (msg) => { setChatMessages((prev) => [...prev.slice(-200), msg]); setCommentCount(c => c + 1); },
+      onLike: (count) => setLikeCount(count),
       onViewerCount: (c) => setViewerCount(c),
       onViewerJoined: (_uid, name) => {
         setChatMessages((prev) => [...prev.slice(-200), { userId: "", user: "", color: "#888", text: `${name} joined` }]);
@@ -482,6 +488,14 @@ export default function BroadcastPage() {
           <IoEyeOutline size={14} />
           <span className="text-[12px] font-semibold">{viewerCount}</span>
         </div>
+        <div className="flex items-center gap-1 text-white/60">
+          <IoHeart size={13} className="text-[#FF2D55]" />
+          <span className="text-[12px] font-semibold">{likeCount}</span>
+        </div>
+        <div className="flex items-center gap-1 text-white/60">
+          <IoChatbubbleOutline size={13} />
+          <span className="text-[12px] font-semibold">{commentCount}</span>
+        </div>
       </div>
 
       {/* Main area */}
@@ -544,10 +558,55 @@ export default function BroadcastPage() {
               End
             </button>
           </div>
+
+          {/* Mobile: chat overlay on video */}
+          <div className="absolute inset-x-0 bottom-16 flex flex-col sm:hidden pointer-events-none z-20" style={{ maxHeight: "45%" }}>
+            <div className="flex-1 overflow-y-auto px-3 pb-1 pointer-events-auto">
+              {chatMessages.map((m, i) => (
+                <div key={i} className="py-1">
+                  {m.userId ? (
+                    <div className="flex items-start gap-1.5">
+                      {m.photo ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={m.photo} alt="" className="mt-0.5 h-5 w-5 flex-shrink-0 rounded-full object-cover" />
+                      ) : (
+                        <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-white/20">
+                          <IoPersonOutline size={10} className="text-white/60" />
+                        </div>
+                      )}
+                      <p className="text-[12px] leading-[17px]">
+                        <span className="font-bold text-white">{m.user}</span>{" "}
+                        <span className="text-white/90">{m.text}</span>
+                      </p>
+                    </div>
+                  ) : (
+                    <p className="pl-6.5 text-[11px] text-white/50">{m.text}</p>
+                  )}
+                </div>
+              ))}
+              <div ref={chatEndRef} />
+            </div>
+            <div className="flex items-center gap-2 px-3 pb-2 pt-1 pointer-events-auto">
+              <input
+                value={chatInput}
+                onChange={(e) => setChatInput(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") sendChat(); }}
+                placeholder="Add comment…"
+                className="flex-1 rounded-full bg-black/40 backdrop-blur-sm px-3.5 py-2 text-[12px] text-white placeholder-white/40 outline-none border border-white/15"
+              />
+              <button
+                onClick={sendChat}
+                disabled={!chatInput.trim()}
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-black disabled:opacity-30"
+              >
+                <IoSend size={14} />
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* Chat */}
-        <div className="flex w-[280px] flex-shrink-0 flex-col border-l border-white/10 sm:w-[320px]">
+        {/* Desktop: chat side panel */}
+        <div className="hidden sm:flex w-[320px] flex-shrink-0 flex-col border-l border-white/10">
           <div className="border-b border-white/10 px-4 py-3">
             <h3 className="text-[13px] font-bold text-white/80">Chat</h3>
           </div>
@@ -558,12 +617,22 @@ export default function BroadcastPage() {
             {chatMessages.map((m, i) => (
               <div key={i} className="py-1.5">
                 {m.userId ? (
-                  <p className="text-[12px] leading-[17px]">
-                    <span className="font-bold" style={{ color: m.color }}>{m.user}</span>{" "}
-                    <span className="text-white/80">{m.text}</span>
-                  </p>
+                  <div className="flex items-start gap-2">
+                    {m.photo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={m.photo} alt="" className="mt-0.5 h-5 w-5 flex-shrink-0 rounded-full object-cover" />
+                    ) : (
+                      <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-white/20">
+                        <IoPersonOutline size={10} className="text-white/60" />
+                      </div>
+                    )}
+                    <p className="text-[12px] leading-[17px]">
+                      <span className="font-bold" style={{ color: m.color }}>{m.user}</span>{" "}
+                      <span className="text-white/80">{m.text}</span>
+                    </p>
+                  </div>
                 ) : (
-                  <p className="text-[11px] text-white/40">{m.text}</p>
+                  <p className="pl-7 text-[11px] text-white/40">{m.text}</p>
                 )}
               </div>
             ))}

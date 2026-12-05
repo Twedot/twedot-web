@@ -206,7 +206,6 @@ export default function WatchPage() {
   const handleDoubleTap = useCallback((e: React.MouseEvent) => {
     const now = Date.now();
     if (now - lastClickRef.current < 350) {
-      setLikeCount(c => c + 1);
       serviceRef.current?.sendLike();
       const id = ++heartIdRef.current;
       const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
@@ -296,10 +295,9 @@ export default function WatchPage() {
       </div>
 
       {/* Main area */}
-      <div className="flex flex-1 gap-0 overflow-hidden">
-        {/* Video */}
+      <div className="relative flex flex-1 overflow-hidden">
+        {/* Video — full area on mobile, left side on desktop */}
         <div className="relative flex-1 bg-zinc-950 select-none" onClick={handleDoubleTap}>
-          {/* Camera-off blur */}
           {phase === "live" && !hasVideo && hostPhoto && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={hostPhoto} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover" style={{ filter: "blur(20px)" }} />
@@ -329,7 +327,6 @@ export default function WatchPage() {
             </div>
           )}
 
-          {/* Floating hearts */}
           {floatingHearts.map(h => (
             <span
               key={h.id}
@@ -342,14 +339,59 @@ export default function WatchPage() {
 
           <button
             onClick={(e) => { e.stopPropagation(); toggleFullscreen(); }}
-            className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70"
+            className="absolute bottom-3 right-3 hidden sm:flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70"
           >
             <IoExpandOutline size={18} />
           </button>
+
+          {/* Mobile: chat overlay on video */}
+          <div className="absolute inset-x-0 bottom-0 flex flex-col sm:hidden pointer-events-none" style={{ maxHeight: "55%" }}>
+            <div className="flex-1 overflow-y-auto px-3 pb-1 pointer-events-auto">
+              {chatMessages.map((m, i) => (
+                <div key={i} className="py-1">
+                  {m.userId ? (
+                    <div className="flex items-start gap-1.5">
+                      {m.photo ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={m.photo} alt="" className="mt-0.5 h-5 w-5 flex-shrink-0 rounded-full object-cover" />
+                      ) : (
+                        <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-white/20">
+                          <IoPersonOutline size={10} className="text-white/60" />
+                        </div>
+                      )}
+                      <p className="text-[12px] leading-[17px] text-shadow-sm">
+                        <span className="font-bold text-white">{m.user}</span>{" "}
+                        <span className="text-white/90">{m.text}</span>
+                      </p>
+                    </div>
+                  ) : (
+                    <p className="pl-6.5 text-[11px] text-white/50">{m.text}</p>
+                  )}
+                </div>
+              ))}
+              <div ref={chatEndRef} />
+            </div>
+            <div className="flex items-center gap-2 px-3 pb-3 pt-1 pointer-events-auto">
+              <input
+                value={chatInput}
+                onChange={(e) => setChatInput(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") sendChat(); }}
+                placeholder="Add comment…"
+                className="flex-1 rounded-full bg-black/40 backdrop-blur-sm px-3.5 py-2 text-[12px] text-white placeholder-white/40 outline-none border border-white/15"
+              />
+              <button
+                onClick={sendChat}
+                disabled={!chatInput.trim()}
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-black disabled:opacity-30"
+              >
+                <IoSend size={14} />
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* Chat */}
-        <div className="flex w-[280px] flex-shrink-0 flex-col border-l border-white/10 sm:w-[320px]">
+        {/* Desktop: chat side panel */}
+        <div className="hidden sm:flex w-[320px] flex-shrink-0 flex-col border-l border-white/10">
           <div className="border-b border-white/10 px-4 py-3">
             <h3 className="text-[13px] font-bold text-white/80">Chat</h3>
           </div>
@@ -360,12 +402,22 @@ export default function WatchPage() {
             {chatMessages.map((m, i) => (
               <div key={i} className="py-1.5">
                 {m.userId ? (
-                  <p className="text-[12px] leading-[17px]">
-                    <span className="font-bold" style={{ color: m.color }}>{m.user}</span>{" "}
-                    <span className="text-white/80">{m.text}</span>
-                  </p>
+                  <div className="flex items-start gap-2">
+                    {m.photo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={m.photo} alt="" className="mt-0.5 h-5 w-5 flex-shrink-0 rounded-full object-cover" />
+                    ) : (
+                      <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-white/20">
+                        <IoPersonOutline size={10} className="text-white/60" />
+                      </div>
+                    )}
+                    <p className="text-[12px] leading-[17px]">
+                      <span className="font-bold" style={{ color: m.color }}>{m.user}</span>{" "}
+                      <span className="text-white/80">{m.text}</span>
+                    </p>
+                  </div>
                 ) : (
-                  <p className="text-[11px] text-white/40">{m.text}</p>
+                  <p className="pl-7 text-[11px] text-white/40">{m.text}</p>
                 )}
               </div>
             ))}

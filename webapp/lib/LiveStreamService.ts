@@ -18,6 +18,7 @@ export interface ChatMessage {
   user: string;
   color: string;
   text: string;
+  photo?: string;
 }
 
 export interface JoinedInfo {
@@ -168,6 +169,7 @@ export class LiveStreamService {
           user: msg.userName as string,
           color: "#" + ((msg.userId as string) ?? "").slice(-6).replace(/[^0-9a-f]/gi, "a"),
           text: msg.text as string,
+          photo: (msg.userPhoto as string) || undefined,
         });
         break;
 
