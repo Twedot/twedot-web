@@ -118,6 +118,7 @@ interface ChatState {
   removeThread: (userId: string) => void;
   minimizeChat: (userId: string) => void;
   restoreChat: (userId: string) => void;
+  clearAll: () => void;
 }
 
 const initialThreads = typeof window !== "undefined" ? loadSavedContacts() : new Map<string, ChatThread>();
@@ -411,5 +412,14 @@ export const useChatStore = create<ChatState>((set, get) => ({
       openChatIds,
       minimizedChatIds: state.minimizedChatIds.filter((id) => id !== userId),
     };
+  }),
+
+  clearAll: () => set(() => {
+    try {
+      localStorage.removeItem(CONTACTS_KEY);
+      localStorage.removeItem(MESSAGES_KEY);
+      localStorage.removeItem(OPEN_IDS_KEY);
+    } catch {}
+    return { threads: new Map(), openChatIds: [], minimizedChatIds: [] };
   }),
 }));

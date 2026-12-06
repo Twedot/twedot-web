@@ -1,4 +1,5 @@
 import { AuthStorage } from "./authStorage";
+import { useChatStore } from "./chatStore";
 import { getDeviceId } from "./deviceId";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL!;
@@ -55,6 +56,7 @@ async function request<T>(
         (typeof msg === "string" && /expired|not found|not recognized/i.test(msg));
       if (isLogoutSignal) {
         AuthStorage.clear();
+        useChatStore.getState().clearAll();
         window.location.href = "/login";
       }
     }
@@ -140,6 +142,7 @@ export async function apiUploadFile<T>(
         (typeof msg === "string" && /expired|not found|not recognized/i.test(msg));
       if (isLogoutSignal) {
         AuthStorage.clear();
+        useChatStore.getState().clearAll();
         window.location.href = "/login";
       }
     }

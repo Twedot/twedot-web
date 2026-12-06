@@ -11,6 +11,7 @@ import {
 import { apiGet, apiPatch, apiPost } from "./api";
 import { AuthStorage } from "./authStorage";
 import { getDeviceId } from "./deviceId";
+import { useChatStore } from "./chatStore";
 import type { UserProfile, VerifyOtpResult } from "./types";
 
 interface CompleteProfilePayload {
@@ -104,6 +105,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // best-effort — clear local state regardless
     }
     AuthStorage.clear();
+    useChatStore.getState().clearAll();
     setUser(null);
   }, []);
 
