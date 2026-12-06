@@ -109,18 +109,19 @@ export default function MobileBottomNav() {
     <nav className={`fixed bottom-0 left-0 right-0 z-30 flex h-14 items-center justify-around border-t border-border bg-background md:hidden transition-transform duration-300 ${navHidden ? "translate-y-full" : "translate-y-0"}`}>
       {left.map(renderItem)}
 
-      {/* Create post — centered on the top border line */}
-      <div className="relative flex flex-1 items-center justify-center">
-        <div className="absolute -top-[27px] left-1/2 -translate-x-1/2 h-[28px] w-[68px] rounded-t-full bg-background" />
+      {/* Create post — centered on the border line, half above half below */}
+      <div className="relative flex flex-1 flex-col items-center justify-end pb-1">
+        <div className="absolute -top-[26px] left-1/2 -translate-x-1/2 h-[28px] w-[68px] rounded-t-full bg-background" />
         <Link
           href="/create-post"
-          className="absolute -top-[27px] left-1/2 -translate-x-1/2 flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#6B4EFF]"
+          className="absolute -top-[26px] left-1/2 -translate-x-1/2 flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#6B4EFF]"
         >
           <span className="relative h-[28px] w-[28px]">
             <span className={`absolute inset-0 flex items-center justify-center text-[22px] font-extrabold text-white transition-all duration-500 ${showPlus ? "opacity-0 rotate-90 scale-75" : "opacity-100 rotate-0 scale-100"}`}>T</span>
             <span className={`absolute inset-0 flex items-center justify-center text-[28px] font-bold text-white leading-none transition-all duration-500 ${showPlus ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-75"}`}>+</span>
           </span>
         </Link>
+        <span className="text-[10px] font-medium text-light-text mt-[30px]">Post</span>
       </div>
 
       {right.map(renderItem)}
