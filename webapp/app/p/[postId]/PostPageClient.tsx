@@ -100,12 +100,16 @@ function fmt(n: number): string {
 
 function timeAgo(iso: string) {
   const diffMs = Date.now() - new Date(iso).getTime();
-  const mins = Math.floor(diffMs / 60000);
-  if (mins < 1) return "just now";
-  if (mins < 60) return `${mins}m`;
+  const secs = Math.floor(diffMs / 1000);
+  if (secs < 60) return `${Math.max(secs, 1)}s ago`;
+  const mins = Math.floor(secs / 60);
+  if (mins < 60) return `${mins}m ago`;
   const hours = Math.floor(mins / 60);
-  if (hours < 24) return `${hours}h`;
-  return `${Math.floor(hours / 24)}d`;
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  if (days <= 7) return `${days}d ago`;
+  const d = new Date(iso);
+  return `${d.getDate()}-${d.getMonth() + 1}-${d.getFullYear()}`;
 }
 
 function formatDate(iso: string) {
@@ -657,6 +661,7 @@ export default function PostPageClient() {
           <button onClick={() => router.push(profileUrl(post.userName, post.userId))} className="text-left">
             <span className="tw-bold text-[15px] text-white">{post.userName}</span>
             <RankBadge activityScore={post.userGlobalActivityScore ?? 0} rankVisible={post.userRankVisible !== false} plain className="" />
+            <span className="ml-1.5 text-[11px] text-white/60">aired: {timeAgo(post.createdAt)}</span>
           </button>
           {user?.id !== post.userId && (
             <button

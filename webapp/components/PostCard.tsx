@@ -66,12 +66,16 @@ function MediaBackdrop({ bgSrc, children, isVideo = false }: { bgSrc?: string | 
 
 function timeAgo(iso: string) {
   const diffMs = Date.now() - new Date(iso).getTime();
-  const mins = Math.floor(diffMs / 60000);
-  if (mins < 1) return "now";
-  if (mins < 60) return `${mins}m`;
+  const secs = Math.floor(diffMs / 1000);
+  if (secs < 60) return `${Math.max(secs, 1)}s ago`;
+  const mins = Math.floor(secs / 60);
+  if (mins < 60) return `${mins}m ago`;
   const hours = Math.floor(mins / 60);
-  if (hours < 24) return `${hours}h`;
-  return `${Math.floor(hours / 24)}d`;
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  if (days <= 7) return `${days}d ago`;
+  const d = new Date(iso);
+  return `${d.getDate()}-${d.getMonth() + 1}-${d.getFullYear()}`;
 }
 
 export default function PostCard({ items, compact = false }: { items: StatusPost[]; compact?: boolean }) {
@@ -323,7 +327,7 @@ export default function PostCard({ items, compact = false }: { items: StatusPost
             <RankBadge activityScore={head.userGlobalActivityScore ?? 0} rankVisible={head.userRankVisible} />
           </div>
           <p className="mt-0.5 text-[11px] text-light-text">
-            {head.userOccupation ? `${head.userOccupation} · ` : ""}{timeAgo(head.createdAt)}
+            {head.userOccupation ? `${head.userOccupation} · ` : ""}aired: {timeAgo(head.createdAt)}
           </p>
         </button>
 

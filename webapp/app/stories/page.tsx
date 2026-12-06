@@ -109,12 +109,16 @@ function fmt(n: number): string {
 
 function timeAgo(iso: string) {
   const diffMs = Date.now() - new Date(iso).getTime();
-  const mins = Math.floor(diffMs / 60000);
-  if (mins < 1) return "just now";
-  if (mins < 60) return `${mins}m`;
+  const secs = Math.floor(diffMs / 1000);
+  if (secs < 60) return `${Math.max(secs, 1)}s ago`;
+  const mins = Math.floor(secs / 60);
+  if (mins < 60) return `${mins}m ago`;
   const hours = Math.floor(mins / 60);
-  if (hours < 24) return `${hours}h`;
-  return `${Math.floor(hours / 24)}d`;
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  if (days <= 7) return `${days}d ago`;
+  const d = new Date(iso);
+  return `${d.getDate()}-${d.getMonth() + 1}-${d.getFullYear()}`;
 }
 
 /* ── Single Shorts-style card ── */
@@ -252,6 +256,7 @@ function ShortsCard({ items, onComment, onPrev, onNext, hasPrev, hasNext }: {
           <button onClick={() => router.push(profileUrl(head.userName, head.userId))} className="min-w-0 text-left">
             <span className="text-[15px] font-bold text-text">{head.userName}</span>
             <RankBadge activityScore={head.userGlobalActivityScore ?? 0} rankVisible={head.userRankVisible !== false} plain className="" />
+            <span className="ml-1.5 text-[11px] text-light-text">aired: {timeAgo(head.createdAt)}</span>
           </button>
           {!isOwnPost && (
             <button
@@ -589,6 +594,7 @@ function MobileShortsCard({ items, onComment, onPrev, onNext, hasPrev, hasNext }
           <button onClick={() => router.push(profileUrl(head.userName, head.userId))} className="text-left">
             <span className="text-[15px] font-bold text-text">{head.userName}</span>
             <RankBadge activityScore={head.userGlobalActivityScore ?? 0} rankVisible={head.userRankVisible !== false} plain className="" />
+            <span className="ml-1.5 text-[11px] text-light-text">aired: {timeAgo(head.createdAt)}</span>
           </button>
           {!isOwnPost && (
             <button
