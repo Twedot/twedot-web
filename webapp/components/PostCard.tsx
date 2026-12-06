@@ -327,7 +327,7 @@ export default function PostCard({ items, compact = false }: { items: StatusPost
             <RankBadge activityScore={head.userGlobalActivityScore ?? 0} rankVisible={head.userRankVisible} />
           </div>
           <p className="mt-0.5 text-[11px] text-light-text">
-            {head.userOccupation ? `${head.userOccupation} · ` : ""}aired: {timeAgo(head.createdAt)}
+            {head.userOccupation ? `${head.userOccupation} · ` : ""}Aired: {timeAgo(head.createdAt)}
           </p>
         </button>
 
