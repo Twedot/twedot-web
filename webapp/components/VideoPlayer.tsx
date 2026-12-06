@@ -205,7 +205,7 @@ export default function VideoPlayer({
       {/* Mobile: mute toggle */}
       <button
         onClick={toggleMute}
-        className="sm:hidden absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#000000] text-white"
+        className="sm:hidden absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white text-black"
       >
         {isMuted ? <IoVolumeMute size={16} /> : <IoVolumeHigh size={16} />}
       </button>
