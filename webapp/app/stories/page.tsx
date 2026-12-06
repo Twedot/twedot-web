@@ -1199,7 +1199,7 @@ function FeedContent() {
           </button>
         )}
 
-        {isFetching && posts.length > 0 && currentIdx === feedItems.length - 1 && (
+        {isFetching && posts.length > 0 && (
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2">
             <div className="h-6 w-6 animate-spin rounded-full border-2 border-foreground/30 border-t-primary" />
           </div>
@@ -1288,7 +1288,7 @@ function FeedContent() {
           </button>
         )}
 
-        {isFetching && posts.length > 0 && currentIdx === feedItems.length - 1 && (
+        {isFetching && posts.length > 0 && (
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20">
             <div className="h-6 w-6 animate-spin rounded-full border-2 border-foreground/30 border-t-primary" />
           </div>
