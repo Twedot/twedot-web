@@ -19,7 +19,7 @@
 :root {
   --background: #0f1117;
   --foreground: #e7e9ea;
-  --primary: #6b4eff;
+  --primary: #dfcfff;
   --primary-off: #3d2a99;
   --text: #e7e9ea;
   --text-secondary: #777777;
@@ -52,7 +52,7 @@
 [data-theme="light"] {
   --background: #ffffff;
   --foreground: #1e1e1e;
-  --primary: #6b4eff;
+  --primary: #dfcfff;
   --primary-off: #c8bfff;
   --text: #1e1e1e;
   --light-text: #5c6c74;
@@ -65,7 +65,7 @@
   :root:not([data-theme="dark"]) {
     --background: #ffffff;
     --foreground: #1e1e1e;
-    --primary: #6b4eff;
+    --primary: #dfcfff;
     --primary-off: #c8bfff;
     --text: #1e1e1e;
     --light-text: #5c6c74;

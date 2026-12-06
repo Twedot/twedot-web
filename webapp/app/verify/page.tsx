@@ -159,7 +159,7 @@ function VerifyForm() {
         onClick={handleVerify}
         disabled={!isValid || isSubmitting}
         className="mt-10 h-9 w-full rounded-lg text-[13px] font-medium text-white disabled:cursor-not-allowed"
-        style={{ background: isValid ? "var(--primary)" : "var(--primary-off)" }}
+        style={{ background: isValid ? "#6b4eff" : "var(--primary-off)" }}
       >
         {isSubmitting ? "Verifying..." : "Continue"}
       </button>

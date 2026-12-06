@@ -181,7 +181,7 @@ export default function LoginPage() {
           type="submit"
           disabled={!isValid || isSubmitting}
           className="mt-8 h-9 w-full rounded-lg text-[13px] font-medium text-white disabled:cursor-not-allowed"
-          style={{ background: isValid ? "var(--primary)" : "var(--primary-off)" }}
+          style={{ background: isValid ? "#6b4eff" : "var(--primary-off)" }}
         >
           {isSubmitting ? "Loading..." : "Continue"}
         </button>

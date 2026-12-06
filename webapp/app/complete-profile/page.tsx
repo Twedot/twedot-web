@@ -464,7 +464,7 @@ const quickPicks = allOccupations.slice(0, 12);
             onClick={handleNext}
             disabled={!stepValid[step] || isSubmitting || photoUploading}
             className="mt-10 h-9 w-full rounded-lg text-[13px] font-medium text-white disabled:cursor-not-allowed"
-            style={{ background: stepValid[step] && !photoUploading ? "var(--primary)" : "var(--primary-off)" }}
+            style={{ background: stepValid[step] && !photoUploading ? "#6b4eff" : "var(--primary-off)" }}
           >
             {isSubmitting
               ? "Saving…"
