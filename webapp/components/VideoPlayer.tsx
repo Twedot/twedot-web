@@ -47,7 +47,8 @@ export default function VideoPlayer({
     return () => observer.disconnect();
   }, []);
 
-  // Auto-play for desktop inline player — pause all others first
+  // Auto-play — always start muted (browsers block unmuted autoplay outside
+  // user gestures). If user previously unmuted, flag so first tap unmutes.
   useEffect(() => {
     if (!autoPlay) return;
     document.querySelectorAll<HTMLVideoElement>("video").forEach((v) => {
@@ -55,13 +56,11 @@ export default function VideoPlayer({
     });
     const el = videoRef.current;
     if (!el) return;
-    el.play().then(() => setIsPlaying(true)).catch(() => {
-      el.muted = true;
-      globalMuted = true;
-      mutedByAutoplay = true;
-      setIsMuted(true);
-      el.play().then(() => setIsPlaying(true)).catch(() => {});
-    });
+    const userWantsSound = !globalMuted;
+    el.muted = true;
+    setIsMuted(true);
+    if (userWantsSound) mutedByAutoplay = true;
+    el.play().then(() => setIsPlaying(true)).catch(() => {});
   }, [autoPlay]);
 
   function revealControls() {

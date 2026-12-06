@@ -109,17 +109,16 @@ export default function MobileBottomNav() {
     <nav className={`fixed bottom-0 left-0 right-0 z-30 flex h-14 items-center justify-around border-t border-border bg-background md:hidden transition-transform duration-300 ${navHidden ? "translate-y-full" : "translate-y-0"}`}>
       {left.map(renderItem)}
 
-      {/* Create post — resting on nav with curved cutout */}
+      {/* Create post — centered on the nav border */}
       <div className="relative flex flex-1 items-center justify-center">
-        {/* Curved cutout background */}
-        <div className="absolute -top-[14px] h-[28px] w-[62px] rounded-t-full bg-background" />
+        <div className="absolute -top-[26px] h-[52px] w-[72px] rounded-t-full bg-background" />
         <Link
           href="/create-post"
-          className="relative -mt-3 flex h-[44px] w-[44px] items-center justify-center rounded-full bg-[#6B4EFF]"
+          className="relative -mt-[26px] flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#6B4EFF]"
         >
-          <span className="relative h-[24px] w-[24px]">
-            <span className={`absolute inset-0 flex items-center justify-center text-[20px] font-extrabold text-black transition-all duration-500 ${showPlus ? "opacity-0 rotate-90 scale-75" : "opacity-100 rotate-0 scale-100"}`}>T</span>
-            <span className={`absolute inset-0 flex items-center justify-center text-[26px] font-bold text-black leading-none transition-all duration-500 ${showPlus ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-75"}`}>+</span>
+          <span className="relative h-[28px] w-[28px]">
+            <span className={`absolute inset-0 flex items-center justify-center text-[22px] font-extrabold text-white transition-all duration-500 ${showPlus ? "opacity-0 rotate-90 scale-75" : "opacity-100 rotate-0 scale-100"}`}>T</span>
+            <span className={`absolute inset-0 flex items-center justify-center text-[28px] font-bold text-white leading-none transition-all duration-500 ${showPlus ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-75"}`}>+</span>
           </span>
         </Link>
       </div>

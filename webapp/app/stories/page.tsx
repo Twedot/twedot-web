@@ -254,10 +254,8 @@ function ShortsCard({ items, onComment, onPrev, onNext, hasPrev, hasNext }: {
             {authorIsLive && <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded bg-red-500 px-1 text-[7px] font-black uppercase text-white">LIVE</span>}
           </button>
           <button onClick={() => router.push(profileUrl(head.userName, head.userId))} className="min-w-0 text-left">
-            <div className="flex items-center gap-1">
-              <span className="text-[15px] font-bold text-text">{head.userName}</span>
-              <RankBadge activityScore={head.userGlobalActivityScore ?? 0} rankVisible={head.userRankVisible !== false} plain className="" />
-            </div>
+            <span className="text-[15px] font-bold text-text">{head.userName}</span>
+            <RankBadge activityScore={head.userGlobalActivityScore ?? 0} rankVisible={head.userRankVisible !== false} plain className="" />
             <p className="text-[11px] text-light-text">Aired: {timeAgo(head.createdAt)}</p>
           </button>
           {!isOwnPost && (
@@ -594,10 +592,8 @@ function MobileShortsCard({ items, onComment, onPrev, onNext, hasPrev, hasNext }
             {authorIsLive && <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded bg-red-500 px-1 text-[7px] font-black uppercase text-white">LIVE</span>}
           </button>
           <button onClick={() => router.push(profileUrl(head.userName, head.userId))} className="text-left">
-            <div className="flex items-center gap-1">
-              <span className="text-[15px] font-bold text-text">{head.userName}</span>
-              <RankBadge activityScore={head.userGlobalActivityScore ?? 0} rankVisible={head.userRankVisible !== false} plain className="" />
-            </div>
+            <span className="text-[15px] font-bold text-text">{head.userName}</span>
+            <RankBadge activityScore={head.userGlobalActivityScore ?? 0} rankVisible={head.userRankVisible !== false} plain className="" />
             <p className="text-[11px] text-light-text">Aired: {timeAgo(head.createdAt)}</p>
           </button>
           {!isOwnPost && (

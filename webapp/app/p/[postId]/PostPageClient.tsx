@@ -659,10 +659,8 @@ export default function PostPageClient() {
             )}
           </button>
           <button onClick={() => router.push(profileUrl(post.userName, post.userId))} className="text-left">
-            <div className="flex items-center gap-1">
-              <span className="tw-bold text-[15px] text-white">{post.userName}</span>
-              <RankBadge activityScore={post.userGlobalActivityScore ?? 0} rankVisible={post.userRankVisible !== false} plain className="" />
-            </div>
+            <span className="tw-bold text-[15px] text-white">{post.userName}</span>
+            <RankBadge activityScore={post.userGlobalActivityScore ?? 0} rankVisible={post.userRankVisible !== false} plain className="" />
             <p className="text-[11px] text-white/60">Aired: {timeAgo(post.createdAt)}</p>
           </button>
           {user?.id !== post.userId && (
