@@ -9,6 +9,7 @@ import {
   IoNotifications, IoNotificationsOutline,
   IoPerson, IoPersonOutline,
   IoRadioOutline, IoRadio,
+  IoAdd,
 } from "react-icons/io5";
 import { useHasUnseenStories } from "@/lib/unseenStories";
 import { useJobSocket } from "@/lib/jobSocket";
@@ -17,11 +18,11 @@ import { useAuth } from "@/lib/AuthContext";
 import { useChatStore } from "@/lib/chatStore";
 
 const NAV_ITEMS = [
-  { href: "/stories",                 label: "Stories",  icon: IoPlayOutline,          activeIcon: IoPlay,          external: false, liveDot: false },
-  { href: "/live",                      label: "Live",     icon: IoRadioOutline,         activeIcon: IoRadio,         external: false, liveDot: true  },
-  { href: "/channels",                label: "Channels", icon: IoChatbubbleOutline,    activeIcon: IoChatbubble,    external: false, liveDot: false },
-  { href: "/job-request",             label: "Jobs",     icon: IoNotificationsOutline, activeIcon: IoNotifications, external: false, liveDot: false },
-  { href: "/profile",                 label: "Profile",  icon: IoPersonOutline,        activeIcon: IoPerson,        external: false, liveDot: false },
+  { href: "/stories",     label: "Stories",  icon: IoPlayOutline,          activeIcon: IoPlay,          external: false, liveDot: false },
+  { href: "/messages",    label: "Inbox",    icon: IoChatbubbleOutline,    activeIcon: IoChatbubble,    external: false, liveDot: false },
+  { href: "/create-post", label: "",         icon: IoAdd,                  activeIcon: IoAdd,           external: false, liveDot: false, isCreate: true as const },
+  { href: "/job-request", label: "Jobs",     icon: IoNotificationsOutline, activeIcon: IoNotifications, external: false, liveDot: false },
+  { href: "/profile",     label: "Profile",  icon: IoPersonOutline,        activeIcon: IoPerson,        external: false, liveDot: false },
 ];
 
 export default function MobileBottomNav() {
@@ -67,13 +68,27 @@ export default function MobileBottomNav() {
   return (
     <nav className={`fixed bottom-0 left-0 right-0 z-30 flex h-14 items-center justify-around border-t border-border bg-background md:hidden transition-transform duration-300 ${navHidden ? "translate-y-full" : "translate-y-0"}`}>
       {NAV_ITEMS.map((item) => {
-        const active = !item.external && (
+        const isCreate = "isCreate" in item && item.isCreate;
+        const active = !item.external && !isCreate && (
           item.href === "/profile"
             ? pathname === "/profile" || pathname.startsWith("/profile/")
+            : item.href === "/messages"
+            ? pathname === "/messages" || pathname.startsWith("/messages/") || pathname === "/channels" || pathname.startsWith("/channels/")
             : pathname === item.href || pathname.startsWith(item.href + "/")
         );
         const Icon = active ? item.activeIcon : item.icon;
         const isProfile = item.href === "/profile";
+
+        if (isCreate) {
+          return (
+            <Link key={item.href} href={item.href} className="relative flex flex-1 flex-col items-center justify-center py-1">
+              <div className="flex h-8 w-10 items-center justify-center rounded-lg bg-[#6B4EFF]">
+                <IoAdd size={22} className="text-black" />
+              </div>
+            </Link>
+          );
+        }
+
         const cls = `relative flex flex-1 flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-medium ${item.liveDot ? "text-[#FF3B30]" : active ? "text-[#6B4EFF]" : "text-light-text"}`;
         const inner = (
           <>
@@ -93,7 +108,7 @@ export default function MobileBottomNav() {
               {item.href === "/stories" && hasUnseenStories && !active && (
                 <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[#FF3B30]" />
               )}
-              {item.href === "/channels" && chatUnread > 0 && (
+              {item.href === "/messages" && chatUnread > 0 && (
                 <span className="absolute -right-1.5 -top-1.5 flex h-[14px] min-w-[14px] items-center justify-center rounded-full bg-[#FF3B30] px-[2px] text-[8px] font-bold leading-none text-white">
                   {chatUnread > 99 ? "99+" : chatUnread}
                 </span>
@@ -107,11 +122,7 @@ export default function MobileBottomNav() {
             <span>{item.label}</span>
           </>
         );
-        return item.external ? (
-          <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer" className={cls}>
-            {inner}
-          </a>
-        ) : (
+        return (
           <Link
             key={item.href}
             href={item.href}

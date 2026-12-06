@@ -6,7 +6,7 @@ import { useChatStore, type ChatContact } from "@/lib/chatStore";
 import { chatSocket, type ChatMessage } from "@/lib/chatSocket";
 import { AuthStorage } from "@/lib/authStorage";
 import { apiUploadFile } from "@/lib/api";
-import { IoArrowBack, IoSend, IoHappyOutline, IoImageOutline, IoCloseCircle, IoShieldCheckmarkOutline, IoCheckmarkCircle, IoAlertCircleOutline, IoVideocamOutline, IoDocumentOutline, IoMicOutline, IoStopCircleOutline, IoPlay, IoPause, IoPlayOutline, IoPauseOutline, IoVolumeMute, IoVolumeHigh, IoExpand, IoCloseOutline, IoArrowUndoOutline, IoArrowRedoOutline, IoHappySharp, IoClose, IoCopyOutline, IoTrashOutline } from "react-icons/io5";
+import { IoArrowBack, IoSend, IoHappyOutline, IoImageOutline, IoCloseCircle, IoShieldCheckmarkOutline, IoCheckmarkCircle, IoAlertCircleOutline, IoVideocamOutline, IoDocumentOutline, IoMicOutline, IoStopCircleOutline, IoPlay, IoPause, IoPlayOutline, IoPauseOutline, IoVolumeMute, IoVolumeHigh, IoExpand, IoCloseOutline, IoArrowUndoOutline, IoArrowRedoOutline, IoHappySharp, IoClose, IoCopyOutline, IoTrashOutline, IoChatbubbleEllipsesOutline, IoRadioOutline } from "react-icons/io5";
 import RankBadge from "@/components/RankBadge";
 import { apiGet, apiPost } from "@/lib/api";
 import { useJobSocket } from "@/lib/jobSocket";
@@ -476,6 +476,16 @@ function MessagesPageInner() {
           <IoArrowBack size={20} />
         </button>
         <h1 className="text-[15px] font-bold text-text">Messages</h1>
+      </div>
+
+      {/* Channels + Live quick-access */}
+      <div className="flex gap-2 px-4 py-2.5 border-b border-border/50">
+        <button onClick={() => router.push("/channels")} className="flex items-center gap-1.5 rounded-full bg-[#6B4EFF]/15 px-3.5 py-1.5 text-[12px] font-bold text-[#6B4EFF]">
+          <IoChatbubbleEllipsesOutline size={14} /> Channels
+        </button>
+        <button onClick={() => router.push("/live")} className="flex items-center gap-1.5 rounded-full bg-[#FF3B30]/15 px-3.5 py-1.5 text-[12px] font-bold text-[#FF3B30]">
+          <IoRadioOutline size={14} /> Live
+        </button>
       </div>
 
       <div className="flex-1">
