@@ -1112,7 +1112,10 @@ export default function PostPageClient() {
                 comment={comment}
                 statusId={statusId}
                 socket={socket}
-                onReply={(name, id) => startReply(name, id)}
+                onReply={(name, id) => {
+                  setReplyTo({ name, commentId: id });
+                  setTimeout(() => inputRef.current?.focus(), 50);
+                }}
                 onReactionUpdate={handleCommentReaction}
                 replyCount={count}
               />
@@ -1122,6 +1125,13 @@ export default function PostPageClient() {
 
         {/* Composer */}
         <div className="flex-shrink-0 border-t border-border px-4 py-3">
+          {replyTo && (
+            <div className="mb-2 flex items-center gap-1 text-[11px] text-light-text">
+              <IoArrowUndoOutline size={11} />
+              <span>Replying to <strong className="text-text">@{replyTo.name}</strong></span>
+              <button onClick={() => setReplyTo(null)} className="ml-auto text-light-text hover:text-text">✕</button>
+            </div>
+          )}
           <div className="flex items-center gap-2">
             {user?.profile_photo_url ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -1137,7 +1147,7 @@ export default function PostPageClient() {
                 value={replyText}
                 onChange={(e) => { setReplyText(e.target.value); autoGrow(e.target); }}
                 onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSubmit(); } }}
-                placeholder="Write a comment…"
+                placeholder={replyTo ? `Reply to ${replyTo.name}…` : "Write a comment…"}
                 rows={1}
                 className="w-full resize-none overflow-hidden bg-transparent text-[13px] font-bold text-text placeholder-light-text placeholder:font-bold outline-none"
                 style={{ minHeight: 20, maxHeight: 80 }}
