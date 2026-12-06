@@ -15,6 +15,8 @@ export default function ChatProvider() {
     const myUserId = profile?.id;
     if (!myUserId) return;
 
+    useChatStore.getState().ensureOwner(myUserId);
+
     chatSocket.connect();
 
     const unsubs: (() => void)[] = [];

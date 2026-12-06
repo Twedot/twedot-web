@@ -36,6 +36,7 @@ export interface ChatThread {
 const CONTACTS_KEY = "twedot_chat_contacts";
 const OPEN_IDS_KEY = "twedot_chat_open";
 const MESSAGES_KEY = "twedot_chat_messages";
+const OWNER_KEY = "twedot_chat_owner";
 const MAX_STORED_MSGS = 100;
 
 function loadSavedMessages(): Map<string, ChatMessage[]> {
@@ -118,6 +119,7 @@ interface ChatState {
   removeThread: (userId: string) => void;
   minimizeChat: (userId: string) => void;
   restoreChat: (userId: string) => void;
+  ensureOwner: (userId: string) => void;
   clearAll: () => void;
 }
 
@@ -414,11 +416,25 @@ export const useChatStore = create<ChatState>((set, get) => ({
     };
   }),
 
+  ensureOwner: (userId: string) => {
+    try {
+      const stored = localStorage.getItem(OWNER_KEY);
+      if (stored && stored !== userId) {
+        localStorage.removeItem(CONTACTS_KEY);
+        localStorage.removeItem(MESSAGES_KEY);
+        localStorage.removeItem(OPEN_IDS_KEY);
+        useChatStore.setState({ threads: new Map(), openChatIds: [], minimizedChatIds: [] });
+      }
+      localStorage.setItem(OWNER_KEY, userId);
+    } catch {}
+  },
+
   clearAll: () => set(() => {
     try {
       localStorage.removeItem(CONTACTS_KEY);
       localStorage.removeItem(MESSAGES_KEY);
       localStorage.removeItem(OPEN_IDS_KEY);
+      localStorage.removeItem(OWNER_KEY);
     } catch {}
     return { threads: new Map(), openChatIds: [], minimizedChatIds: [] };
   }),
