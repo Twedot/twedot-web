@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { IoPlay, IoPause, IoVolumeMute, IoVolumeHigh, IoExpand } from "react-icons/io5";
 
 let globalMuted = false;
+let mutedByAutoplay = false;
 
 export default function VideoPlayer({
   src,
@@ -57,6 +58,7 @@ export default function VideoPlayer({
     el.play().then(() => setIsPlaying(true)).catch(() => {
       el.muted = true;
       globalMuted = true;
+      mutedByAutoplay = true;
       setIsMuted(true);
       el.play().then(() => setIsPlaying(true)).catch(() => {});
     });
@@ -77,8 +79,15 @@ export default function VideoPlayer({
   function handleVideoClick() {
     const el = videoRef.current;
     if (!el) return;
+    if (!el.paused && mutedByAutoplay) {
+      el.muted = false;
+      globalMuted = false;
+      mutedByAutoplay = false;
+      setIsMuted(false);
+      revealControls();
+      return;
+    }
     if (el.paused) {
-      // Pause every other video on the page before playing this one
       document.querySelectorAll<HTMLVideoElement>("video").forEach((v) => {
         if (v !== el && !v.paused) v.pause();
       });
@@ -93,6 +102,7 @@ export default function VideoPlayer({
     if (!el) return;
     el.muted = !el.muted;
     globalMuted = el.muted;
+    mutedByAutoplay = false;
     setIsMuted(el.muted);
   }
 
