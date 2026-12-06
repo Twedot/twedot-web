@@ -936,7 +936,7 @@ function FeedContent() {
 
   useEffect(() => {
     if (isLoading) return;
-    if (!feedStateStore.hasCache(query)) loadPage(1);
+    loadPage(1);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLoading, query]);
 
