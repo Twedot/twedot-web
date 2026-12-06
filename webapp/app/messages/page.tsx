@@ -6,7 +6,7 @@ import { useChatStore, type ChatContact } from "@/lib/chatStore";
 import { chatSocket, type ChatMessage } from "@/lib/chatSocket";
 import { AuthStorage } from "@/lib/authStorage";
 import { apiUploadFile } from "@/lib/api";
-import { IoArrowBack, IoSend, IoHappyOutline, IoImageOutline, IoCloseCircle, IoShieldCheckmarkOutline, IoCheckmarkCircle, IoAlertCircleOutline, IoVideocamOutline, IoDocumentOutline, IoMicOutline, IoStopCircleOutline, IoPlay, IoPause, IoPlayOutline, IoPauseOutline, IoVolumeMute, IoVolumeHigh, IoExpand, IoCloseOutline, IoArrowUndoOutline, IoArrowRedoOutline, IoHappySharp, IoClose, IoCopyOutline, IoTrashOutline, IoChatbubbleEllipsesOutline, IoRadioOutline } from "react-icons/io5";
+import { IoArrowBack, IoSend, IoHappyOutline, IoImageOutline, IoCloseCircle, IoShieldCheckmarkOutline, IoCheckmarkCircle, IoAlertCircleOutline, IoVideocamOutline, IoDocumentOutline, IoMicOutline, IoStopCircleOutline, IoPlay, IoPause, IoPlayOutline, IoPauseOutline, IoVolumeMute, IoVolumeHigh, IoExpand, IoCloseOutline, IoArrowUndoOutline, IoArrowRedoOutline, IoHappySharp, IoClose, IoCopyOutline, IoTrashOutline, IoChatbubbleEllipsesOutline } from "react-icons/io5";
 import RankBadge from "@/components/RankBadge";
 import { apiGet, apiPost } from "@/lib/api";
 import { useJobSocket } from "@/lib/jobSocket";
@@ -478,15 +478,18 @@ function MessagesPageInner() {
         <h1 className="text-[15px] font-bold text-text">Messages</h1>
       </div>
 
-      {/* Channels + Live quick-access */}
-      <div className="flex gap-2 px-4 py-2.5 border-b border-border/50">
-        <button onClick={() => router.push("/channels")} className="flex items-center gap-1.5 rounded-full bg-[#6B4EFF]/15 px-3.5 py-1.5 text-[12px] font-bold text-[#6B4EFF]">
-          <IoChatbubbleEllipsesOutline size={14} /> Channels
-        </button>
-        <button onClick={() => router.push("/live")} className="flex items-center gap-1.5 rounded-full bg-[#FF3B30]/15 px-3.5 py-1.5 text-[12px] font-bold text-[#FF3B30]">
-          <IoRadioOutline size={14} /> Live
-        </button>
-      </div>
+      {/* Channels */}
+      <button onClick={() => router.push("/channels")} className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-feed-bg transition-colors">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#6B4EFF]/15">
+          <IoChatbubbleEllipsesOutline size={20} className="text-[#6B4EFF]" />
+        </div>
+        <div className="flex-1 min-w-0">
+          <p className="text-[13px] font-bold text-text">Channels</p>
+          <p className="text-[12px] text-light-text">Group conversations</p>
+        </div>
+        <IoArrowBack size={16} className="text-light-text rotate-180" />
+      </button>
+      <div className="mx-4 border-b border-border/50" />
 
       <div className="flex-1">
         {chatList.length === 0 ? (
