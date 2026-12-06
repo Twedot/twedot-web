@@ -179,21 +179,30 @@ function NotifRow({
   onNavigate: (href: string) => void;
 }) {
   const href = getNotifHref(item);
+  const actorHref = item.actor_id ? profileUrl(item.actor_name ?? "", item.actor_id) : null;
   return (
     <div
       className={`group flex items-center gap-3 px-4 py-3.5 ${
         isNew ? "bg-[#6B4EFF1A]" : "hover:bg-feed-bg"
       }`}
     >
-      {/* clickable area: avatar + text + thumbnail */}
+      {/* Avatar — links to actor profile */}
+      <button
+        className="flex-shrink-0"
+        onClick={(e) => { e.stopPropagation(); actorHref && onNavigate(actorHref); }}
+        disabled={!actorHref}
+        style={{ cursor: actorHref ? "pointer" : "default" }}
+      >
+        <Avatar url={item.actor_photo_url} name={item.actor_name} type={item.type} />
+      </button>
+
+      {/* clickable area: text + thumbnail → content */}
       <button
         className="flex min-w-0 flex-1 items-center gap-3 text-left"
         onClick={() => href && onNavigate(href)}
         disabled={!href}
         style={{ cursor: href ? "pointer" : "default" }}
       >
-        <Avatar url={item.actor_photo_url} name={item.actor_name} type={item.type} />
-
         <div className="min-w-0 flex-1">
           <p className="text-[11px] font-medium uppercase tracking-[0.3px] text-light-text">
             {TYPE_LABEL[item.type]}

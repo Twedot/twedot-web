@@ -39,6 +39,7 @@ import {
 import { apiGet, apiPost, apiPatch, apiDelete, apiUploadFile } from "@/lib/api";
 import { useAuth } from "@/lib/AuthContext";
 import { useJobSocket } from "@/lib/jobSocket";
+import { profileUrl } from "@/lib/url";
 import { getGlobalRankTier, GLOBAL_RANK_COLORS, GLOBAL_RANK_LABELS } from "@/lib/globalRank";
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const emojiDataRaw = require("@emoji-mart/data");
@@ -366,6 +367,7 @@ function MessageBubble({
   onVote,
   onOpenReplies,
   onImageClick,
+  onUserClick,
 }: {
   msg: RoomMessage;
   canDeleteMsg: boolean;
@@ -380,34 +382,41 @@ function MessageBubble({
   onVote: (id: string, v: 1 | -1) => void;
   onOpenReplies: (msg: RoomMessage) => void;
   onImageClick: (urls: string[], idx: number) => void;
+  onUserClick: (senderId: string, senderName: string | null) => void;
 }) {
   return (
     <div className="group relative px-3 py-1 hover:bg-feed-bg/50">
       <div className="flex items-start gap-2">
         {/* Avatar */}
-        {msg.senderPhotoUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={msg.senderPhotoUrl}
-            alt={msg.senderName ?? ""}
-            className="mt-0.5 h-7 w-7 flex-shrink-0 rounded-full object-cover"
-          />
-        ) : (
-          <div className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-feed-bg">
-            <IoPersonOutline size={12} className="text-light-text" />
-          </div>
-        )}
+        <button
+          className="mt-0.5 flex-shrink-0 cursor-pointer"
+          onClick={() => onUserClick(msg.senderId, msg.senderName)}
+        >
+          {msg.senderPhotoUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={msg.senderPhotoUrl}
+              alt={msg.senderName ?? ""}
+              className="h-7 w-7 rounded-full object-cover"
+            />
+          ) : (
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-feed-bg">
+              <IoPersonOutline size={12} className="text-light-text" />
+            </div>
+          )}
+        </button>
 
         {/* Content */}
         <div className="min-w-0 flex-1">
           {/* Line 1: Name · time */}
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span
-              className="text-[11px] font-semibold leading-tight"
+            <button
+              className="text-[11px] font-semibold leading-tight hover:underline"
               style={{ color: senderColor || undefined }}
+              onClick={() => onUserClick(msg.senderId, msg.senderName)}
             >
               {msg.senderName ?? "Unknown"}
-            </span>
+            </button>
             <span className="text-[9px] text-light-text leading-none">{timeAgo(msg.createdAt)}</span>
           </div>
           {/* Line 2: Rank · Occupation */}
@@ -1100,6 +1109,7 @@ export default function ChannelDetailPage({ roomId: propRoomId }: { roomId?: str
                 onVote={vote}
                 onOpenReplies={openReplies}
                 onImageClick={openLightbox}
+                onUserClick={(id, name) => router.push(profileUrl(name ?? "", id))}
               />
             );
           })}
@@ -1381,20 +1391,22 @@ export default function ChannelDetailPage({ roomId: propRoomId }: { roomId?: str
                 const { senderColor: rc } = getMemberRank(r.senderId);
                 return (
                   <div key={r.id} className="flex items-start gap-2 px-3 py-1.5 hover:bg-feed-bg/50">
-                    {r.senderPhotoUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={r.senderPhotoUrl} alt="" className="mt-0.5 h-7 w-7 flex-shrink-0 rounded-full object-cover" />
-                    ) : (
-                      <div className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-feed-bg">
-                        <IoPersonOutline size={12} className="text-light-text" />
-                      </div>
-                    )}
+                    <button className="mt-0.5 flex-shrink-0 cursor-pointer" onClick={() => router.push(profileUrl(r.senderName ?? "", r.senderId))}>
+                      {r.senderPhotoUrl ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={r.senderPhotoUrl} alt="" className="h-7 w-7 rounded-full object-cover" />
+                      ) : (
+                        <div className="flex h-7 w-7 items-center justify-center rounded-full bg-feed-bg">
+                          <IoPersonOutline size={12} className="text-light-text" />
+                        </div>
+                      )}
+                    </button>
                     <div className="min-w-0 flex-1">
                       {/* Name · time */}
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="text-[11px] font-semibold leading-none" style={{ color: rc || undefined }}>
+                        <button className="text-[11px] font-semibold leading-none hover:underline" style={{ color: rc || undefined }} onClick={() => router.push(profileUrl(r.senderName ?? "", r.senderId))}>
                           {r.senderName ?? "Unknown"}
-                        </span>
+                        </button>
                         <span className="text-[9px] text-light-text leading-none">{timeAgo(r.createdAt)}</span>
                       </div>
                       {/* Rank · Occupation */}
