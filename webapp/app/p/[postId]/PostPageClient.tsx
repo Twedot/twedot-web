@@ -557,11 +557,8 @@ export default function PostPageClient() {
   }, [replyText, submitting, replyTo, threadCommentId, statusId, notify]);
 
   const startReply = useCallback((name: string, commentId: string) => {
-    const scroller = document.querySelector("main") as HTMLElement | null;
-    savedScrollY.current = scroller ? scroller.scrollTop : window.scrollY;
     setThreadCommentId(commentId);
     setReplyTo({ name, commentId });
-    if (scroller) scroller.scrollTop = 0; else window.scrollTo(0, 0);
     setTimeout(() => inputRef.current?.focus(), 50);
   }, []);
 
@@ -759,93 +756,12 @@ export default function PostPageClient() {
       <div className="flex flex-1 min-w-0 items-center justify-center gap-5 pt-5 pb-5 relative">
         {/* Back button — top-left */}
         <button
-          onClick={() => {
-            if (threadCommentId) { setThreadCommentId(null); setReplyTo(null); }
-            else { router.back(); }
-          }}
+          onClick={() => router.back()}
           className="absolute left-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-feed-bg text-text hover:bg-border transition-colors"
         >
           <IoArrowBack size={16} />
         </button>
 
-        {/* ── Thread view ── */}
-        {threadComment ? (
-          <div className="w-full max-w-lg px-4 pt-8 overflow-y-auto max-h-full">
-            <div className="rounded-2xl bg-feed-bg px-3">
-              <CommentItem
-                comment={threadComment}
-                statusId={statusId}
-                socket={socket}
-                onReply={() => {
-                  setReplyTo({ name: threadComment.userName, commentId: threadComment.id });
-                  setTimeout(() => inputRef.current?.focus(), 50);
-                }}
-                onReactionUpdate={handleCommentReaction}
-                replyCount={threadReplies.length}
-              />
-            </div>
-
-            <div className="mt-3 flex gap-2.5 border-b border-border pb-3">
-              {user?.profile_photo_url ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={user.profile_photo_url} alt={user.name ?? ""} className="h-9 w-9 flex-shrink-0 rounded-full object-cover" />
-              ) : (
-                <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-border/40">
-                  <IoPersonOutline size={18} className="text-light-text" />
-                </div>
-              )}
-              <div className="min-w-0 flex-1">
-                <p className="mb-0.5 text-[13px] font-bold text-text">{user?.name ?? "You"}</p>
-                {replyTo && (
-                  <div className="mb-1 flex items-center gap-1 text-[11px] text-light-text">
-                    <IoArrowUndoOutline size={11} />
-                    <span>Replying to <strong className="text-text">@{replyTo.name}</strong></span>
-                    <button onClick={() => setReplyTo(null)} className="ml-auto text-light-text hover:text-text">✕</button>
-                  </div>
-                )}
-                <textarea
-                  ref={inputRef}
-                  value={replyText}
-                  onChange={(e) => { setReplyText(e.target.value); autoGrow(e.target); }}
-                  onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSubmit(); } }}
-                  placeholder={`Reply to ${replyTo?.name ?? threadComment.userName}…`}
-                  rows={1}
-                  className="w-full resize-none overflow-hidden bg-transparent text-[13px] font-bold text-text placeholder-light-text placeholder:font-bold outline-none"
-                  style={{ minHeight: 24 }}
-                />
-                <div className="mt-2 flex justify-end">
-                  <button
-                    onClick={handleSubmit}
-                    disabled={!replyText.trim() || submitting}
-                    className="flex h-7 items-center rounded-full bg-zinc-800 px-4 text-[12px] font-bold text-white disabled:opacity-40"
-                  >
-                    {submitting ? "…" : "Reply"}
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {threadReplies.length > 0 ? (
-              <div className="divide-y divide-border/40">
-                {threadReplies.map((reply) => (
-                  <CommentItem
-                    key={reply.id}
-                    comment={reply}
-                    statusId={statusId}
-                    socket={socket}
-                    onReply={(name) => {
-                      setReplyTo({ name, commentId: threadComment.id });
-                      setTimeout(() => inputRef.current?.focus(), 50);
-                    }}
-                    onReactionUpdate={handleCommentReaction}
-                  />
-                ))}
-              </div>
-            ) : (
-              <p className="py-6 text-center text-[13px] text-light-text">No replies yet.</p>
-            )}
-          </div>
-        ) : (
           <>
             {/* ── Left column: caption/author (bottom-aligned, like stories) ── */}
             <div className="flex-shrink-0 w-[280px] flex flex-col gap-2 self-end pb-2">
@@ -1075,93 +991,176 @@ export default function PostPageClient() {
               </div>
             </div>
           </>
-        )}
       </div>{/* end left section */}
 
       {/* ── Right: permanent comments panel ── */}
       <div className="w-[400px] flex-shrink-0 border-l border-border flex flex-col overflow-hidden bg-background">
         {/* Header */}
         <div className="flex-shrink-0 flex items-center gap-2 px-4 py-3 border-b border-border">
-          <IoChatbubbleEllipsesOutline size={16} className="text-light-text" />
-          <span className="text-[13px] font-bold text-text">Comments</span>
-          <span className="text-[12px] text-light-text">({commentCount})</span>
+          {threadComment ? (
+            <>
+              <button onClick={() => { setThreadCommentId(null); setReplyTo(null); }} className="flex h-6 w-6 items-center justify-center rounded-full hover:bg-feed-bg transition-colors">
+                <IoArrowBack size={14} className="text-text" />
+              </button>
+              <span className="text-[13px] font-bold text-text">Replies</span>
+              <span className="text-[12px] text-light-text">({threadReplies.length})</span>
+            </>
+          ) : (
+            <>
+              <IoChatbubbleEllipsesOutline size={16} className="text-light-text" />
+              <span className="text-[13px] font-bold text-text">Comments</span>
+              <span className="text-[12px] text-light-text">({commentCount})</span>
+            </>
+          )}
           <span className="ml-auto flex items-center gap-1 text-[10px] text-light-text">
             <IoEyeOutline size={11} />
             {fmt(post?.viewCount ?? 0)}
           </span>
         </div>
 
-        {/* Comments list */}
-        <div className="flex-1 overflow-y-auto px-4 divide-y divide-border/40">
-          {loadingPost && (
-            <div className="flex justify-center py-8">
-              <div className="h-5 w-5 animate-spin rounded-full border-2 border-light-text/30 border-t-light-text" />
-            </div>
-          )}
-          {topLevelComments.length === 0 && !loadingPost && (
-            <div className="flex flex-col items-center gap-2 py-10 text-center">
-              <IoChatbubbleEllipsesOutline size={28} className="text-light-text/30" />
-              <p className="text-[13px] text-light-text">No comments yet. Be the first!</p>
-            </div>
-          )}
-          {topLevelComments.map((comment) => {
-            const count = comments.filter((c) => c.parentCommentId === comment.id).length;
-            return (
-              <CommentItem
-                key={comment.id}
-                comment={comment}
-                statusId={statusId}
-                socket={socket}
-                onReply={(name, id) => {
-                  setReplyTo({ name, commentId: id });
-                  setTimeout(() => inputRef.current?.focus(), 50);
-                }}
-                onReactionUpdate={handleCommentReaction}
-                replyCount={count}
-              />
-            );
-          })}
-        </div>
-
-        {/* Composer */}
-        <div className="flex-shrink-0 border-t border-border px-4 py-3">
-          {replyTo && (
-            <div className="mb-2 flex items-center gap-1 text-[11px] text-light-text">
-              <IoArrowUndoOutline size={11} />
-              <span>Replying to <strong className="text-text">@{replyTo.name}</strong></span>
-              <button onClick={() => setReplyTo(null)} className="ml-auto text-light-text hover:text-text">✕</button>
-            </div>
-          )}
-          <div className="flex items-center gap-2">
-            {user?.profile_photo_url ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={user.profile_photo_url} alt="" className="h-7 w-7 flex-shrink-0 rounded-full object-cover" />
-            ) : (
-              <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-border/40">
-                <IoPersonOutline size={13} className="text-light-text" />
+        {threadComment ? (
+          <>
+            {/* Thread view inside sidebar */}
+            <div className="flex-1 overflow-y-auto px-4">
+              <div className="rounded-2xl bg-feed-bg px-3 mt-2">
+                <CommentItem
+                  comment={threadComment}
+                  statusId={statusId}
+                  socket={socket}
+                  onReply={() => {
+                    setReplyTo({ name: threadComment.userName, commentId: threadComment.id });
+                    setTimeout(() => inputRef.current?.focus(), 50);
+                  }}
+                  onReactionUpdate={handleCommentReaction}
+                  replyCount={threadReplies.length}
+                />
               </div>
-            )}
-            <div className="flex-1 min-w-0 rounded-full bg-feed-bg border border-border px-3 py-1.5">
-              <textarea
-                ref={inputRef}
-                value={replyText}
-                onChange={(e) => { setReplyText(e.target.value); autoGrow(e.target); }}
-                onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSubmit(); } }}
-                placeholder={replyTo ? `Reply to ${replyTo.name}…` : "Write a comment…"}
-                rows={1}
-                className="w-full resize-none overflow-hidden bg-transparent text-[13px] font-bold text-text placeholder-light-text placeholder:font-bold outline-none"
-                style={{ minHeight: 20, maxHeight: 80 }}
-              />
+              {threadReplies.length > 0 ? (
+                <div className="divide-y divide-border/40 mt-2">
+                  {threadReplies.map((reply) => (
+                    <CommentItem
+                      key={reply.id}
+                      comment={reply}
+                      statusId={statusId}
+                      socket={socket}
+                      onReply={(name) => {
+                        setReplyTo({ name, commentId: threadComment.id });
+                        setTimeout(() => inputRef.current?.focus(), 50);
+                      }}
+                      onReactionUpdate={handleCommentReaction}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <p className="py-6 text-center text-[13px] text-light-text">No replies yet.</p>
+              )}
             </div>
-            <button
-              onClick={handleSubmit}
-              disabled={!replyText.trim() || submitting}
-              className="flex-shrink-0 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-black disabled:opacity-40"
-            >
-              <IoSend size={14} />
-            </button>
-          </div>
-        </div>
+
+            {/* Thread composer */}
+            <div className="flex-shrink-0 border-t border-border px-4 py-3">
+              {replyTo && (
+                <div className="mb-2 flex items-center gap-1 text-[11px] text-light-text">
+                  <IoArrowUndoOutline size={11} />
+                  <span>Replying to <strong className="text-text">@{replyTo.name}</strong></span>
+                  <button onClick={() => setReplyTo(null)} className="ml-auto text-light-text hover:text-text">✕</button>
+                </div>
+              )}
+              <div className="flex items-center gap-2">
+                {user?.profile_photo_url ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={user.profile_photo_url} alt="" className="h-7 w-7 flex-shrink-0 rounded-full object-cover" />
+                ) : (
+                  <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-border/40">
+                    <IoPersonOutline size={13} className="text-light-text" />
+                  </div>
+                )}
+                <div className="flex-1 min-w-0 rounded-full bg-feed-bg border border-border px-3 py-1.5">
+                  <textarea
+                    ref={inputRef}
+                    value={replyText}
+                    onChange={(e) => { setReplyText(e.target.value); autoGrow(e.target); }}
+                    onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSubmit(); } }}
+                    placeholder={`Reply to ${replyTo?.name ?? threadComment.userName}…`}
+                    rows={1}
+                    className="w-full resize-none overflow-hidden bg-transparent text-[13px] font-bold text-text placeholder-light-text placeholder:font-bold outline-none"
+                    style={{ minHeight: 20, maxHeight: 80 }}
+                  />
+                </div>
+                <button
+                  onClick={handleSubmit}
+                  disabled={!replyText.trim() || submitting}
+                  className="flex-shrink-0 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-black disabled:opacity-40"
+                >
+                  <IoSend size={14} />
+                </button>
+              </div>
+            </div>
+          </>
+        ) : (
+          <>
+            {/* Comments list */}
+            <div className="flex-1 overflow-y-auto px-4 divide-y divide-border/40">
+              {loadingPost && (
+                <div className="flex justify-center py-8">
+                  <div className="h-5 w-5 animate-spin rounded-full border-2 border-light-text/30 border-t-light-text" />
+                </div>
+              )}
+              {topLevelComments.length === 0 && !loadingPost && (
+                <div className="flex flex-col items-center gap-2 py-10 text-center">
+                  <IoChatbubbleEllipsesOutline size={28} className="text-light-text/30" />
+                  <p className="text-[13px] text-light-text">No comments yet. Be the first!</p>
+                </div>
+              )}
+              {topLevelComments.map((comment) => {
+                const count = comments.filter((c) => c.parentCommentId === comment.id).length;
+                return (
+                  <CommentItem
+                    key={comment.id}
+                    comment={comment}
+                    statusId={statusId}
+                    socket={socket}
+                    onReply={(name, id) => startReply(name, id)}
+                    onReactionUpdate={handleCommentReaction}
+                    replyCount={count}
+                  />
+                );
+              })}
+            </div>
+
+            {/* Composer */}
+            <div className="flex-shrink-0 border-t border-border px-4 py-3">
+              <div className="flex items-center gap-2">
+                {user?.profile_photo_url ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={user.profile_photo_url} alt="" className="h-7 w-7 flex-shrink-0 rounded-full object-cover" />
+                ) : (
+                  <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-border/40">
+                    <IoPersonOutline size={13} className="text-light-text" />
+                  </div>
+                )}
+                <div className="flex-1 min-w-0 rounded-full bg-feed-bg border border-border px-3 py-1.5">
+                  <textarea
+                    ref={inputRef}
+                    value={replyText}
+                    onChange={(e) => { setReplyText(e.target.value); autoGrow(e.target); }}
+                    onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSubmit(); } }}
+                    placeholder="Write a comment…"
+                    rows={1}
+                    className="w-full resize-none overflow-hidden bg-transparent text-[13px] font-bold text-text placeholder-light-text placeholder:font-bold outline-none"
+                    style={{ minHeight: 20, maxHeight: 80 }}
+                  />
+                </div>
+                <button
+                  onClick={handleSubmit}
+                  disabled={!replyText.trim() || submitting}
+                  className="flex-shrink-0 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-black disabled:opacity-40"
+                >
+                  <IoSend size={14} />
+                </button>
+              </div>
+            </div>
+          </>
+        )}
       </div>
 
       {/* ── Full-screen image lightbox ── */}
