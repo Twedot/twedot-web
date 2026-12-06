@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { IoPlay, IoPause, IoVolumeMute, IoVolumeHigh, IoExpand } from "react-icons/io5";
 
 let globalMuted = false;
-let mutedByAutoplay = false;
 
 export default function VideoPlayer({
   src,
@@ -47,8 +46,7 @@ export default function VideoPlayer({
     return () => observer.disconnect();
   }, []);
 
-  // Auto-play — always start muted (browsers block unmuted autoplay outside
-  // user gestures). If user previously unmuted, flag so first tap unmutes.
+  // Auto-play muted (browser requirement), then try unmuting if user wants sound
   useEffect(() => {
     if (!autoPlay) return;
     document.querySelectorAll<HTMLVideoElement>("video").forEach((v) => {
@@ -56,11 +54,14 @@ export default function VideoPlayer({
     });
     const el = videoRef.current;
     if (!el) return;
-    const userWantsSound = !globalMuted;
     el.muted = true;
     setIsMuted(true);
-    if (userWantsSound) mutedByAutoplay = true;
-    el.play().then(() => setIsPlaying(true)).catch(() => {});
+    el.play().then(() => {
+      setIsPlaying(true);
+      if (!globalMuted) {
+        try { el.muted = false; setIsMuted(false); } catch {}
+      }
+    }).catch(() => {});
   }, [autoPlay]);
 
   function revealControls() {
@@ -78,14 +79,6 @@ export default function VideoPlayer({
   function handleVideoClick() {
     const el = videoRef.current;
     if (!el) return;
-    if (!el.paused && mutedByAutoplay) {
-      el.muted = false;
-      globalMuted = false;
-      mutedByAutoplay = false;
-      setIsMuted(false);
-      revealControls();
-      return;
-    }
     if (el.paused) {
       document.querySelectorAll<HTMLVideoElement>("video").forEach((v) => {
         if (v !== el && !v.paused) v.pause();
@@ -101,7 +94,6 @@ export default function VideoPlayer({
     if (!el) return;
     el.muted = !el.muted;
     globalMuted = el.muted;
-    mutedByAutoplay = false;
     setIsMuted(el.muted);
   }
 
@@ -210,15 +202,13 @@ export default function VideoPlayer({
         </div>
       </div>
 
-      {/* Mobile: mute button when playing */}
-      {isPlaying && (
-        <button
-          onClick={toggleMute}
-          className="sm:hidden absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white"
-        >
-          {isMuted ? <IoVolumeMute size={16} /> : <IoVolumeHigh size={16} />}
-        </button>
-      )}
+      {/* Mobile: mute toggle — always visible, prominent */}
+      <button
+        onClick={toggleMute}
+        className="sm:hidden absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-black text-white"
+      >
+        {isMuted ? <IoVolumeMute size={20} /> : <IoVolumeHigh size={20} />}
+      </button>
     </div>
   );
 }
