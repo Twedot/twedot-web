@@ -476,10 +476,6 @@ export default function TopBar() {
             <IoAddCircleOutline size={18} />
             New Story
           </button>
-          {/* Mobile: icon-only create button */}
-          <button onClick={() => router.push("/create-post")} className="sm:hidden flex h-9 w-9 items-center justify-center rounded-full text-light-text hover:bg-feed-bg">
-            <IoAddCircleOutline size={22} />
-          </button>
           {user ? (
             <>
               <ChatDropdown />

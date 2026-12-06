@@ -109,28 +109,17 @@ export default function MobileBottomNav() {
     <nav className={`fixed bottom-0 left-0 right-0 z-30 flex h-14 items-center justify-around border-t border-border bg-background md:hidden transition-transform duration-300 ${navHidden ? "translate-y-full" : "translate-y-0"}`}>
       {left.map(renderItem)}
 
-      {/* Create post — floating above nav */}
+      {/* Create post — resting on nav with curved cutout */}
       <div className="relative flex flex-1 items-center justify-center">
+        {/* Curved cutout background */}
+        <div className="absolute -top-[14px] h-[28px] w-[62px] rounded-t-full bg-background" />
         <Link
           href="/create-post"
-          className="absolute -top-5 flex h-[48px] w-[48px] items-center justify-center rounded-full bg-[#6B4EFF] shadow-lg shadow-[#6B4EFF]/40"
+          className="relative -mt-3 flex h-[44px] w-[44px] items-center justify-center rounded-full bg-[#6B4EFF]"
         >
-          <span className="relative h-[22px] w-[22px]">
-            {/* T */}
-            <svg
-              viewBox="0 0 22 22"
-              className={`absolute inset-0 h-full w-full transition-all duration-500 ${showPlus ? "opacity-0 rotate-90 scale-75" : "opacity-100 rotate-0 scale-100"}`}
-            >
-              <text x="50%" y="50%" dominantBaseline="central" textAnchor="middle" fill="black" fontSize="17" fontWeight="800" fontFamily="sans-serif">T</text>
-            </svg>
-            {/* + */}
-            <svg
-              viewBox="0 0 22 22"
-              className={`absolute inset-0 h-full w-full transition-all duration-500 ${showPlus ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-75"}`}
-            >
-              <line x1="11" y1="4" x2="11" y2="18" stroke="black" strokeWidth="2.5" strokeLinecap="round" />
-              <line x1="4" y1="11" x2="18" y2="11" stroke="black" strokeWidth="2.5" strokeLinecap="round" />
-            </svg>
+          <span className="relative h-[24px] w-[24px]">
+            <span className={`absolute inset-0 flex items-center justify-center text-[20px] font-extrabold text-black transition-all duration-500 ${showPlus ? "opacity-0 rotate-90 scale-75" : "opacity-100 rotate-0 scale-100"}`}>T</span>
+            <span className={`absolute inset-0 flex items-center justify-center text-[26px] font-bold text-black leading-none transition-all duration-500 ${showPlus ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-75"}`}>+</span>
           </span>
         </Link>
       </div>
