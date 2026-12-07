@@ -17,6 +17,7 @@ import {
   IoChatbubbleEllipsesOutline,
   IoEyeOutline,
   IoTrophyOutline,
+  IoCheckmarkDone,
 } from "react-icons/io5";
 import { useRouter } from "next/navigation";
 import { apiGet, apiPost, apiDelete } from "@/lib/api";
@@ -287,6 +288,12 @@ export default function InboxPage() {
     apiDelete(`/notifications/${id}`).catch(() => {});
   };
 
+  const handleMarkAllRead = () => {
+    apiPost("/notifications/read-all").catch(() => {});
+    setItems((prev) => prev.map((i) => ({ ...i, is_read: true })));
+    setUnreadAtLoad(new Set());
+  };
+
   const filtered = useMemo(() => {
     switch (filter) {
       case "likes":    return items.filter((i) => i.type === "status_liked");
@@ -305,7 +312,18 @@ export default function InboxPage() {
     <div className="flex flex-col">
       {/* Header — no border */}
       <div className="px-4 pt-6 pb-0">
-        <h1 className="text-xl font-bold text-text">Inbox</h1>
+        <div className="flex items-center justify-between">
+          <h1 className="text-xl font-bold text-text">Inbox</h1>
+          {unreadAtLoad.size > 0 && (
+            <button
+              onClick={handleMarkAllRead}
+              className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-semibold text-light-text hover:text-text transition-colors"
+            >
+              <IoCheckmarkDone size={16} />
+              Mark all read
+            </button>
+          )}
+        </div>
 
         {/* Filter pills — box style, same as mobile */}
         <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-3">
