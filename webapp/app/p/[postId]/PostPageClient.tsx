@@ -844,14 +844,25 @@ export default function PostPageClient() {
             {/* ── Media card — natural size, capped ── */}
             <div
               className="relative flex-shrink-0 overflow-hidden rounded-2xl"
-              style={{ maxHeight: maxH, maxWidth: 480 }}
-              onPointerDown={(e) => { swipeStartX.current = e.clientX; swipeStartY.current = e.clientY; }}
-              onPointerUp={(e) => {
-                const dx = e.clientX - swipeStartX.current;
-                const dy = e.clientY - swipeStartY.current;
-                if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) {
+              style={{ maxHeight: maxH, maxWidth: 480, touchAction: groupItems.length > 1 ? 'pan-y' : undefined }}
+              onTouchStart={(e) => { swipeStartX.current = e.touches[0].clientX; swipeStartY.current = e.touches[0].clientY; }}
+              onTouchEnd={(e) => {
+                const dx = e.changedTouches[0].clientX - swipeStartX.current;
+                const dy = e.changedTouches[0].clientY - swipeStartY.current;
+                if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40 && groupItems.length > 1) {
                   if (dx < 0 && activeGroupIdx < groupItems.length - 1) setActiveGroupIdx((i) => i + 1);
                   else if (dx > 0 && activeGroupIdx > 0) setActiveGroupIdx((i) => i - 1);
+                }
+              }}
+              onPointerDown={(e) => { if (e.pointerType !== 'touch') { swipeStartX.current = e.clientX; swipeStartY.current = e.clientY; } }}
+              onPointerUp={(e) => {
+                if (e.pointerType !== 'touch') {
+                  const dx = e.clientX - swipeStartX.current;
+                  const dy = e.clientY - swipeStartY.current;
+                  if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) {
+                    if (dx < 0 && activeGroupIdx < groupItems.length - 1) setActiveGroupIdx((i) => i + 1);
+                    else if (dx > 0 && activeGroupIdx > 0) setActiveGroupIdx((i) => i - 1);
+                  }
                 }
               }}
             >

@@ -313,7 +313,7 @@ export default function InboxPage() {
       <div className="px-4 pt-6 pb-0">
         <div className="flex items-center justify-between">
           <h1 className="text-xl font-bold text-text">Inbox</h1>
-          {unreadAtLoad.size > 0 && (
+          {items.length > 0 && (
             <button
               onClick={handleMarkAllRead}
               className="text-[13px] font-semibold text-primary hover:opacity-75 transition-opacity"
