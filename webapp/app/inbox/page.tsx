@@ -17,7 +17,6 @@ import {
   IoChatbubbleEllipsesOutline,
   IoEyeOutline,
   IoTrophyOutline,
-  IoCheckmarkDone,
 } from "react-icons/io5";
 import { useRouter } from "next/navigation";
 import { apiGet, apiPost, apiDelete } from "@/lib/api";
@@ -317,10 +316,9 @@ export default function InboxPage() {
           {unreadAtLoad.size > 0 && (
             <button
               onClick={handleMarkAllRead}
-              className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-semibold text-light-text hover:text-text transition-colors"
+              className="text-[13px] font-semibold text-primary hover:opacity-75 transition-opacity"
             >
-              <IoCheckmarkDone size={16} />
-              Mark all read
+              Mark all as read
             </button>
           )}
         </div>
