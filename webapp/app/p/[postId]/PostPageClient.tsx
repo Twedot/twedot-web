@@ -592,7 +592,19 @@ export default function PostPageClient() {
   return (
     <>
     {/* ── Mobile TikTok fullscreen view ── */}
-    <div className="sm:hidden relative h-[calc(100vh-112px)] w-full overflow-hidden bg-black p-2">
+    <div
+      className="sm:hidden relative h-[calc(100vh-112px)] w-full overflow-hidden bg-black p-2"
+      style={{ touchAction: groupItems.length > 1 ? 'pan-y' : undefined }}
+      onTouchStart={(e) => { swipeStartX.current = e.touches[0].clientX; swipeStartY.current = e.touches[0].clientY; }}
+      onTouchEnd={(e) => {
+        const dx = e.changedTouches[0].clientX - swipeStartX.current;
+        const dy = e.changedTouches[0].clientY - swipeStartY.current;
+        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40 && groupItems.length > 1) {
+          if (dx < 0 && activeGroupIdx < groupItems.length - 1) setActiveGroupIdx((i) => i + 1);
+          else if (dx > 0 && activeGroupIdx > 0) setActiveGroupIdx((i) => i - 1);
+        }
+      }}
+    >
       {/* Full-screen media */}
       {isVideo && activeItem.content && (
         <div className="absolute inset-2 rounded-2xl overflow-hidden [&_video]:!h-full [&_video]:!w-full [&_video]:!max-h-none [&_video]:!max-w-none [&_video]:!object-contain [&>div]:!h-full [&>div]:!w-full">
