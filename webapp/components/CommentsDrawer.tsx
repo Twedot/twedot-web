@@ -47,6 +47,15 @@ function autoGrow(el: HTMLTextAreaElement) {
   el.style.height = el.scrollHeight + "px";
 }
 
+function parseCommentContent(content: string): { text: string | null; gifUrl: string | null; stickerUrl: string | null } {
+  try { if (new URL(content).hostname.includes("giphy.com")) return { text: null, gifUrl: content, stickerUrl: null }; } catch { /* not a url */ }
+  const si = content.indexOf("__sticker__");
+  if (si !== -1) { const url = content.slice(si + 11).trim(); const text = content.slice(0, si).trim() || null; return { text, gifUrl: null, stickerUrl: url }; }
+  const gi = content.indexOf("__gif__");
+  if (gi !== -1) { const url = content.slice(gi + 7).trim(); const text = content.slice(0, gi).trim() || null; return { text, gifUrl: url, stickerUrl: null }; }
+  return { text: content, gifUrl: null, stickerUrl: null };
+}
+
 function CommentRow({
   comment,
   onReply,
@@ -72,7 +81,16 @@ function CommentRow({
           <RankBadge activityScore={comment.userGlobalActivityScore ?? 0} rankVisible={comment.userRankVisible !== false} plain className="" />
           <span className="text-[10px] text-light-text">{timeAgo(comment.createdAt)}</span>
         </div>
-        <p className="text-[13px] font-bold leading-[18px] text-text break-words">{comment.content}</p>
+        {(() => {
+          const { text, gifUrl, stickerUrl } = parseCommentContent(comment.content);
+          return (<>
+            {text && <p className="text-[13px] font-bold leading-[18px] text-text break-words">{text}</p>}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {stickerUrl && <img src={stickerUrl} alt="sticker" className="mt-1 h-20 w-20 object-contain" />}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {gifUrl && <img src={gifUrl} alt="gif" className="mt-1 max-h-40 max-w-[160px] rounded-lg object-contain" />}
+          </>);
+        })()}
         <button
           onClick={() => onReply(comment.userName, comment.id)}
           className="mt-1 flex items-center gap-1 text-[11px] font-bold text-light-text hover:text-text transition-colors"

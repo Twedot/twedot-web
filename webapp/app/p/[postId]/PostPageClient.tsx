@@ -127,15 +127,28 @@ function autoGrow(el: HTMLTextAreaElement) {
   el.style.height = el.scrollHeight + "px";
 }
 
-function isStickerUrl(content: string): boolean {
-  const s = content.trim();
-  if (!s || s.includes(" ") || s.includes("\n")) return false;
-  try {
-    const { pathname } = new URL(s);
-    return /\.(png|jpg|jpeg|gif|webp|avif)$/i.test(pathname);
-  } catch {
-    return false;
+const STICKER_SEP = "__sticker__";
+const GIF_SEP = "__gif__";
+
+function isGiphyUrl(s: string): boolean {
+  try { return new URL(s).hostname.includes("giphy.com"); } catch { return false; }
+}
+
+function parseCommentContent(content: string): { text: string | null; gifUrl: string | null; stickerUrl: string | null } {
+  if (isGiphyUrl(content)) return { text: null, gifUrl: content, stickerUrl: null };
+  const stickerIdx = content.indexOf(STICKER_SEP);
+  if (stickerIdx !== -1) {
+    const url = content.slice(stickerIdx + STICKER_SEP.length).trim();
+    const text = content.slice(0, stickerIdx).trim() || null;
+    return { text, gifUrl: null, stickerUrl: url };
   }
+  const gifIdx = content.indexOf(GIF_SEP);
+  if (gifIdx !== -1) {
+    const url = content.slice(gifIdx + GIF_SEP.length).trim();
+    const text = content.slice(0, gifIdx).trim() || null;
+    return { text, gifUrl: url, stickerUrl: null };
+  }
+  return { text: content, gifUrl: null, stickerUrl: null };
 }
 
 function CommentItem({
@@ -209,12 +222,18 @@ function CommentItem({
           <RankBadge activityScore={comment.userGlobalActivityScore ?? 0} rankVisible={comment.userRankVisible !== false} plain className="" />
           <span className="text-[11px] text-light-text">{timeAgo(comment.createdAt)}</span>
         </div>
-        {isStickerUrl(comment.content) ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={comment.content} alt="sticker" className="mt-1.5 h-20 w-20 object-contain" />
-        ) : (
-          <p className="mt-0.5 text-[13px] font-bold leading-[18px] text-text">{comment.content}</p>
-        )}
+        {(() => {
+          const { text, gifUrl, stickerUrl } = parseCommentContent(comment.content);
+          return (
+            <>
+              {text && <p className="mt-0.5 text-[13px] font-bold leading-[18px] text-text">{text}</p>}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {stickerUrl && <img src={stickerUrl} alt="sticker" className="mt-1.5 h-20 w-20 object-contain" />}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {gifUrl && <img src={gifUrl} alt="gif" className="mt-1.5 max-h-40 max-w-[160px] rounded-lg object-contain" />}
+            </>
+          );
+        })()}
         <div className="mt-1.5 flex items-center gap-3">
           <button onClick={() => handleReact("agree")} className={`flex items-center gap-1 text-[11px] font-bold ${myReaction === "agree" ? "text-[#6B4EFF]" : "text-light-text"}`}>
             {myReaction === "agree" ? <IoThumbsUp size={13} /> : <IoThumbsUpOutline size={13} />}
