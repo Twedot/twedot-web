@@ -1042,7 +1042,7 @@ function MobileChatView({ userId, onBack }: { userId: string; onBack: () => void
                           {replySnap && (
                             <div className={`text-[11px] px-2 py-1 mb-1 rounded-lg border-l-2 opacity-80 ${isMine ? "bg-white/10 border-white/60" : "bg-black/10 border-primary"}`}>
                               <span className="font-semibold block truncate">{replySnap.senderId === myUserId ? "You" : (replySnap as any).senderName || contact.name}</span>
-                              <span className="truncate block">{replyPreviewText(replySnap.messageType, replySnap.content)}</span>
+                              <span className="truncate block">{replyPreviewText((replySnap as any).messageType ?? (replySnap as any).type, replySnap.content)}</span>
                             </div>
                           )}
                           {msg.messageType === "voice" ? (

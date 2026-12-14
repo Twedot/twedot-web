@@ -389,7 +389,7 @@ export default function TopBar() {
       </div>
     )}
 
-    <header className="sticky top-0 z-20 border-b border-border bg-background">
+    <header className="sticky top-0 z-20 bg-background">
       {/* Nav row: logo left · search center (desktop only) · actions right */}
       <div className="flex h-12 items-center gap-2 px-4 sm:h-14 sm:px-6">
 
