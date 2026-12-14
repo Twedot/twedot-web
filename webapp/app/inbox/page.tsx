@@ -139,7 +139,7 @@ function getNotifHref(item: NotificationFeedItem): string | null {
     case "profile_viewed":
       return item.actor_id ? profileUrl(item.actor_name ?? "", item.actor_id) : "/profile";
     case "rank_upgrade":
-      return "/profile";
+      return "/rank";
     case "system_announcement":
     default:
       return null;
