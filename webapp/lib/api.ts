@@ -51,9 +51,7 @@ async function request<T>(
   if (!res.ok || !json || !json.success) {
     if (res.status === 401 && auth && typeof window !== "undefined") {
       const msg = json?.message;
-      const isLogoutSignal =
-        (typeof msg === "object" && msg !== null && (msg as any).logout) ||
-        (typeof msg === "string" && /expired|not found|not recognized/i.test(msg));
+      const isLogoutSignal = typeof msg === "object" && msg !== null && !!(msg as any).logout;
       if (isLogoutSignal) {
         AuthStorage.clear();
         useChatStore.getState().clearAll();
@@ -137,9 +135,7 @@ export async function apiUploadFile<T>(
   if (status < 200 || status >= 300 || !json || !json.success) {
     if (status === 401 && typeof window !== "undefined") {
       const msg = json?.message;
-      const isLogoutSignal =
-        (typeof msg === "object" && msg !== null && (msg as any).logout) ||
-        (typeof msg === "string" && /expired|not found|not recognized/i.test(msg));
+      const isLogoutSignal = typeof msg === "object" && msg !== null && !!(msg as any).logout;
       if (isLogoutSignal) {
         AuthStorage.clear();
         useChatStore.getState().clearAll();
