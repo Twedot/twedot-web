@@ -6,7 +6,7 @@ import { useChatStore } from "@/lib/chatStore";
 import { chatSocket, type ChatMessage, type ProductInquiryMeta } from "@/lib/chatSocket";
 import { AuthStorage } from "@/lib/authStorage";
 import { apiUploadFile, apiPost, apiGet } from "@/lib/api";
-import { IoClose, IoChevronDown, IoSend, IoHappyOutline, IoImageOutline, IoCloseCircle, IoCartOutline, IoCheckmarkCircle, IoShieldCheckmarkOutline, IoAlertCircleOutline, IoPlay, IoPause, IoPlayOutline, IoPauseOutline, IoVolumeMute, IoVolumeHigh, IoExpand, IoMicOutline, IoCloseOutline, IoCopyOutline, IoArrowUndoOutline, IoArrowRedoOutline, IoTrashOutline } from "react-icons/io5";
+import { IoClose, IoChevronDown, IoSend, IoHappyOutline, IoImageOutline, IoCloseCircle, IoCartOutline, IoCheckmarkCircle, IoShieldCheckmarkOutline, IoAlertCircleOutline, IoPlay, IoPause, IoPlayOutline, IoPauseOutline, IoVolumeMute, IoVolumeHigh, IoExpand, IoMicOutline, IoCloseOutline, IoCopyOutline, IoArrowUndoOutline, IoArrowRedoOutline, IoTrashOutline, IoEllipsisHorizontal } from "react-icons/io5";
 import RankBadge from "@/components/RankBadge";
 import dynamic from "next/dynamic";
 import ProductBuyModal from "@/components/ProductBuyModal";
@@ -723,7 +723,7 @@ export default function ChatWindow({ userId }: { userId: string }) {
                       const isProductInquiry = msg.messageType === "product_inquiry" || !!parseMeta<ProductInquiryMeta>(msg)?.productId;
                       const isLastInCluster = mi === cluster.messages.length - 1;
                       return (
-                      <div key={msg.id ?? msg.clientMessageId} className={`group/msg relative flex mb-[3px] ${isMine ? "justify-end" : "justify-start"} ${!isMine ? "pl-8" : ""}`} onContextMenu={(e) => handleMsgContext(e, msg)}>
+                      <div key={msg.id ?? msg.clientMessageId} className={`group/msg relative flex items-center mb-[3px] ${isMine ? "justify-end" : "justify-start"} ${!isMine ? "pl-8" : ""}`} onContextMenu={(e) => handleMsgContext(e, msg)}>
                         {!isMine && (
                           <div className="absolute left-0 bottom-0 w-5 h-5" style={{ position: "relative", marginLeft: -24, alignSelf: "flex-end", marginRight: 3 }}>
                             {isLastInCluster && (
@@ -852,7 +852,7 @@ export default function ChatWindow({ userId }: { userId: string }) {
                               const snap = JSON.parse(msg.replySnapshot);
                               return (
                                 <div className="mb-0.5 rounded-lg px-1.5 py-0.5 border-l-2 border-[#6B4EFF] bg-feed-bg text-[9px] leading-tight max-w-full">
-                                  <span className="font-semibold block truncate text-[#6B4EFF]">{snap.senderId === myUserId ? "You" : snap.senderName || contact?.name || "User"}</span>
+                                  <span className="font-semibold block truncate text-[#6B4EFF]">{snap.senderId === myUserId ? "You" : contact?.name ?? "User"}</span>
                                   <span className="block truncate text-light-text">{replyPreviewText(snap.messageType, snap.content)}</span>
                                 </div>
                               );
@@ -932,6 +932,12 @@ export default function ChatWindow({ userId }: { userId: string }) {
                         </div>
                         </div>
                         )}
+                        <button
+                          onClick={(e) => { e.stopPropagation(); const r = e.currentTarget.getBoundingClientRect(); setCtxMenu({ x: isMine ? r.left : r.right, y: r.top, msg }); }}
+                          className={`opacity-0 group-hover/msg:opacity-100 transition-opacity flex-shrink-0 p-1 rounded-full hover:bg-feed-bg text-light-text ${isMine ? "order-first mr-1" : "order-last ml-1"}`}
+                        >
+                          <IoEllipsisHorizontal size={13} />
+                        </button>
                       </div>
                       );
                     })}
