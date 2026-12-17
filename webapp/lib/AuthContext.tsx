@@ -43,12 +43,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const stored = AuthStorage.getProfile();
     if (stored) {
-      // Derive profileComplete from name — don't rely on the stored flag
       const profileComplete = !!(stored.name && stored.name.trim().length > 0);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setUser({ ...stored, profileComplete });
+      setIsLoading(false);
+      return;
     }
-    setIsLoading(false);
+
+    // localStorage was cleared (e.g. Safari ITP after 7 days) but the HttpOnly cookie
+    // may still be valid. Try a silent restore before showing the login screen.
+    apiGet<UserProfile>("/users/me")
+      .then((fresh) => {
+        const profileComplete = !!(fresh.name && fresh.name.trim().length > 0);
+        const profile = { ...fresh, profileComplete };
+        AuthStorage.setProfile(profile);
+        setUser(profile);
+      })
+      .catch(() => {
+        // Cookie also gone — normal logged-out state.
+      })
+      .finally(() => setIsLoading(false));
   }, []);
 
   const register = useCallback(async (phoneNumber: string, countryCode: string, email?: string) => {
