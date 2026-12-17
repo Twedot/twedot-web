@@ -693,6 +693,14 @@ export default function PostCard({ items, compact = false }: { items: StatusPost
           <button onClick={(e) => { e.stopPropagation(); notify("Share is coming soon"); }} className="flex items-center justify-center rounded-full bg-feed-bg p-[9px] text-text transition-colors active:bg-emerald-500/10 active:text-emerald-400">
             <IoShareOutline size={16} />
           </button>
+          <div className="relative ml-auto sm:hidden" onClick={e => e.stopPropagation()}>
+            <button
+              onClick={() => setMenuOpen(o => !o)}
+              className="flex items-center justify-center rounded-full bg-feed-bg p-[9px] text-text transition-colors active:bg-feed-bg"
+            >
+              <IoEllipsisHorizontal size={16} />
+            </button>
+          </div>
         </footer>
       )}
     </article>
