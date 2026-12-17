@@ -484,6 +484,8 @@ function MobileShortsCard({ items, onComment, onPrev, onNext, hasPrev, hasNext }
   const { isBookmarked, toggle: toggleBookmark } = useBookmark(head.id);
   const [captionExpanded, setCaptionExpanded] = useState(false);
   const [buyLoading, setBuyLoading] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   const isOwnPost = user?.id === head.userId;
   const swipeStartX = useRef(0);
@@ -531,6 +533,16 @@ function MobileShortsCard({ items, onComment, onPrev, onNext, hasPrev, hasNext }
     } catch { setIsFollowing(was); }
     finally { followLoadingRef.current = false; }
   };
+
+  async function handleNotInterested() { setMenuOpen(false); try { await apiPost(`/status/${head.id}/hide`, {}); feedStateStore.removePost(head.id); } catch {} }
+  async function handleMoreLikeThis() { setMenuOpen(false); try { await apiPost(`/status/${head.id}/more-like-this`, {}); } catch {} notify("Got it — we'll show you more like this"); }
+  async function handleMute() { setMenuOpen(false); try { await apiPost(`/users/mute/${head.userId}`, {}); notify(`@${head.userName} muted`); } catch { notify("Could not mute"); } }
+  async function handleBlock() { setMenuOpen(false); try { await apiPost(`/users/block/${head.userId}`, {}); notify(`@${head.userName} blocked`); } catch { notify("Could not block"); } }
+  async function handleReport() { setMenuOpen(false); try { await apiPost(`/status/${head.id}/report`, { reason: "inappropriate" }); notify("Post reported"); } catch { notify("Post reported"); } }
+  async function handleDelete() { setMenuOpen(false); try { await apiDelete(`/status/${head.id}`); feedStateStore.removePost(head.id); notify("Post deleted"); } catch { notify("Could not delete"); } }
+  async function handlePin() { setMenuOpen(false); try { await apiPost(`/status/${head.id}/pin`, {}); notify("Post pinned"); } catch { notify("Could not pin"); } }
+  function handleCopyLink() { setMenuOpen(false); navigator.clipboard?.writeText(window.location.origin + postUrl(head.id)).catch(() => {}); notify("Link copied"); }
+  function handleViewActivity() { setMenuOpen(false); router.push(postUrl(head.id)); }
 
   return (
     <div
@@ -664,6 +676,73 @@ function MobileShortsCard({ items, onComment, onPrev, onNext, hasPrev, hasNext }
         >
           <IoShareOutline size={18} />
         </button>
+        {/* More menu */}
+        <div className="relative">
+          <button onClick={() => setMenuOpen(o => !o)} className="flex h-8 w-8 items-center justify-center rounded-full bg-feed-bg backdrop-blur-sm text-text transition-colors active:bg-foreground/20">
+            <IoEllipsisHorizontal size={18} />
+          </button>
+          {menuOpen && (
+            <>
+              <div className="fixed inset-0 z-10" onClick={() => { setMenuOpen(false); setConfirmDelete(false); }} />
+              <div className="fixed z-20 w-[240px] max-h-[60vh] overflow-y-auto rounded-2xl border border-border bg-feed-bg shadow-2xl" style={{ bottom: 80, right: 60 }}>
+                {isOwnPost ? (
+                  <>
+                    <button onClick={() => { setMenuOpen(false); router.push(`/boost/${head.id}`); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
+                      <IoRocketOutline size={16} className="text-[#6B4EFF] flex-shrink-0" /><span className="truncate">Boost Post</span>
+                    </button>
+                    <button onClick={handlePin} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
+                      <IoPinOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">Pin to your profile</span>
+                    </button>
+                    <button onClick={handleViewActivity} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
+                      <IoStatsChartOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">View post activity</span>
+                    </button>
+                    {!confirmDelete ? (
+                      <button onClick={() => setConfirmDelete(true)} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-red-400 hover:bg-foreground/10">
+                        <IoTrashOutline size={16} className="flex-shrink-0" />Delete post
+                      </button>
+                    ) : (
+                      <div className="border-t border-border px-4 py-3">
+                        <p className="mb-2.5 text-[12px] text-light-text">Delete this post?</p>
+                        <div className="flex gap-2">
+                          <button onClick={handleDelete} className="flex-1 rounded-lg bg-red-500 py-1.5 text-[12px] font-bold text-white">Delete</button>
+                          <button onClick={() => setConfirmDelete(false)} className="flex-1 rounded-lg bg-foreground/10 py-1.5 text-[12px] font-bold text-text">Cancel</button>
+                        </div>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <button onClick={handleNotInterested} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
+                      <IoThumbsDownOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">Not interested</span>
+                    </button>
+                    <button onClick={handleMoreLikeThis} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
+                      <IoThumbsUpOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">More like this</span>
+                    </button>
+                    <button onClick={() => { handleToggleFollow(); setMenuOpen(false); }} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
+                      {isFollowing ? <IoPersonRemoveOutline size={16} className="text-light-text flex-shrink-0" /> : <IoPersonAddOutline size={16} className="text-light-text flex-shrink-0" />}
+                      <span className="truncate">{isFollowing ? `Unfollow @${head.userName}` : `Follow @${head.userName}`}</span>
+                    </button>
+                    <button onClick={() => { setMenuOpen(false); useChatStore.getState().openChat({ userId: head.userId, name: head.userName, photo: head.userPhoto ?? null, occupation: head.userOccupation ?? null }); }} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
+                      <IoChatbubbleEllipsesOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">Message @{head.userName}</span>
+                    </button>
+                    <button onClick={handleMute} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
+                      <IoVolumeMuteOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">Mute @{head.userName}</span>
+                    </button>
+                    <button onClick={handleBlock} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
+                      <IoBanOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">Block @{head.userName}</span>
+                    </button>
+                    <button onClick={handleReport} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-red-400 hover:bg-foreground/10">
+                      <IoFlagOutline size={16} className="flex-shrink-0" /><span className="truncate">Report post</span>
+                    </button>
+                  </>
+                )}
+                <button onClick={handleCopyLink} className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-[13px] font-bold text-text hover:bg-foreground/10">
+                  <IoShareOutline size={16} className="text-light-text flex-shrink-0" /><span className="truncate">Copy link</span>
+                </button>
+              </div>
+            </>
+          )}
+        </div>
         {/* Nav arrows */}
         <div className="flex flex-col items-center gap-1.5 mt-2">
           <button onClick={onPrev} disabled={!hasPrev} className="flex h-9 w-9 items-center justify-center rounded-full bg-foreground/10 text-foreground disabled:opacity-30">
