@@ -223,8 +223,8 @@ function ShortsCard({ items, onComment, onPrev, onNext, hasPrev, hasNext }: {
 
   return (
     <div className="flex h-[calc(100vh-56px)] w-full items-center justify-center gap-5 pb-5 pt-5">
-      {/* ── Left column: caption / author / follow (bottom-aligned) ── */}
-      <div className="flex-shrink-0 w-[300px] flex flex-col gap-2 self-end pb-2">
+      {/* ── Left column: caption / author / follow (bottom-aligned, hidden on medium screens) ── */}
+      <div className="hidden lg:flex flex-shrink-0 w-[300px] flex-col gap-2 self-end pb-2">
         {/* Search suggestion */}
         {head.caption && (
           <button
@@ -337,6 +337,30 @@ function ShortsCard({ items, onComment, onPrev, onNext, hasPrev, hasNext }: {
             </div>
           </>
         )}
+        {/* Author overlay — medium screens (640-1023px) where left column is hidden */}
+        <div className="lg:hidden absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent pt-8 pb-3 px-3 rounded-b-2xl z-10 pointer-events-none">
+          <div className="flex items-center gap-2 pointer-events-auto">
+            <button onClick={() => router.push(profileUrl(head.userName, head.userId))} className="flex-shrink-0">
+              {head.userPhoto ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={head.userPhoto} alt={head.userName} className="h-7 w-7 rounded-full object-cover" />
+              ) : (
+                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20">
+                  <IoPersonOutline size={12} className="text-white" />
+                </div>
+              )}
+            </button>
+            <span className="text-[13px] font-bold text-white truncate">{head.userName}</span>
+            {!isOwnPost && (
+              <button onClick={handleToggleFollow} className="flex-shrink-0 rounded-full px-3 py-1 text-[11px] font-bold border border-white/40 text-white hover:bg-white/10">
+                {isFollowing ? "Following" : "Follow"}
+              </button>
+            )}
+          </div>
+          {active.caption && active.type !== "text" && (
+            <p className="mt-1 text-[12px] text-white/80 line-clamp-2">{active.caption}</p>
+          )}
+        </div>
       </div>
 
       {/* ── Action rail + nav arrows (z-50 to stay above comment drawer backdrop) ── */}
