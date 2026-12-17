@@ -10,7 +10,7 @@ import {
 } from "react";
 import { apiGet, apiPatch, apiPost } from "./api";
 import { AuthStorage } from "./authStorage";
-import { getDeviceId } from "./deviceId";
+import { getOrCreateDeviceId } from "./deviceId";
 import { useChatStore } from "./chatStore";
 import type { UserProfile, VerifyOtpResult } from "./types";
 
@@ -83,7 +83,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const verifyOtp = useCallback(async (phoneNumber: string, otp: string) => {
     const result = await apiPost<VerifyOtpResult>(
       "/users/auth/verify-otp",
-      { phone_number: phoneNumber, otp, device_id: getDeviceId() },
+      { phone_number: phoneNumber, otp, device_id: getOrCreateDeviceId() },
       { auth: false }
     );
     const profile = { ...result.user, profileComplete: result.profileComplete };

@@ -25,9 +25,15 @@ async function request<T>(
 ): Promise<T> {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
-    "x-device-id": getDeviceId(),
     "x-platform": "web",
   };
+
+  // Only send x-device-id when we have a stable stored ID.
+  // If nothing is stored (localStorage + cookie both empty), omit the header
+  // so the backend falls back to its own HttpOnly device_id cookie, which is
+  // more stable than a freshly-generated ID the backend has never seen.
+  const deviceId = getDeviceId();
+  if (deviceId) headers["x-device-id"] = deviceId;
 
   if (auth) {
     const token = AuthStorage.getToken();
@@ -82,9 +88,10 @@ export async function apiUploadFile<T>(
   onProgress?: (percent: number) => void,
 ): Promise<T> {
   const headers: Record<string, string> = {
-    "x-device-id": getDeviceId(),
     "x-platform": "web",
   };
+  const deviceId = getDeviceId();
+  if (deviceId) headers["x-device-id"] = deviceId;
   const token = AuthStorage.getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
 

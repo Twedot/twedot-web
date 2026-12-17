@@ -124,7 +124,8 @@ class ChatSocket {
 
     this.intentionalClose = false;
     this.loadPendingQueue();
-    const url = `${CHAT_WS_URL}?token=${encodeURIComponent(token)}&deviceId=${encodeURIComponent(getDeviceId())}`;
+    const did = getDeviceId();
+    const url = `${CHAT_WS_URL}?token=${encodeURIComponent(token)}${did ? `&deviceId=${encodeURIComponent(did)}` : ""}`;
 
     if (!this.visibilityBound) {
       this.visibilityBound = true;

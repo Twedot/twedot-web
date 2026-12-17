@@ -63,10 +63,9 @@ export default function ChatProvider() {
 
     // Fetch pending message requests so they show on web even if mobile acked the
     // offline queue first.
-    const reqHeaders: Record<string, string> = {
-      "x-device-id": getDeviceId(),
-      "x-platform": "web",
-    };
+    const reqHeaders: Record<string, string> = { "x-platform": "web" };
+    const did = getDeviceId();
+    if (did) reqHeaders["x-device-id"] = did;
     if (token) reqHeaders.Authorization = `Bearer ${token}`;
     fetch("/twedot-api/api/v1/messages/requests", { credentials: "include", headers: reqHeaders })
       .then((r) => r.ok ? r.json() : null)
