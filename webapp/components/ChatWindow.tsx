@@ -850,9 +850,12 @@ export default function ChatWindow({ userId }: { userId: string }) {
                           {msg.replySnapshot && (() => {
                             try {
                               const snap = JSON.parse(msg.replySnapshot);
+                              const repliedMsg = messages.find(m => m.id === msg.replyToId);
+                              const resolvedSenderId = repliedMsg?.senderId ?? snap.senderId;
+                              const senderLabel = String(resolvedSenderId) === String(myUserId) ? "You" : contact?.name ?? "User";
                               return (
                                 <div className="mb-0.5 rounded-lg px-1.5 py-0.5 border-l-2 border-[#6B4EFF] bg-feed-bg text-[9px] leading-tight max-w-full">
-                                  <span className="font-semibold block truncate text-[#6B4EFF]">{snap.senderId === myUserId ? "You" : contact?.name ?? "User"}</span>
+                                  <span className="font-semibold block truncate text-[#6B4EFF]">{senderLabel}</span>
                                   <span className="block truncate text-light-text">{replyPreviewText(snap.messageType, snap.content)}</span>
                                 </div>
                               );
