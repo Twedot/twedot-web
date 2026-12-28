@@ -230,11 +230,21 @@ export class LiveStreamService {
   async publishCameraTrack(track: MediaStreamTrack) {
     if (!this._room) return;
     const lk = await getLK();
+    // Capture this BEFORE publishing — wrapping a raw MediaStreamTrack into LiveKit's
+    // internal LocalVideoTrack resets `track.enabled` back to true as a side effect
+    // (its own muted state starts out false for a freshly-wrapped track, and it force-
+    // syncs `enabled` to match that), so if the host toggled the camera off during
+    // setup, publishTrack() silently re-enables it. Checking `track.enabled` AFTER
+    // publishing would already see that overwritten value, not the original intent.
+    const wasDisabled = !track.enabled;
     await this._room.localParticipant.publishTrack(track, {
       source: lk.Track.Source.Camera,
       simulcast: true,
       videoEncoding: { maxBitrate: 1_500_000, maxFramerate: 30 },
     });
+    // Now force a real unmuted→muted transition so the mute signal actually goes out
+    // to viewers — publishTrack() itself never notifies them of the pre-publish state.
+    if (wasDisabled) await this.setCameraEnabled(false);
   }
 
   async unpublishCamera() {
@@ -243,9 +253,21 @@ export class LiveStreamService {
     if (pub?.track) await this._room.localParticipant.unpublishTrack(pub.track.mediaStreamTrack);
   }
 
+  // Mutes/unmutes the already-published camera track directly, rather than going
+  // through LiveKit's own setCameraEnabled() lifecycle API. That API expects to have
+  // created the track itself and keeps its own "camera enabled" cache; since this
+  // service publishes the camera via a raw publishTrack() call instead (see
+  // publishCameraTrack above), that cache starts out of sync with reality — the very
+  // first setCameraEnabled(false) call after going live was a no-op because the cache
+  // already read "off", and only the next toggle actually took effect. Muting the
+  // publication's track directly has no such cache to desync, and still sends the
+  // mute/unmute signal viewers need to see the camera go off.
   async setCameraEnabled(on: boolean) {
-    if (!this._room) return;
-    await this._room.localParticipant.setCameraEnabled(on);
+    if (!this._room || !lkModule) return;
+    const pub = this._room.localParticipant.getTrackPublication(lkModule.Track.Source.Camera);
+    if (!pub?.track) return;
+    if (on) await pub.track.unmute();
+    else await pub.track.mute();
   }
 
   async publishMicTrack(track: MediaStreamTrack) {
