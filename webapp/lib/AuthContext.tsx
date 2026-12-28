@@ -10,7 +10,7 @@ import {
 } from "react";
 import { apiGet, apiPatch, apiPost } from "./api";
 import { AuthStorage } from "./authStorage";
-import { getOrCreateDeviceId } from "./deviceId";
+import { getDeviceId, getOrCreateDeviceId } from "./deviceId";
 import { useChatStore } from "./chatStore";
 import type { UserProfile, VerifyOtpResult } from "./types";
 
