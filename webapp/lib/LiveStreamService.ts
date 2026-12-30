@@ -273,15 +273,27 @@ export class LiveStreamService {
   async publishMicTrack(track: MediaStreamTrack) {
     if (!this._room) return;
     const lk = await getLK();
+    // Same publishTrack() side effect as the camera track above: wrapping this raw
+    // MediaStreamTrack resets `track.enabled` back to true, so capture the pre-publish
+    // state first or a mic muted before going live won't actually notify viewers.
+    const wasDisabled = !track.enabled;
     await this._room.localParticipant.publishTrack(track, {
       source: lk.Track.Source.Microphone,
       audioPreset: lk.AudioPresets.musicStereo,
     });
+    if (wasDisabled) await this.setMicEnabled(false);
   }
 
+  // Mutes/unmutes the already-published mic track directly instead of going through
+  // LiveKit's own setMicrophoneEnabled() — same reasoning as setCameraEnabled above:
+  // that API's own "mic enabled" cache starts out of sync since the mic is published
+  // via a raw publishTrack() call, so the first toggle after going live was a no-op.
   async setMicEnabled(on: boolean) {
-    if (!this._room) return;
-    await this._room.localParticipant.setMicrophoneEnabled(on);
+    if (!this._room || !lkModule) return;
+    const pub = this._room.localParticipant.getTrackPublication(lkModule.Track.Source.Microphone);
+    if (!pub?.track) return;
+    if (on) await pub.track.unmute();
+    else await pub.track.mute();
   }
 
   // ── Screen share ────────────────────────────────────
