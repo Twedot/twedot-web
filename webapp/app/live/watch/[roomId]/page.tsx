@@ -16,12 +16,24 @@ import { LiveStreamService, ChatMessage } from "@/lib/LiveStreamService";
 
 const STREAM_WS_URL = "wss://prodapi.twedot.com/stream-api/ws";
 
+function timeAgo(ts: number): string {
+  const s = Math.floor((Date.now() - ts) / 1000);
+  if (s < 10) return "just now";
+  if (s < 60) return `${s}s ago`;
+  const m = Math.floor(s / 60);
+  if (m < 60) return `${m}m ago`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return `${h}h ago`;
+  return `${Math.floor(h / 24)}d ago`;
+}
+
 export default function WatchPage() {
   const { roomId } = useParams<{ roomId: string }>();
   const router = useRouter();
   const { user, isAuthenticated, isLoading } = useAuth();
 
   const [phase, setPhase] = useState<"loading" | "live" | "ended" | "error">("loading");
+  const [hostId, setHostId] = useState("");
   const [hostName, setHostName] = useState("");
   const [hostPhoto, setHostPhoto] = useState("");
   const [title, setTitle] = useState("");
@@ -36,6 +48,13 @@ export default function WatchPage() {
   const [floatingHearts, setFloatingHearts] = useState<{ id: number; x: number; y: number }[]>([]);
   const heartIdRef = useRef(0);
   const lastClickRef = useRef(0);
+  // Forces a re-render every few seconds so "2s ago" style labels below keep advancing
+  // even when no new message arrives to trigger one on its own.
+  const [, forceTick] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => forceTick((t) => t + 1), 5000);
+    return () => clearInterval(id);
+  }, []);
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const mainAreaRef = useRef<HTMLDivElement>(null);
@@ -60,6 +79,7 @@ export default function WatchPage() {
     svc.on({
       onJoined: async (info) => {
         if (cancelled) return;
+        setHostId(info.hostId);
         setHostName(info.hostName);
         setHostPhoto(info.hostPhoto);
         setHostPlatform(info.hostPlatform);
@@ -194,8 +214,9 @@ export default function WatchPage() {
       onChat: (msg) => { setChatMessages((prev) => [...prev.slice(-200), msg]); setCommentCount(c => c + 1); },
       onLike: (count) => setLikeCount(count),
       onViewerCount: (c) => setViewerCount(c),
-      onViewerJoined: (_uid, name) => {
-        setChatMessages((prev) => [...prev.slice(-200), { userId: "", user: "", color: "#888", text: `${name} joined` }]);
+      onViewerJoined: (uid, name) => {
+        const text = uid && uid === user?.id ? "You joined" : `${name} joined`;
+        setChatMessages((prev) => [...prev.slice(-200), { userId: "", user: "", color: "#888", text, timestamp: Date.now() }]);
       },
       onStreamEnded: () => setPhase("ended"),
       onError: () => setPhase("error"),
@@ -218,6 +239,7 @@ export default function WatchPage() {
     (m: ChatMessage) => (m.userId && m.userId === user?.id ? "You" : m.user),
     [user?.id]
   );
+  const isHostMsg = useCallback((m: ChatMessage) => !!m.userId && m.userId === hostId, [hostId]);
 
   const sendChat = useCallback(() => {
     if (!isAuthenticated) { router.push("/login"); return; }
@@ -397,16 +419,22 @@ export default function WatchPage() {
                     <div className="flex items-start gap-1.5">
                       {m.photo ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={m.photo} alt="" className="mt-0.5 h-5 w-5 flex-shrink-0 rounded-full object-cover" />
+                        <img src={m.photo} alt="" className="h-5 w-5 flex-shrink-0 self-start rounded-full object-cover" />
                       ) : (
-                        <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-white/20">
+                        <div className="flex h-5 w-5 flex-shrink-0 self-start items-center justify-center rounded-full bg-white/20">
                           <IoPersonOutline size={10} className="text-white/60" />
                         </div>
                       )}
-                      <p className="text-[12px] leading-[17px] text-shadow-sm">
-                        <span className="font-bold text-white">{displayName(m)}</span>{" "}
-                        <span className="text-white/90">{m.text}</span>
-                      </p>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[12px] font-bold text-white text-shadow-sm">{displayName(m)}</span>
+                          {isHostMsg(m) && (
+                            <span className="rounded bg-[#6B4EFF]/30 px-1 py-0.5 text-[9px] font-black uppercase tracking-wide text-[#c4b5fd]">HOST</span>
+                          )}
+                          <span className="text-[10px] text-white/50">{timeAgo(m.timestamp)}</span>
+                        </div>
+                        <p className="text-[12px] leading-[17px] text-white/90 text-shadow-sm">{m.text}</p>
+                      </div>
                     </div>
                   ) : (
                     <p className="pl-6.5 text-[11px] text-white/50">{m.text}</p>
@@ -449,16 +477,22 @@ export default function WatchPage() {
                   <div className="flex items-start gap-2">
                     {m.photo ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={m.photo} alt="" className="mt-0.5 h-5 w-5 flex-shrink-0 rounded-full object-cover" />
+                      <img src={m.photo} alt="" className="h-5 w-5 flex-shrink-0 self-start rounded-full object-cover" />
                     ) : (
-                      <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-white/20">
+                      <div className="flex h-5 w-5 flex-shrink-0 self-start items-center justify-center rounded-full bg-white/20">
                         <IoPersonOutline size={10} className="text-white/60" />
                       </div>
                     )}
-                    <p className="text-[12px] leading-[17px]">
-                      <span className="font-bold" style={{ color: m.color }}>{displayName(m)}</span>{" "}
-                      <span className="text-white/80">{m.text}</span>
-                    </p>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-[12px] font-bold" style={{ color: m.color }}>{displayName(m)}</span>
+                        {isHostMsg(m) && (
+                          <span className="rounded bg-[#6B4EFF]/30 px-1 py-0.5 text-[9px] font-black uppercase tracking-wide text-[#c4b5fd]">HOST</span>
+                        )}
+                        <span className="text-[10px] text-white/40">{timeAgo(m.timestamp)}</span>
+                      </div>
+                      <p className="text-[12px] leading-[17px] text-white/80">{m.text}</p>
+                    </div>
                   </div>
                 ) : (
                   <p className="pl-7 text-[11px] text-white/40">{m.text}</p>

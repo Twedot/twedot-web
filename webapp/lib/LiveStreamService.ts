@@ -19,6 +19,7 @@ export interface ChatMessage {
   color: string;
   text: string;
   photo?: string;
+  timestamp: number; // ms epoch
 }
 
 export interface JoinedInfo {
@@ -172,6 +173,7 @@ export class LiveStreamService {
           color: "#" + ((msg.userId as string) ?? "").slice(-6).replace(/[^0-9a-f]/gi, "a"),
           text: msg.text as string,
           photo: (msg.userPhoto as string) || undefined,
+          timestamp: Number(msg.timestamp) || Date.now(),
         });
         break;
 
