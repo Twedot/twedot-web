@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useCallback, useState } from "react";
 import { IoEyeOutline, IoHeartOutline, IoChatbubbleOutline } from "react-icons/io5";
 import LiveStreamPlayer from "./LiveStreamPlayer";
@@ -71,46 +72,17 @@ function elapsedStr(startedAt: number) {
 }
 
 
-/* ── Full-screen iframe viewer modal (for paid streams or "open full") ── */
-function LiveViewer({ stream, onClose }: { stream: LiveStream; onClose: () => void }) {
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, [onClose]);
-
-  return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-black">
-      <div className="flex items-center gap-3 bg-black px-4 py-3">
-        <span className="flex items-center gap-1.5 rounded bg-red-500 px-2 py-1 text-[11px] font-black uppercase tracking-wide text-white">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
-          LIVE
-        </span>
-        <span className="flex-1 truncate text-[15px] font-bold text-white">{stream.hostName}</span>
-        <a
-          href={`/live/watch/${stream.roomId}`}
-          className="mr-2 text-[12px] font-semibold text-purple-300 hover:text-purple-200"
-        >
-          Full Screen ↗
-        </a>
-        <button
-          onClick={onClose}
-          className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
-        >
-          ✕
-        </button>
-      </div>
-      <div className="flex-1">
-        <LiveStreamPlayer roomId={stream.roomId} hostPhoto={stream.hostPhoto} />
-      </div>
-    </div>
-  );
-}
-
 /* ── The feed card itself ── */
 export default function LiveStreamCard({ stream }: { stream: LiveStream }) {
-  const [fullOpen, setFullOpen] = useState(false);
+  const router = useRouter();
   const isPaid = stream.price > 0;
+  const openFull = useCallback(() => {
+    // The old "Full ↗" opened a local modal with just LiveStreamPlayer (video only,
+    // no chat) -- this page already has chat/comments, gifts, likes, payment, and the
+    // mirror/fullscreen fixes, so just send people there instead of keeping two
+    // separate, inconsistent viewers.
+    router.push(`/live/watch/${stream.roomId}`);
+  }, [router, stream.roomId]);
 
   return (
     <>
@@ -185,7 +157,7 @@ export default function LiveStreamCard({ stream }: { stream: LiveStream }) {
 
           {/* Full-screen button */}
           <button
-            onClick={() => setFullOpen(true)}
+            onClick={openFull}
             className="flex-shrink-0 rounded-full bg-red-500/10 px-3 py-1.5 text-[11px] font-bold text-red-500 hover:bg-red-500/20"
           >
             Full ↗
@@ -209,7 +181,7 @@ export default function LiveStreamCard({ stream }: { stream: LiveStream }) {
               <p className="text-[13px] font-bold text-white">Paid Stream</p>
               <p className="text-[11px] text-white/70">{fmtPrice(stream.price)} to watch</p>
               <button
-                onClick={() => setFullOpen(true)}
+                onClick={openFull}
                 className="mt-1 rounded-lg bg-red-500 px-5 py-2 text-[13px] font-bold text-white hover:bg-red-600"
               >
                 Pay {fmtPrice(stream.price)} & Watch
@@ -221,8 +193,6 @@ export default function LiveStreamCard({ stream }: { stream: LiveStream }) {
           <LiveStreamPlayer roomId={stream.roomId} hostPhoto={stream.hostPhoto} />
         )}
       </article>
-
-      {fullOpen && <LiveViewer stream={stream} onClose={() => setFullOpen(false)} />}
 
       <style>{`
         @keyframes lsc-ring {
