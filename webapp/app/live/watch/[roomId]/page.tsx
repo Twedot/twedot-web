@@ -17,6 +17,7 @@ import { LiveStreamService, ChatMessage } from "@/lib/LiveStreamService";
 const STREAM_WS_URL = "wss://prodapi.twedot.com/stream-api/ws";
 
 function timeAgo(ts: number): string {
+  if (!ts) return "just now";
   const s = Math.floor((Date.now() - ts) / 1000);
   if (s < 10) return "just now";
   if (s < 60) return `${s}s ago`;

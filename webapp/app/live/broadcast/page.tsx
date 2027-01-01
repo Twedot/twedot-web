@@ -26,6 +26,7 @@ const CATEGORIES = ["General", "Gaming", "Music", "Education", "Sports", "Entert
 type Phase = "checking" | "setup" | "connecting" | "live" | "ended";
 
 function timeAgo(ts: number): string {
+  if (!ts) return "just now";
   const s = Math.floor((Date.now() - ts) / 1000);
   if (s < 10) return "just now";
   if (s < 60) return `${s}s ago`;
