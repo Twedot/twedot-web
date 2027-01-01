@@ -17,6 +17,8 @@ export default function LiveStreamPlayer({ roomId, hostPhoto, muted = false, fil
   const audioRef = useRef<HTMLAudioElement>(null);
   const [phase, setPhase] = useState<Phase>("idle");
   const [hasVideo, setHasVideo] = useState(false);
+  const [hostPlatform, setHostPlatform] = useState("");
+  const [isScreenShareActive, setIsScreenShareActive] = useState(false);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -43,11 +45,13 @@ export default function LiveStreamPlayer({ roomId, hostPhoto, muted = false, fil
           return;
         }
 
-        const { token, livekitUrl } = (await res.json()) as {
+        const { token, livekitUrl, hostPlatform: hp } = (await res.json()) as {
           token: string;
           livekitUrl: string;
+          hostPlatform?: string;
         };
         if (cancelled) return;
+        setHostPlatform(hp || "");
 
         room = new Room({ adaptiveStream: true, dynacast: true });
 
@@ -63,7 +67,10 @@ export default function LiveStreamPlayer({ roomId, hostPhoto, muted = false, fil
             }
             if (best?.source === Track.Source.ScreenShare) break;
           }
-          if (best) best.attach(videoRef.current);
+          if (best) {
+            setIsScreenShareActive(best.source === Track.Source.ScreenShare);
+            best.attach(videoRef.current);
+          }
         };
 
         room.on(RoomEvent.TrackSubscribed, (track: any) => {
@@ -196,7 +203,15 @@ export default function LiveStreamPlayer({ roomId, hostPhoto, muted = false, fil
         </div>
       )}
 
-      <video ref={videoRef} autoPlay playsInline muted={muted} className={`absolute inset-0 h-full w-full object-contain ${phase === "live" && !hasVideo ? "hidden" : ""}`} />
+      {/* A mobile host's camera is captured mirrored at the source, so flip it back
+          here too -- same fix as the full watch page. Screen share is excluded. */}
+      <video
+        ref={videoRef}
+        autoPlay
+        playsInline
+        muted={muted}
+        className={`absolute inset-0 h-full w-full object-contain ${phase === "live" && !hasVideo ? "hidden" : ""} ${hostPlatform === "mobile" && !isScreenShareActive ? "-scale-x-100" : ""}`}
+      />
       {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
       <audio ref={audioRef} autoPlay muted={muted} />
 
