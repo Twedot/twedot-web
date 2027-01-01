@@ -38,6 +38,7 @@ export default function WatchPage() {
   const lastClickRef = useRef(0);
 
   const videoRef = useRef<HTMLVideoElement>(null);
+  const mainAreaRef = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const chatEndRef = useRef<HTMLDivElement>(null);
   const serviceRef = useRef<LiveStreamService | null>(null);
@@ -223,7 +224,12 @@ export default function WatchPage() {
   }, []);
 
   const toggleFullscreen = useCallback(() => {
-    const el = videoRef.current;
+    // Fullscreening the <video> element directly hands rendering over to the browser's
+    // own built-in video fullscreen UI, which ignores our mirror/object-fit classes and
+    // only shows the video itself — no chat. Fullscreening this wrapping container
+    // instead keeps it a normal element the browser just stretches to fill the screen,
+    // so our own CSS (and the chat panel sitting next to the video) still renders.
+    const el = mainAreaRef.current;
     if (!el) return;
     if (document.fullscreenElement) document.exitFullscreen();
     else el.requestFullscreen().catch(() => {});
@@ -302,7 +308,7 @@ export default function WatchPage() {
       </div>
 
       {/* Main area */}
-      <div className="relative flex flex-1 overflow-hidden">
+      <div ref={mainAreaRef} className="relative flex flex-1 overflow-hidden bg-black">
         {/* Video — full area on mobile, left side on desktop. overflow-hidden is
             load-bearing: the camera-off backdrop below is scaled up 10% (scale-110)
             to avoid blurry edges showing, which otherwise bleeds past this box's own
