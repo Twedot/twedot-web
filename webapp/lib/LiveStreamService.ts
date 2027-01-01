@@ -28,6 +28,7 @@ export interface JoinedInfo {
   hostId: string;
   hostName: string;
   hostPhoto: string;
+  hostPlatform: string; // "mobile" | "web" — a mobile host's camera is captured mirrored
   title: string;
   viewers: number;
 }
@@ -148,6 +149,7 @@ export class LiveStreamService {
           hostId: msg.hostId as string,
           hostName: msg.hostName as string,
           hostPhoto: msg.hostPhoto as string,
+          hostPlatform: (msg.hostPlatform as string) || "",
           title: msg.title as string,
           viewers: Number(msg.viewers) || 0,
         });

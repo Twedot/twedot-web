@@ -29,6 +29,8 @@ export default function WatchPage() {
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
   const [chatInput, setChatInput] = useState("");
   const [hasVideo, setHasVideo] = useState(false);
+  const [hostPlatform, setHostPlatform] = useState("");
+  const [isScreenShareActive, setIsScreenShareActive] = useState(false);
   const [likeCount, setLikeCount] = useState(0);
   const [commentCount, setCommentCount] = useState(0);
   const [floatingHearts, setFloatingHearts] = useState<{ id: number; x: number; y: number }[]>([]);
@@ -59,6 +61,7 @@ export default function WatchPage() {
         if (cancelled) return;
         setHostName(info.hostName);
         setHostPhoto(info.hostPhoto);
+        setHostPlatform(info.hostPlatform);
         setTitle(info.title);
         setViewerCount(info.viewers);
 
@@ -77,6 +80,7 @@ export default function WatchPage() {
               const isScreen = pub.source === Track.Source.ScreenShare;
               if (isScreen) {
                 hasScreenShare = true;
+                setIsScreenShareActive(true);
                 if (videoRef.current) track.attach(videoRef.current);
               } else if (!hasScreenShare && videoRef.current) {
                 track.attach(videoRef.current);
@@ -104,6 +108,7 @@ export default function WatchPage() {
             if (track.kind === Track.Kind.Video) {
               if (pub.source === Track.Source.ScreenShare) {
                 hasScreenShare = false;
+                setIsScreenShareActive(false);
                 track.detach(videoRef.current!);
                 let foundCamera = false;
                 for (const p of room.remoteParticipants.values()) {
@@ -139,6 +144,7 @@ export default function WatchPage() {
             const isScreen = pub.source === Track.Source.ScreenShare;
             if (isScreen) {
               hasScreenShare = true;
+              setIsScreenShareActive(true);
               if (videoRef.current && pub.track) (pub.track as any).attach(videoRef.current);
             } else if (!hasScreenShare && videoRef.current && pub.track) {
               (pub.track as any).attach(videoRef.current);
@@ -159,6 +165,7 @@ export default function WatchPage() {
                 if (pub.track.kind === Track.Kind.Video) {
                   if (isScreen) {
                     hasScreenShare = true;
+                    setIsScreenShareActive(true);
                     if (videoRef.current) (pub.track as any).attach(videoRef.current);
                   } else if (!hasScreenShare && videoRef.current) {
                     (pub.track as any).attach(videoRef.current);
@@ -319,7 +326,15 @@ export default function WatchPage() {
             </div>
           )}
 
-          <video ref={videoRef} autoPlay playsInline className={`h-full w-full object-contain ${phase === "live" && !hasVideo ? "hidden" : ""}`} />
+          {/* A mobile host's camera is captured mirrored at the source (confirmed: a
+              mobile host looks backwards here too, while a web host doesn't) — flip it
+              back for viewers. Screen share was never mirrored, so it's excluded. */}
+          <video
+            ref={videoRef}
+            autoPlay
+            playsInline
+            className={`h-full w-full object-contain ${phase === "live" && !hasVideo ? "hidden" : ""} ${hostPlatform === "mobile" && !isScreenShareActive ? "-scale-x-100" : ""}`}
+          />
           {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
           <audio ref={audioRef} autoPlay />
 
