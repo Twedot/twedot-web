@@ -296,8 +296,11 @@ export default function WatchPage() {
 
       {/* Main area */}
       <div className="relative flex flex-1 overflow-hidden">
-        {/* Video — full area on mobile, left side on desktop */}
-        <div className="relative flex-1 bg-zinc-950 select-none" onClick={handleDoubleTap}>
+        {/* Video — full area on mobile, left side on desktop. overflow-hidden is
+            load-bearing: the camera-off backdrop below is scaled up 10% (scale-110)
+            to avoid blurry edges showing, which otherwise bleeds past this box's own
+            edge and into the chat column next to it. */}
+        <div className="relative flex-1 bg-zinc-950 select-none overflow-hidden" onClick={handleDoubleTap}>
           {phase === "live" && !hasVideo && hostPhoto && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={hostPhoto} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover" style={{ filter: "blur(20px)" }} />
@@ -344,8 +347,13 @@ export default function WatchPage() {
             <IoExpandOutline size={18} />
           </button>
 
-          {/* Mobile: chat overlay on video */}
-          <div className="absolute inset-x-0 bottom-0 flex flex-col sm:hidden pointer-events-none" style={{ maxHeight: "55%" }}>
+          {/* Mobile: chat overlay on video — gets a dark scrim only over the blurred
+              camera-off backdrop, since that busy blurred photo (unlike plain video)
+              doesn't leave enough contrast for the comment text's shadow alone. */}
+          <div
+            className={`absolute inset-x-0 bottom-0 flex flex-col sm:hidden pointer-events-none ${phase === "live" && !hasVideo ? "bg-gradient-to-t from-black/70 via-black/30 to-transparent" : ""}`}
+            style={{ maxHeight: "55%" }}
+          >
             <div className="flex-1 overflow-y-auto px-3 pb-1 pointer-events-auto">
               {chatMessages.map((m, i) => (
                 <div key={i} className="py-1">

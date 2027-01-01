@@ -500,8 +500,10 @@ export default function BroadcastPage() {
 
       {/* Main area */}
       <div className="flex flex-1 gap-0 overflow-hidden">
-        {/* Video */}
-        <div className="relative flex-1 bg-zinc-950">
+        {/* Video — overflow-hidden is load-bearing: the camera-off backdrop below is
+            scaled up 10% (scale-110) to avoid blurry edges showing, which otherwise
+            bleeds past this box's own edge and into the chat column next to it. */}
+        <div className="relative flex-1 bg-zinc-950 overflow-hidden">
           <video
             ref={videoRef}
             autoPlay
@@ -559,8 +561,13 @@ export default function BroadcastPage() {
             </button>
           </div>
 
-          {/* Mobile: chat overlay on video */}
-          <div className="absolute inset-x-0 bottom-16 flex flex-col sm:hidden pointer-events-none z-20" style={{ maxHeight: "45%" }}>
+          {/* Mobile: chat overlay on video — gets a dark scrim only over the blurred
+              camera-off backdrop, since that busy blurred photo (unlike plain video)
+              doesn't leave enough contrast for the comment text's shadow alone. */}
+          <div
+            className={`absolute inset-x-0 bottom-16 flex flex-col sm:hidden pointer-events-none z-20 ${!cameraOn && !screenSharing ? "bg-gradient-to-t from-black/70 via-black/30 to-transparent" : ""}`}
+            style={{ maxHeight: "45%" }}
+          >
             <div className="flex-1 overflow-y-auto px-3 pb-1 pointer-events-auto">
               {chatMessages.map((m, i) => (
                 <div key={i} className="py-1">
