@@ -159,11 +159,18 @@ export default function WatchPage() {
           await room.connect(info.livekitUrl, info.token);
           if (cancelled) { room.disconnect(); return; }
 
+          // Tracks the host already had published before we joined land here, not as a
+          // fresh TrackSubscribed event -- that handler above only fires for tracks
+          // subscribed *after* it's registered. Without this, hasVideo stayed false
+          // forever whenever a viewer joined an already-live camera, showing "Camera is
+          // off" over video that was actually attached and playing underneath it.
+          let joinedWithVideo = false;
           for (const participant of room.remoteParticipants.values()) {
             for (const pub of participant.trackPublications.values()) {
               if (pub.isSubscribed && pub.track) {
                 const isScreen = pub.source === Track.Source.ScreenShare;
                 if (pub.track.kind === Track.Kind.Video) {
+                  if (!pub.isMuted) joinedWithVideo = true;
                   if (isScreen) {
                     hasScreenShare = true;
                     setIsScreenShareActive(true);
@@ -177,6 +184,7 @@ export default function WatchPage() {
               }
             }
           }
+          if (joinedWithVideo) setHasVideo(true);
 
           if (!cancelled) setPhase("live");
         } catch {
@@ -203,6 +211,13 @@ export default function WatchPage() {
       svc.dispose();
     };
   }, [user?.id, roomId]);
+
+  // Matches everyone else seeing your real name on your own messages -- mirrors what
+  // the mobile viewer already does.
+  const displayName = useCallback(
+    (m: ChatMessage) => (m.userId && m.userId === user?.id ? "You" : m.user),
+    [user?.id]
+  );
 
   const sendChat = useCallback(() => {
     if (!isAuthenticated) { router.push("/login"); return; }
@@ -389,7 +404,7 @@ export default function WatchPage() {
                         </div>
                       )}
                       <p className="text-[12px] leading-[17px] text-shadow-sm">
-                        <span className="font-bold text-white">{m.user}</span>{" "}
+                        <span className="font-bold text-white">{displayName(m)}</span>{" "}
                         <span className="text-white/90">{m.text}</span>
                       </p>
                     </div>
@@ -441,7 +456,7 @@ export default function WatchPage() {
                       </div>
                     )}
                     <p className="text-[12px] leading-[17px]">
-                      <span className="font-bold" style={{ color: m.color }}>{m.user}</span>{" "}
+                      <span className="font-bold" style={{ color: m.color }}>{displayName(m)}</span>{" "}
                       <span className="text-white/80">{m.text}</span>
                     </p>
                   </div>
