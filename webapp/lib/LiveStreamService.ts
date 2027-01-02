@@ -20,7 +20,24 @@ export interface ChatMessage {
   text: string;
   photo?: string;
   timestamp: number; // ms epoch
+  gift?: { amount: number; tier: string };
 }
+
+export interface GiftTier {
+  id: string;
+  label: string;
+  amount: number;
+  color: string;
+}
+
+// Mirrors the mobile app's GIFT_TIERS (hooks/useLiveStream.ts) — same ids/colors so a
+// gift sent from either platform resolves to the same tier color everywhere it's shown.
+export const GIFT_TIERS: GiftTier[] = [
+  { id: "blue", label: "50", amount: 50, color: "#4F9DFF" },
+  { id: "pink", label: "100", amount: 100, color: "#FF4FA3" },
+  { id: "teal", label: "500", amount: 500, color: "#2DD4BF" },
+  { id: "gold", label: "1,000", amount: 1000, color: "#F5B301" },
+];
 
 export interface JoinedInfo {
   streamId: string;
@@ -174,6 +191,18 @@ export class LiveStreamService {
           text: msg.text as string,
           photo: (msg.userPhoto as string) || undefined,
           timestamp: Number(msg.timestamp) || Date.now(),
+        });
+        break;
+
+      case "gift":
+        this.handlers.onChat?.({
+          userId: msg.userId as string,
+          user: msg.userName as string,
+          color: "#" + ((msg.userId as string) ?? "").slice(-6).replace(/[^0-9a-f]/gi, "a"),
+          text: "",
+          photo: (msg.userPhoto as string) || undefined,
+          timestamp: Number(msg.timestamp) || Date.now(),
+          gift: { amount: Number(msg.giftAmount) || 0, tier: (msg.giftTier as string) || "" },
         });
         break;
 

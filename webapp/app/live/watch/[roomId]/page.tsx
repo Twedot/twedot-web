@@ -12,7 +12,7 @@ import {
   IoChatbubbleOutline,
 } from "react-icons/io5";
 import { useAuth } from "@/lib/AuthContext";
-import { LiveStreamService, ChatMessage } from "@/lib/LiveStreamService";
+import { LiveStreamService, ChatMessage, GIFT_TIERS } from "@/lib/LiveStreamService";
 
 const STREAM_WS_URL = "wss://prodapi.twedot.com/stream-api/ws";
 
@@ -241,6 +241,10 @@ export default function WatchPage() {
     [user?.id]
   );
   const isHostMsg = useCallback((m: ChatMessage) => !!m.userId && m.userId === hostId, [hostId]);
+  const giftColor = useCallback(
+    (m: ChatMessage) => GIFT_TIERS.find((t) => t.id === m.gift?.tier)?.color || "#FF4FA3",
+    []
+  );
 
   const sendChat = useCallback(() => {
     if (!isAuthenticated) { router.push("/login"); return; }
@@ -416,7 +420,28 @@ export default function WatchPage() {
             <div className="flex-1 overflow-y-auto px-3 pb-1 pointer-events-auto">
               {chatMessages.map((m, i) => (
                 <div key={i} className="py-1">
-                  {m.userId ? (
+                  {m.gift ? (
+                    <div className="flex items-center gap-2 rounded-lg px-2.5 py-2 shadow-md" style={{ backgroundColor: giftColor(m) }}>
+                      {m.photo ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={m.photo} alt="" className="h-5 w-5 flex-shrink-0 rounded-full object-cover" />
+                      ) : (
+                        <div className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-black/20">
+                          <IoPersonOutline size={10} className="text-white/80" />
+                        </div>
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[12px] font-bold text-white">{displayName(m)}</span>
+                          {isHostMsg(m) && (
+                            <span className="rounded bg-[#6B4EFF]/30 px-1 py-0.5 text-[9px] font-black uppercase tracking-wide text-[#c4b5fd]">HOST</span>
+                          )}
+                          <span className="text-[10px] text-white/75">{timeAgo(m.timestamp)}</span>
+                        </div>
+                        <p className="text-[12px] font-extrabold leading-[17px] text-white">sent a gift of {m.gift.amount.toLocaleString()} Credits 🎁</p>
+                      </div>
+                    </div>
+                  ) : m.userId ? (
                     <div className="flex items-start gap-1.5">
                       {m.photo ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -474,7 +499,28 @@ export default function WatchPage() {
             )}
             {chatMessages.map((m, i) => (
               <div key={i} className="py-1.5">
-                {m.userId ? (
+                {m.gift ? (
+                  <div className="flex items-center gap-2 rounded-lg px-2.5 py-2 shadow-md" style={{ backgroundColor: giftColor(m) }}>
+                    {m.photo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={m.photo} alt="" className="h-5 w-5 flex-shrink-0 rounded-full object-cover" />
+                    ) : (
+                      <div className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-black/20">
+                        <IoPersonOutline size={10} className="text-white/80" />
+                      </div>
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-[12px] font-bold text-white">{displayName(m)}</span>
+                        {isHostMsg(m) && (
+                          <span className="rounded bg-[#6B4EFF]/30 px-1 py-0.5 text-[9px] font-black uppercase tracking-wide text-[#c4b5fd]">HOST</span>
+                        )}
+                        <span className="text-[10px] text-white/75">{timeAgo(m.timestamp)}</span>
+                      </div>
+                      <p className="text-[12px] font-extrabold leading-[17px] text-white">sent a gift of {m.gift.amount.toLocaleString()} Credits 🎁</p>
+                    </div>
+                  </div>
+                ) : m.userId ? (
                   <div className="flex items-start gap-2">
                     {m.photo ? (
                       // eslint-disable-next-line @next/next/no-img-element
