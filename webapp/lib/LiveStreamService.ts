@@ -76,6 +76,7 @@ export interface JoinedInfo {
   hostPlatform: string; // "mobile" | "web" — a mobile host's camera is captured mirrored
   title: string;
   viewers: number;
+  likeCount: number;
 }
 
 type EventHandler = {
@@ -197,6 +198,7 @@ export class LiveStreamService {
           hostPlatform: (msg.hostPlatform as string) || "",
           title: msg.title as string,
           viewers: Number(msg.viewers) || 0,
+          likeCount: Number(msg.likeCount) || 0,
         });
         break;
 

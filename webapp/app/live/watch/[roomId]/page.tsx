@@ -86,6 +86,7 @@ export default function WatchPage() {
         setHostPlatform(info.hostPlatform);
         setTitle(info.title);
         setViewerCount(info.viewers);
+        setLikeCount(info.likeCount);
 
         try {
           const { Room, RoomEvent, Track } = await import("livekit-client");
