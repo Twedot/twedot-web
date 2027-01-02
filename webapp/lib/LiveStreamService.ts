@@ -1,6 +1,33 @@
 // WebSocket + LiveKit service for broadcaster and viewer flows.
 // Adapted from twedot-world — canvas/building/purchase logic removed.
 
+// Live-stream chat name color — deterministic per userId, hashed over the whole id
+// (not just a first letter) so real users spread across all 10 colors instead of
+// bunching up. This exact palette + hash is ported to the mobile app's
+// utils/avatarColor.ts (chatNameColor/CHAT_NAME_COLORS) — keep both in sync, it's what
+// makes one person's name the same color on mobile and web.
+const CHAT_NAME_COLORS = [
+  "#F57C6E", // coral
+  "#F2A65A", // orange
+  "#E4B429", // gold
+  "#6FCF97", // green
+  "#4DB6AC", // teal
+  "#56CCF2", // sky blue
+  "#5B8DEF", // blue
+  "#9B7EDE", // violet
+  "#EC6BA5", // pink
+  "#A0826D", // brown
+];
+
+function chatNameColor(userId?: string | null): string {
+  const id = userId || "";
+  let hash = 0;
+  for (let i = 0; i < id.length; i++) {
+    hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+  }
+  return CHAT_NAME_COLORS[hash % CHAT_NAME_COLORS.length];
+}
+
 export interface LiveRoom {
   roomId: string;
   hostId: string;
@@ -187,7 +214,7 @@ export class LiveStreamService {
         this.handlers.onChat?.({
           userId: msg.userId as string,
           user: msg.userName as string,
-          color: "#" + ((msg.userId as string) ?? "").slice(-6).replace(/[^0-9a-f]/gi, "a"),
+          color: chatNameColor(msg.userId as string),
           text: msg.text as string,
           photo: (msg.userPhoto as string) || undefined,
           timestamp: Number(msg.timestamp) || Date.now(),
@@ -198,7 +225,7 @@ export class LiveStreamService {
         this.handlers.onChat?.({
           userId: msg.userId as string,
           user: msg.userName as string,
-          color: "#" + ((msg.userId as string) ?? "").slice(-6).replace(/[^0-9a-f]/gi, "a"),
+          color: chatNameColor(msg.userId as string),
           text: "",
           photo: (msg.userPhoto as string) || undefined,
           timestamp: Number(msg.timestamp) || Date.now(),
